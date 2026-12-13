@@ -1,0 +1,17 @@
+split,feature,training_q1,training_q3,training_iqr,lower_bound,upper_bound,lower_outliers,upper_outliers,total_outliers,outlier_percentage,action
+train,daily_capacity_meals,375.75,792.5,416.75,-249.375,1417.625,0,0,0,0.0,RETAIN_FOR_REVIEW
+validation,daily_capacity_meals,375.75,792.5,416.75,-249.375,1417.625,0,0,0,0.0,RETAIN_FOR_REVIEW
+train,current_beneficiaries,276.0,605.0,329.0,-217.5,1098.5,0,0,0,0.0,RETAIN_FOR_REVIEW
+validation,current_beneficiaries,276.0,605.0,329.0,-217.5,1098.5,0,0,0,0.0,RETAIN_FOR_REVIEW
+train,previous_day_demand,390.0,936.0,546.0,-429.0,1755.0,0,1730,1730,0.822634,RETAIN_FOR_REVIEW
+validation,previous_day_demand,390.0,936.0,546.0,-429.0,1755.0,0,843,843,1.552486,RETAIN_FOR_REVIEW
+train,previous_week_avg_demand,389.86,935.14,545.28,-428.05999999999995,1753.06,0,1402,1402,0.666667,RETAIN_FOR_REVIEW
+validation,previous_week_avg_demand,389.86,935.14,545.28,-428.05999999999995,1753.06,0,710,710,1.307551,RETAIN_FOR_REVIEW
+train,previous_month_avg_demand,389.53,931.43,541.9,-423.31999999999994,1744.2799999999997,0,1339,1339,0.636709,RETAIN_FOR_REVIEW
+validation,previous_month_avg_demand,389.53,931.43,541.9,-423.31999999999994,1744.2799999999997,0,743,743,1.368324,RETAIN_FOR_REVIEW
+train,available_food_stock,83.25,303.21,219.95999999999998,-246.68999999999994,633.1499999999999,0,1508,1508,0.717071,RETAIN_FOR_REVIEW
+validation,available_food_stock,83.25,303.21,219.95999999999998,-246.68999999999994,633.1499999999999,0,329,329,0.605893,RETAIN_FOR_REVIEW
+train,days_since_last_donation,0.0,3.0,3.0,-4.5,7.5,0,8677,8677,4.12601,RETAIN_FOR_REVIEW
+validation,days_since_last_donation,0.0,3.0,3.0,-4.5,7.5,0,2376,2376,4.375691,RETAIN_FOR_REVIEW
+train,expected_meal_demand,390.0,937.0,547.0,-430.5,1757.5,0,1715,1715,0.815502,RETAIN_FOR_REVIEW
+validation,expected_meal_demand,390.0,937.0,547.0,-430.5,1757.5,0,839,839,1.54512,RETAIN_FOR_REVIEW

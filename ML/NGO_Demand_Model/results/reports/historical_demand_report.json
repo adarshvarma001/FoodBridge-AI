@@ -1,0 +1,169 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "validation_stage": "Historical Demand",
+    "generated_at": "2026-12-07T15:37:00.891927+00:00",
+    "total_checks": 15,
+    "passed_checks": 15,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "checks": [
+        {
+            "check_name": "Historical date range",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Dates must be within the expected period.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Daily records per NGO",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Each NGO must contain 365 daily records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing historical dates",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Every NGO must have a record for every date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Daily date continuity",
+            "records_checked": 109200,
+            "error_count": 0,
+            "description": "Consecutive records must be one day apart.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative expected_meal_demand",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "expected_meal_demand must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative previous_day_demand",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "previous_day_demand must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative previous_week_avg_demand",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "previous_week_avg_demand must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative previous_month_avg_demand",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "previous_month_avg_demand must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative available_food_stock",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "available_food_stock must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative days_since_last_donation",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "days_since_last_donation must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative current_beneficiaries",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "current_beneficiaries must be finite and nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Positive daily capacity",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Daily capacity must be greater than zero.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical previous_day_demand",
+            "records_checked": 109200,
+            "error_count": 0,
+            "description": "Stored feature must match preceding demand.",
+            "status": "PASSED",
+            "excluded_records": 300,
+            "maximum_absolute_error": 0.0,
+            "mean_absolute_error": 0.0,
+            "match_percentage": 100.0
+        },
+        {
+            "check_name": "Historical previous_week_avg_demand",
+            "records_checked": 109200,
+            "error_count": 0,
+            "description": "Stored feature must match preceding demand.",
+            "status": "PASSED",
+            "excluded_records": 300,
+            "maximum_absolute_error": 0.00428571428574287,
+            "mean_absolute_error": 0.0021180272108681716,
+            "match_percentage": 100.0
+        },
+        {
+            "check_name": "Historical previous_month_avg_demand",
+            "records_checked": 109200,
+            "error_count": 0,
+            "description": "Stored feature must match preceding demand.",
+            "status": "PASSED",
+            "excluded_records": 300,
+            "maximum_absolute_error": 0.005000000000109139,
+            "mean_absolute_error": 0.0022024468740232256,
+            "match_percentage": 100.0
+        }
+    ],
+    "analysis": {
+        "dataset_overview": {
+            "total_records": 109500,
+            "unique_ngos": 300,
+            "start_date": "2025-01-01",
+            "end_date": "2025-12-31"
+        },
+        "initial_history": {
+            "first_day_records": 300,
+            "records_without_full_week_history": 2100,
+            "records_without_full_month_history": 9000,
+            "records_with_full_month_history": 100500
+        },
+        "demand_distribution": {
+            "minimum": 76,
+            "maximum": 1197,
+            "mean": 615.3218,
+            "median": 598.0,
+            "standard_deviation": 279.1517,
+            "25th_percentile": 375.0,
+            "75th_percentile": 835.0,
+            "zero_demand_records": 0,
+            "total_demand_meals": 67377733
+        },
+        "capacity_analysis": {
+            "records_exceeding_capacity": 74036,
+            "percentage_exceeding_capacity": 67.6128,
+            "total_demand_beyond_capacity": 6699576,
+            "maximum_daily_capacity": 998,
+            "average_daily_capacity": 582.42
+        },
+        "food_stock_analysis": {
+            "minimum_stock": 9.13,
+            "maximum_stock": 851.15,
+            "average_stock": 255.405,
+            "records_stock_exceeds_demand": 2366,
+            "percentage_stock_exceeds_demand": 2.1607,
+            "zero_stock_records": 0
+        }
+    }
+}

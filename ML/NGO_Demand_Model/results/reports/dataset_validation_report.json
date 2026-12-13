@@ -1,0 +1,152 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "validation_stage": "Schema and Data Quality",
+    "generated_at": "2026-12-07T15:30:11.038154+00:00",
+    "python_version": "3.11.9",
+    "pandas_version": "2.2.3",
+    "numpy_version": "2.2.6",
+    "total_datasets": 4,
+    "total_records": 111320,
+    "overall_status": "PASSED",
+    "datasets": [
+        {
+            "dataset_name": "city_master",
+            "filename": "foodbridge_city_master_synthetic.csv",
+            "file_size_bytes": 936,
+            "sha256": "e21c9d021e687a1e562ed309423acf30032f942ec2dd99b88e1c6106ac6e887c",
+            "rows": 20,
+            "columns": 5,
+            "expected_shape": [
+                20,
+                5
+            ],
+            "shape_matches": true,
+            "memory_mb": 0.004,
+            "schema_validation": {
+                "missing_columns": [],
+                "unexpected_columns": [],
+                "invalid_data_types": [],
+                "column_order_matches": true,
+                "schema_valid": true
+            },
+            "quality_validation": {
+                "missing_values": 0,
+                "duplicate_rows": 0,
+                "primary_key_columns": [
+                    "city_id"
+                ],
+                "duplicate_primary_keys": 0,
+                "missing_primary_keys": 0,
+                "infinite_values": 0,
+                "empty_strings": 0,
+                "quality_valid": true
+            },
+            "status": "PASSED"
+        },
+        {
+            "dataset_name": "ngo_master",
+            "filename": "foodbridge_ngo_master_synthetic.csv",
+            "file_size_bytes": 40322,
+            "sha256": "14f95fc5cac24fc60a1901ce6cc6bfebb5c0345b623af1cb9cad7a8c0c4266fe",
+            "rows": 300,
+            "columns": 14,
+            "expected_shape": [
+                300,
+                14
+            ],
+            "shape_matches": true,
+            "memory_mb": 0.167,
+            "schema_validation": {
+                "missing_columns": [],
+                "unexpected_columns": [],
+                "invalid_data_types": [],
+                "column_order_matches": true,
+                "schema_valid": true
+            },
+            "quality_validation": {
+                "missing_values": 0,
+                "duplicate_rows": 0,
+                "primary_key_columns": [
+                    "ngo_id"
+                ],
+                "duplicate_primary_keys": 0,
+                "missing_primary_keys": 0,
+                "infinite_values": 0,
+                "empty_strings": 0,
+                "quality_valid": true
+            },
+            "status": "PASSED"
+        },
+        {
+            "dataset_name": "ngo_proximity",
+            "filename": "foodbridge_ngo_proximity_synthetic.csv",
+            "file_size_bytes": 72420,
+            "sha256": "d527d44bb0bac5005258db17604e309cc69f0a5a6a773217bbb725d494b0af48",
+            "rows": 1500,
+            "columns": 7,
+            "expected_shape": [
+                1500,
+                7
+            ],
+            "shape_matches": true,
+            "memory_mb": 0.407,
+            "schema_validation": {
+                "missing_columns": [],
+                "unexpected_columns": [],
+                "invalid_data_types": [],
+                "column_order_matches": true,
+                "schema_valid": true
+            },
+            "quality_validation": {
+                "missing_values": 0,
+                "duplicate_rows": 0,
+                "primary_key_columns": [
+                    "source_ngo_id",
+                    "nearest_rank"
+                ],
+                "duplicate_primary_keys": 0,
+                "missing_primary_keys": 0,
+                "infinite_values": 0,
+                "empty_strings": 0,
+                "quality_valid": true
+            },
+            "status": "PASSED"
+        },
+        {
+            "dataset_name": "ngo_demand",
+            "filename": "foodbridge_ngo_demand_synthetic.csv",
+            "file_size_bytes": 11292490,
+            "sha256": "d973f85e0a306d43adfdfad213c6d663d467b707d00c079f024ef86b0f324954",
+            "rows": 109500,
+            "columns": 17,
+            "expected_shape": [
+                109500,
+                17
+            ],
+            "shape_matches": true,
+            "memory_mb": 44.919,
+            "schema_validation": {
+                "missing_columns": [],
+                "unexpected_columns": [],
+                "invalid_data_types": [],
+                "column_order_matches": true,
+                "schema_valid": true
+            },
+            "quality_validation": {
+                "missing_values": 0,
+                "duplicate_rows": 0,
+                "primary_key_columns": [
+                    "ngo_id",
+                    "date"
+                ],
+                "duplicate_primary_keys": 0,
+                "missing_primary_keys": 0,
+                "infinite_values": 0,
+                "empty_strings": 0,
+                "quality_valid": true
+            },
+            "status": "PASSED"
+        }
+    ]
+}

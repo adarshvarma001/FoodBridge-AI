@@ -1,0 +1,4 @@
+split,start_date,end_date,records,days,ngos,cities,percentage,model_features
+train,2023-01-31,2024-12-31,210300,701,300,20,65.7598,12
+validation,2025-01-01,2025-06-30,54300,181,300,20,16.9794,12
+test,2025-07-01,2025-12-31,55200,184,300,20,17.2608,12

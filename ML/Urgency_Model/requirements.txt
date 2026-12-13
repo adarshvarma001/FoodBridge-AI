@@ -1,0 +1,13 @@
+# FoodBridge AI - Urgency Prediction Model
+# Python 3.11.9
+
+# Data processing
+numpy==2.2.6
+pandas==2.2.3
+
+# Machine learning
+scikit-learn==1.6.1
+scipy==1.15.3
+
+# Model serialization
+joblib==1.6.0

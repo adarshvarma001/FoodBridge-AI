@@ -1,0 +1,39 @@
+check_name,records_checked,error_count,description,status
+Unique model features,12,0,Model feature names must be unique.,PASSED
+Expected model feature count,12,0,Exactly twelve model features are required.,PASSED
+Required model features exist,12,0,All model inputs must exist.,PASSED
+Target excluded from model inputs,12,0,Target must not enter model features.,PASSED
+Forbidden feature exclusion,12,0,Identifiers and operational columns are excluded.,PASSED
+Categorical-numerical separation,12,0,Feature types must not overlap.,PASSED
+Complete feature type coverage,12,0,Every model feature must have a defined type.,PASSED
+Complete feature role coverage,17,0,Every dataset column must have a defined role.,PASSED
+Model feature availability classification,12,0,Future-only features cannot enter the model.,PASSED
+Conditional feature documentation,1,0,Conditional features must be explicitly documented.,PASSED
+Historical reconstruction status,1,0,Historical reconstruction must pass.,PASSED
+Historical feature mismatches,1,0,Stored historical features must match past demand.,PASSED
+Past-only evidence: previous_day_demand,4,0,Reconstruction and causality evidence must pass.,PASSED
+Past-only evidence: previous_week_avg_demand,4,0,Reconstruction and causality evidence must pass.,PASSED
+Past-only evidence: previous_month_avg_demand,4,0,Reconstruction and causality evidence must pass.,PASSED
+Chronological split status,1,0,Chronological validation must pass.,PASSED
+Random split prohibited,1,0,Random splitting is not permitted.,PASSED
+Test reservation protocol,1,0,Test data must remain reserved.,PASSED
+Training precedes validation,1,0,Training must precede validation.,PASSED
+Validation precedes testing,1,0,Validation must precede testing.,PASSED
+Training-only audit record count,210300,0,Statistical leakage checks use training data only.,PASSED
+No direct target duplication: daily_capacity_meals,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: current_beneficiaries,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: previous_day_demand,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: previous_week_avg_demand,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: previous_month_avg_demand,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: day_of_week,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: month,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: is_weekend,210300,0,Feature must not be an exact copy of the target.,PASSED
+No direct target duplication: is_holiday,210300,0,Feature must not be an exact copy of the target.,PASSED
+Training feature matrix dimensions,210300,0,Training matrix must contain twelve features.,PASSED
+Training feature-target alignment,210300,0,Feature and target rows must align.,PASSED
+Training feature missing values,210300,0,Training inputs must be complete.,PASSED
+Training target missing values,210300,0,Training targets must be complete.,PASSED
+Training numerical feature finiteness,210300,0,Training numerical features must be finite.,PASSED
+Training target finiteness,210300,0,Training targets must be finite.,PASSED
+Source preservation: historical,1,0,Source dataset must remain unchanged.,PASSED
+Source preservation: model_ready,1,0,Source dataset must remain unchanged.,PASSED

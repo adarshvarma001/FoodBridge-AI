@@ -1,0 +1,448 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Final Chronological Split Validation",
+    "validated_at": "2026-12-07T16:22:40.721584+00:00",
+    "split_strategy": "CHRONOLOGICAL",
+    "forecast_horizon_days": 1,
+    "forecast_protocol": "ROLLING_ONE_DAY_AHEAD",
+    "random_split_used": false,
+    "test_set_reserved": true,
+    "source_checksums": {
+        "historical": "1a6cfe57a0bfb31bb30dc5a2640ca4228c3a41f177d416d7b90ee6bb33ad9101",
+        "model_ready": "43062a007dcc64fba9f0732417fb453730f50d767c55c855d5566fb178ba256a"
+    },
+    "total_checks": 56,
+    "passed_checks": 56,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "split_summary": [
+        {
+            "split": "train",
+            "start_date": "2023-01-31",
+            "end_date": "2024-12-31",
+            "records": 210300,
+            "days": 701,
+            "ngos": 300,
+            "cities": 20,
+            "percentage": 65.7598,
+            "model_features": 12
+        },
+        {
+            "split": "validation",
+            "start_date": "2025-01-01",
+            "end_date": "2025-06-30",
+            "records": 54300,
+            "days": 181,
+            "ngos": 300,
+            "cities": 20,
+            "percentage": 16.9794,
+            "model_features": 12
+        },
+        {
+            "split": "test",
+            "start_date": "2025-07-01",
+            "end_date": "2025-12-31",
+            "records": 55200,
+            "days": 184,
+            "ngos": 300,
+            "cities": 20,
+            "percentage": 17.2608,
+            "model_features": 12
+        }
+    ],
+    "checks": [
+        {
+            "check_name": "train: expected record count",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Split must contain the expected records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: expected day count",
+            "records_checked": 701,
+            "error_count": 0,
+            "description": "Split must contain the expected dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: start date",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Split start date must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: end date",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Split end date must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: unique NGO count",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "All NGOs must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: unique city count",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "All cities must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: complete NGO coverage",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have complete daily coverage.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: complete daily coverage",
+            "records_checked": 701,
+            "error_count": 0,
+            "description": "Every date must contain all 300 NGOs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: duplicate primary keys",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "NGO-date keys must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: missing values",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Model-ready splits must contain no missing values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: required model columns",
+            "records_checked": 13,
+            "error_count": 0,
+            "description": "All features and target must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: expected record count",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "Split must contain the expected records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: expected day count",
+            "records_checked": 181,
+            "error_count": 0,
+            "description": "Split must contain the expected dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: start date",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "Split start date must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: end date",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "Split end date must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: unique NGO count",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "All NGOs must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: unique city count",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "All cities must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: complete NGO coverage",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have complete daily coverage.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: complete daily coverage",
+            "records_checked": 181,
+            "error_count": 0,
+            "description": "Every date must contain all 300 NGOs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: duplicate primary keys",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "NGO-date keys must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: missing values",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "Model-ready splits must contain no missing values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: required model columns",
+            "records_checked": 13,
+            "error_count": 0,
+            "description": "All features and target must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: expected record count",
+            "records_checked": 55200,
+            "error_count": 0,
+            "description": "Split must contain the expected records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: expected day count",
+            "records_checked": 184,
+            "error_count": 0,
+            "description": "Split must contain the expected dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: start date",
+            "records_checked": 55200,
+            "error_count": 0,
+            "description": "Split start date must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: end date",
+            "records_checked": 55200,
+            "error_count": 0,
+            "description": "Split end date must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: unique NGO count",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "All NGOs must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: unique city count",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "All cities must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: complete NGO coverage",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have complete daily coverage.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: complete daily coverage",
+            "records_checked": 184,
+            "error_count": 0,
+            "description": "Every date must contain all 300 NGOs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: duplicate primary keys",
+            "records_checked": 55200,
+            "error_count": 0,
+            "description": "NGO-date keys must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: missing values",
+            "records_checked": 55200,
+            "error_count": 0,
+            "description": "Model-ready splits must contain no missing values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: required model columns",
+            "records_checked": 13,
+            "error_count": 0,
+            "description": "All features and target must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-validation: date overlap",
+            "records_checked": 882,
+            "error_count": 0,
+            "description": "Different splits must not share dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-validation: primary key overlap",
+            "records_checked": 264600,
+            "error_count": 0,
+            "description": "No record may appear in multiple splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-validation: chronological order",
+            "records_checked": 264600,
+            "error_count": 0,
+            "description": "Earlier splits must precede later splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-test: date overlap",
+            "records_checked": 885,
+            "error_count": 0,
+            "description": "Different splits must not share dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-test: primary key overlap",
+            "records_checked": 265500,
+            "error_count": 0,
+            "description": "No record may appear in multiple splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-test: chronological order",
+            "records_checked": 265500,
+            "error_count": 0,
+            "description": "Earlier splits must precede later splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation-test: date overlap",
+            "records_checked": 365,
+            "error_count": 0,
+            "description": "Different splits must not share dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation-test: primary key overlap",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "No record may appear in multiple splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation-test: chronological order",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Earlier splits must precede later splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train-validation: boundary continuity",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Adjacent splits must have consecutive dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation-test: boundary continuity",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Adjacent splits must have consecutive dates.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Combined split record count",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Splits must cover the entire model-ready dataset.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Combined split duplicate keys",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Combined splits must contain unique records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Exact model-ready reconstruction",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Combined splits must reconstruct the original dataset.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Expected warm-up record count",
+            "records_checked": 9000,
+            "error_count": 0,
+            "description": "Each NGO must contribute 30 warm-up records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: warm-up exclusion",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Warm-up records must not enter model splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: warm-up exclusion",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "Warm-up records must not enter model splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: warm-up exclusion",
+            "records_checked": 55200,
+            "error_count": 0,
+            "description": "Warm-up records must not enter model splits.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "train: historical context availability",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "First-day forecasts require sufficient prior history.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "validation: historical context availability",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "First-day forecasts require sufficient prior history.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "test: historical context availability",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "First-day forecasts require sufficient prior history.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: historical",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Source dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: model_ready",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Source dataset must remain unchanged.",
+            "status": "PASSED"
+        }
+    ]
+}

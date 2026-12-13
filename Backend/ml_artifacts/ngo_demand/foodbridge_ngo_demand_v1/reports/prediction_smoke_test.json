@@ -1,0 +1,13 @@
+{
+    "predicted_meal_demand": 288.7346052556258,
+    "model_version": "foodbridge_ngo_demand_v1",
+    "forecast_horizon_days": 1,
+    "status": "SUCCESS",
+    "predicted_gross_demand": 288.7346052556258,
+    "available_food_stock": 100.0,
+    "daily_capacity_meals": 225.0,
+    "unmet_demand": 188.7346052556258,
+    "recommended_additional_meals": 125.0,
+    "demand_beyond_capacity": 63.73460525562581,
+    "remaining_unmet_after_allocation": 63.73460525562581
+}

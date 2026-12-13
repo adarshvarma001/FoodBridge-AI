@@ -1,0 +1,44 @@
+check_name,records_checked,error_count,description,status
+Prerequisite report: generation,1,0,Expected PASSED; found PASSED.,PASSED
+Prerequisite report: inventory,1,0,Expected PASSED; found PASSED.,PASSED
+Prerequisite report: history,1,0,Expected PASSED; found PASSED.,PASSED
+Prerequisite report: splits,1,0,Expected PASSED; found PASSED.,PASSED
+Prerequisite report: leakage,1,0,Expected PASSED; found PASSED.,PASSED
+Prerequisite report: statistics,1,0,Expected COMPLETED; found COMPLETED.,PASSED
+Prerequisite report: baselines,1,0,Expected COMPLETED; found COMPLETED.,PASSED
+Dataset shape: historical,328800,0,Dataset dimensions must match specification.,PASSED
+Dataset shape: model_ready,319800,0,Dataset dimensions must match specification.,PASSED
+Dataset shape: simulation_profiles,300,0,Dataset dimensions must match specification.,PASSED
+Dataset shape: holiday_calendar,21920,0,Dataset dimensions must match specification.,PASSED
+splits: historical checksum,1,0,Dataset must remain unchanged.,PASSED
+splits: model_ready checksum,1,0,Dataset must remain unchanged.,PASSED
+leakage: historical checksum,1,0,Dataset must remain unchanged.,PASSED
+leakage: model_ready checksum,1,0,Dataset must remain unchanged.,PASSED
+baselines: historical checksum,1,0,Dataset must remain unchanged.,PASSED
+baselines: model_ready checksum,1,0,Dataset must remain unchanged.,PASSED
+Statistical analysis checksum,1,0,Dataset must match statistical analysis.,PASSED
+Generation checksum: historical,1,0,Generated artifact must remain unchanged.,PASSED
+Generation checksum: model_ready,1,0,Generated artifact must remain unchanged.,PASSED
+Generation checksum: simulation_profiles,1,0,Generated artifact must remain unchanged.,PASSED
+Holiday calendar checksum,1,0,Calendar must match generation source.,PASSED
+Model feature count,12,0,Exactly twelve model features.,PASSED
+Unique model features,12,0,Feature names must be unique.,PASSED
+Target exclusion,12,0,Target cannot enter model inputs.,PASSED
+Categorical feature count,3,0,Three categorical features required.,PASSED
+Numerical feature count,9,0,Nine numerical features required.,PASSED
+Feature role consistency,12,0,Feature roles must match model inputs.,PASSED
+Chronological split record total,319800,0,Split counts must match model-ready dataset.,PASSED
+Forecast horizon,1,0,Forecast horizon must be one day.,PASSED
+Test statistics not calculated,1,0,Final test set must remain reserved.,PASSED
+Outlier preservation,1,0,Valid outliers must remain in the dataset.,PASSED
+Statistical analysis scope,2,0,Only train and validation may be analyzed.,PASSED
+Statistical figure count,12,0,All statistical figures must exist.,PASSED
+Baseline model count,6,0,All six baseline methods must be evaluated.,PASSED
+Baseline evaluation split,1,0,Baselines must use validation data.,PASSED
+Baseline validation records,54300,0,Validation record count must match.,PASSED
+Test baseline metrics not calculated,1,0,Test set must remain reserved.,PASSED
+ML training not started,1,0,ML training begins in the next stage.,PASSED
+Best baseline identity,1,0,Baseline ranking must be consistent.,PASSED
+Benchmark MAE consistency,1,0,Reported benchmark must match metrics.,PASSED
+Benchmark metric validity,1,0,Benchmark MAE must be positive and finite.,PASSED
+Baseline figure count,7,0,All baseline figures must exist.,PASSED

@@ -1,0 +1,139 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "validation_stage": "Relational Integrity",
+    "generated_at": "2026-12-07T15:32:56.690343+00:00",
+    "total_checks": 18,
+    "passed_checks": 18,
+    "failed_checks": 0,
+    "total_detected_errors": 0,
+    "overall_status": "PASSED",
+    "checks": [
+        {
+            "check_name": "NGO city foreign key",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "city_id must reference an existing city_id.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO city consistency",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "city must match the corresponding city.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO state consistency",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "state must match the corresponding state.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Demand NGO foreign key",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "ngo_id must reference an existing ngo_id.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Demand city consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "city must match the corresponding city.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Demand ngo_type consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "ngo_type must match the corresponding ngo_type.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Demand beneficiary_group consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "beneficiary_group must match the corresponding beneficiary_group.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Demand daily_capacity_meals consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "daily_capacity_meals must match the corresponding daily_capacity_meals.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Proximity source_ngo_id foreign key",
+            "records_checked": 1500,
+            "error_count": 0,
+            "description": "source_ngo_id must reference an existing ngo_id.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Proximity nearest_ngo_id foreign key",
+            "records_checked": 1500,
+            "error_count": 0,
+            "description": "nearest_ngo_id must reference an existing ngo_id.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Proximity source city consistency",
+            "records_checked": 1500,
+            "error_count": 0,
+            "description": "source_city must match the corresponding city.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Proximity destination city consistency",
+            "records_checked": 1500,
+            "error_count": 0,
+            "description": "nearest_city must match the corresponding city.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Proximity self-reference",
+            "records_checked": 1500,
+            "error_count": 0,
+            "description": "An NGO cannot be its own neighbour.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Duplicate NGO neighbours",
+            "records_checked": 1500,
+            "error_count": 0,
+            "description": "Each source NGO must have unique neighbouring NGOs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Proximity rank consistency",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have exactly ranks [1, 2, 3, 4, 5].",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "City NGO coverage",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "Every city must contain an NGO.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO demand coverage",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have demand records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO proximity coverage",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have proximity records.",
+            "status": "PASSED"
+        }
+    ]
+}

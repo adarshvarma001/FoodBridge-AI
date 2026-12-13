@@ -1,0 +1,93 @@
+{
+    "project": "FoodBridge AI",
+    "package": "foodbridge_ngo_demand_v1",
+    "checksum_algorithm": "SHA256",
+    "total_files": 17,
+    "files": [
+        {
+            "relative_path": "MODEL_CARD.md",
+            "size_bytes": 1044,
+            "sha256": "d6aec844e335a21cf4c90b9097b6fffd02fc3580b5defc4baf20da8666eaf647"
+        },
+        {
+            "relative_path": "README.md",
+            "size_bytes": 1626,
+            "sha256": "99f7a7a0bc1e9dd694dc785ef087779d9e2828e7847225f0ecd246dd251c7a11"
+        },
+        {
+            "relative_path": "models/foodbridge_ngo_demand_model_v1.joblib",
+            "size_bytes": 609099,
+            "sha256": "161f520b045b05a64fdd4a34f2b78b51a72d36de7e333417be60602d823e4ceb"
+        },
+        {
+            "relative_path": "models/model_metadata.json",
+            "size_bytes": 3409,
+            "sha256": "1e5505ebfa0c54a40397283b5ec42b3fd4ebe3c050a51189c2e0027615c7cc54"
+        },
+        {
+            "relative_path": "reports/automated_test_results.txt",
+            "size_bytes": 2016,
+            "sha256": "aff266d577af7487fbdaf6bbdd43f3bcc42032c923ec0533932b6d5a92e6b746"
+        },
+        {
+            "relative_path": "reports/deployment_readiness_report.json",
+            "size_bytes": 1160,
+            "sha256": "3c6345b469cf6dc6a7f049e612a7d3559be2d4cefc8aa788275249fdc9eedd89"
+        },
+        {
+            "relative_path": "reports/final_model_evaluation_report.json",
+            "size_bytes": 6095,
+            "sha256": "52cbf134601840fe34b42611bc40c414ea8495142ca3f83872751dcdcada746a"
+        },
+        {
+            "relative_path": "reports/prediction_smoke_test.json",
+            "size_bytes": 465,
+            "sha256": "955d31c8e9b7cd3cac20bc9c2e0ee6ba9c397aacc265f5b550a9a1ad7cca1ef5"
+        },
+        {
+            "relative_path": "requirements.txt",
+            "size_bytes": 91,
+            "sha256": "b380d8539126c0cf58114374fdf9ba65dda71ef76ddc7f9d87ae0508ef40b8c2"
+        },
+        {
+            "relative_path": "src/__init__.py",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+            "relative_path": "src/allocation.py",
+            "size_bytes": 1550,
+            "sha256": "b4ab789a03807126cae02ae9f682bbd6e8eaacf54aec4042181484bc71b3b6b0"
+        },
+        {
+            "relative_path": "src/foodbridge_preprocessing.py",
+            "size_bytes": 4202,
+            "sha256": "6492c4667ae37748db29b20e3b9481df097d08b17636ff59536ac0653cdb44c8"
+        },
+        {
+            "relative_path": "src/predict.py",
+            "size_bytes": 4383,
+            "sha256": "e84f3a44a719bfb8d24e1b37de52ac58e601070e95602d8e78ac94660a7163be"
+        },
+        {
+            "relative_path": "src/validation.py",
+            "size_bytes": 2901,
+            "sha256": "3e39b1eb8f3e58fe0a3bb0ed027779154236f050146017e01daccfff58207d88"
+        },
+        {
+            "relative_path": "tests/__init__.py",
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+            "relative_path": "tests/sample_inputs.json",
+            "size_bytes": 4171,
+            "sha256": "df447b263e83149ae2d5f83e6cec51b465a72df5f2060629c5d40a2b26115256"
+        },
+        {
+            "relative_path": "tests/test_prediction.py",
+            "size_bytes": 6241,
+            "sha256": "4899a0dda7a6ebac72e833f6075428294304a547846fe92fdfe412cf17d1a131"
+        }
+    ]
+}

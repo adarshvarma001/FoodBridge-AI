@@ -1,0 +1,18 @@
+feature,status,reason
+ngo_id,IDENTIFIER,Used for grouping and entity lookup; may be evaluated as a categorical feature.
+date,TEMPORAL_KEY,Used for chronological splitting and calendar feature generation.
+city,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+ngo_type,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+beneficiary_group,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+daily_capacity_meals,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+current_beneficiaries,REQUIRES_TIMESTAMP,Availability at forecast cutoff must be established.
+previous_day_demand,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+previous_week_avg_demand,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+previous_month_avg_demand,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+available_food_stock,REQUIRES_TIMESTAMP,Availability at forecast cutoff must be established.
+days_since_last_donation,REQUIRES_TIMESTAMP,Availability at forecast cutoff must be established.
+day_of_week,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+month,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+is_weekend,CANDIDATE_FEATURE,"Available or derivable before the forecast, subject to data contract."
+is_holiday,REQUIRES_CORRECTION,Existing city-date holiday inconsistency must be corrected.
+expected_meal_demand,TARGET_ONLY,Future demand cannot be used as an input feature.

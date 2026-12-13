@@ -1,0 +1,69 @@
+{
+    "project": "FoodBridge AI",
+    "package_name": "foodbridge_ngo_demand_v1_colab",
+    "export_version": "1.0.0",
+    "model_version": "foodbridge_ngo_demand_v1",
+    "created_at": "2026-12-07T16:40:33.577570+00:00",
+    "checksum_algorithm": "SHA-256",
+    "manifest_self_excluded": true,
+    "tracked_files": 14,
+    "total_package_files": 15,
+    "files": {
+        "DATASET_CARD.md": {
+            "size_bytes": 2688,
+            "sha256": "5fec63af2a1f18c4919330d1f83a741f9fade3f1a3e6ed5af51f033c3bf5035c"
+        },
+        "DATASET_DESIGN.md": {
+            "size_bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "datasets/foodbridge_holiday_calendar.csv": {
+            "size_bytes": 1309554,
+            "sha256": "67f8f511638d624d62a1e5cafdbbc03c54d3bfed8c5f7be90f2572aba41cb1b2"
+        },
+        "datasets/foodbridge_ngo_demand_model_ready.csv": {
+            "size_bytes": 33305113,
+            "sha256": "43062a007dcc64fba9f0732417fb453730f50d767c55c855d5566fb178ba256a"
+        },
+        "datasets/foodbridge_ngo_demand_v1.csv": {
+            "size_bytes": 34233177,
+            "sha256": "1a6cfe57a0bfb31bb30dc5a2640ca4228c3a41f177d416d7b90ee6bb33ad9101"
+        },
+        "datasets/foodbridge_ngo_simulation_profiles.csv": {
+            "size_bytes": 60988,
+            "sha256": "51775d6cb718a976039a38c598b88af625cda2ebf8d121712604443974fb977d"
+        },
+        "metadata/model_config.json": {
+            "size_bytes": 5038,
+            "sha256": "a70136cac6f465f68de136effdedaf0418148070fc397fb46e5b1a6c837c58b9"
+        },
+        "reports/final_baseline_evaluation_report.json": {
+            "size_bytes": 5860,
+            "sha256": "5d7abe1ebcc5ab83a2dfed2b0b63483e241d4bdb20834733e9aafd046030fbe9"
+        },
+        "reports/final_baseline_metrics.csv": {
+            "size_bytes": 1704,
+            "sha256": "e0e91c795921a79ff30930d3440df9c866c6d7ce5458f9bd2ad2857eaf7552fd"
+        },
+        "reports/final_chronological_split_summary.csv": {
+            "size_bytes": 254,
+            "sha256": "c3427fc52323bf3c263028faf79f0dc6d7dc0aa2e27efbcf52b676b111943795"
+        },
+        "reports/final_data_leakage_report.json": {
+            "size_bytes": 11876,
+            "sha256": "ba3d2ff4caaa58889438c23999a7a6ee6aa2149dbcc289e89cd0480f12e88bba"
+        },
+        "reports/final_dataset_readiness_report.json": {
+            "size_bytes": 17617,
+            "sha256": "fa264ce7fcd910ea593c320378d5b98af4701b819381344988bcb6af9f3b8f47"
+        },
+        "reports/final_feature_availability_audit.csv": {
+            "size_bytes": 1394,
+            "sha256": "5e9a6c833af1233071b833f316a36aceef0b00ec1fab7511c2ae059cdb3864ac"
+        },
+        "requirements.txt": {
+            "size_bytes": 78,
+            "sha256": "1026b1af1370870f0bb67a95182f9b522ff7ef7f19f771990bef43a6003d52c2"
+        }
+    }
+}

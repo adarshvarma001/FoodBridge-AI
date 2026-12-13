@@ -1,0 +1,103 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Final Statistical Distribution Analysis",
+    "generated_at": "2026-12-07T16:28:52.692616+00:00",
+    "dataset_type": "SYNTHETIC",
+    "analysis_scope": [
+        "train",
+        "validation"
+    ],
+    "test_statistics_calculated": false,
+    "source_sha256": "43062a007dcc64fba9f0732417fb453730f50d767c55c855d5566fb178ba256a",
+    "model_feature_count": 12,
+    "numerical_columns_analyzed": 12,
+    "categorical_features_analyzed": 3,
+    "operational_statistics": {
+        "train": {
+            "records": 210300,
+            "total_demand": 146372659,
+            "mean_demand": 696.0183499762244,
+            "median_demand": 635.0,
+            "minimum_demand": 67,
+            "maximum_demand": 2611,
+            "mean_capacity": 582.42,
+            "mean_stock": 203.10048383262006,
+            "median_stock": 175.71,
+            "zero_stock_records": 33353,
+            "zero_stock_percentage": 15.859724203518782,
+            "demand_exceeding_capacity_records": 140561,
+            "demand_exceeding_capacity_percentage": 66.83832620066572,
+            "stock_exceeding_capacity_records": 0,
+            "stock_exceeding_demand_records": 6599,
+            "total_snapshot_unmet_demand": 104373347.57999997,
+            "total_demand_beyond_capacity": 33096298.0,
+            "total_snapshot_allocatable_requirement": 71277049.58000001,
+            "mean_meals_per_beneficiary": 1.5687254226178438
+        },
+        "validation": {
+            "records": 54300,
+            "total_demand": 39850744,
+            "mean_demand": 733.8995211786372,
+            "median_demand": 664.0,
+            "minimum_demand": 79,
+            "maximum_demand": 2748,
+            "mean_capacity": 582.42,
+            "mean_stock": 201.29331178637202,
+            "median_stock": 174.42,
+            "zero_stock_records": 8799,
+            "zero_stock_percentage": 16.204419889502763,
+            "demand_exceeding_capacity_records": 38618,
+            "demand_exceeding_capacity_percentage": 71.11970534069981,
+            "stock_exceeding_capacity_records": 0,
+            "stock_exceeding_demand_records": 1320,
+            "total_snapshot_unmet_demand": 29079933.9,
+            "total_demand_beyond_capacity": 10199142.0,
+            "total_snapshot_allocatable_requirement": 18880791.9,
+            "mean_meals_per_beneficiary": 1.5668971452591365
+        },
+        "combined": {
+            "records": 264600,
+            "total_demand": 186223403,
+            "mean_demand": 703.7921504157218,
+            "median_demand": 641.0,
+            "minimum_demand": 67,
+            "maximum_demand": 2748,
+            "mean_capacity": 582.42,
+            "mean_stock": 202.72962426303854,
+            "median_stock": 175.41,
+            "zero_stock_records": 42152,
+            "zero_stock_percentage": 15.930461073318217,
+            "demand_exceeding_capacity_records": 179179,
+            "demand_exceeding_capacity_percentage": 67.71693121693121,
+            "stock_exceeding_capacity_records": 0,
+            "stock_exceeding_demand_records": 7919,
+            "total_snapshot_unmet_demand": 133453281.47999997,
+            "total_demand_beyond_capacity": 43295440.0,
+            "total_snapshot_allocatable_requirement": 90157841.48000002,
+            "mean_meals_per_beneficiary": 1.568350231912712
+        }
+    },
+    "drift_summary": {
+        "low_drift": 14,
+        "moderate_drift": 0,
+        "high_drift": 1,
+        "high_drift_features": [
+            "month"
+        ]
+    },
+    "outlier_policy": "RETAIN_FOR_REVIEW",
+    "outliers_removed": false,
+    "grouped_report_files": [
+        "final_city_demand_statistics.csv",
+        "final_ngo_type_demand_statistics.csv",
+        "final_beneficiary_group_demand_statistics.csv",
+        "final_monthly_demand_statistics.csv",
+        "final_yearly_demand_statistics.csv",
+        "final_weekday_demand_statistics.csv",
+        "final_weekend_demand_statistics.csv",
+        "final_holiday_demand_statistics.csv"
+    ],
+    "figures_generated": 12,
+    "overall_status": "COMPLETED"
+}

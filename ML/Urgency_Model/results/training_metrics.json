@@ -1,0 +1,130 @@
+{
+    "model_name": "FoodBridge AI Urgency Prediction",
+    "model_version": "foodbridge_urgency_v1_scaled",
+    "model_parameters": {
+        "solver": "lbfgs",
+        "max_iter": 3000,
+        "C": 1.0,
+        "random_state": 42
+    },
+    "random_state": 42,
+    "test_size": 0.2,
+    "features": [
+        "food_type",
+        "food_category",
+        "quantity_kg",
+        "meal_count",
+        "food_age_hours",
+        "storage_condition",
+        "remaining_usable_hours",
+        "pickup_deadline_hours",
+        "packaging_type",
+        "preparation_hour"
+    ],
+    "evaluation": {
+        "accuracy": 0.909,
+        "weighted_precision": 0.9105741798535828,
+        "weighted_recall": 0.909,
+        "weighted_f1": 0.9094049123517097,
+        "macro_f1": 0.90844228381386,
+        "critical_high_to_low_errors": 0,
+        "test_records": 2000,
+        "confusion_matrix": [
+            [
+                460,
+                0,
+                46
+            ],
+            [
+                0,
+                368,
+                35
+            ],
+            [
+                82,
+                19,
+                990
+            ]
+        ],
+        "class_order": [
+            "HIGH",
+            "LOW",
+            "MEDIUM"
+        ]
+    },
+    "cross_validation": {
+        "accuracy": {
+            "mean": 0.89925,
+            "std": 0.006535958231200695,
+            "fold_scores": [
+                0.895,
+                0.895,
+                0.9025,
+                0.910625,
+                0.893125
+            ]
+        },
+        "precision": {
+            "mean": 0.8997552200440848,
+            "std": 0.006291212823934513,
+            "fold_scores": [
+                0.8963786181139122,
+                0.8952719177257228,
+                0.9027910414247,
+                0.910697890250129,
+                0.8936366327059596
+            ]
+        },
+        "recall": {
+            "mean": 0.89925,
+            "std": 0.006535958231200695,
+            "fold_scores": [
+                0.895,
+                0.895,
+                0.9025,
+                0.910625,
+                0.893125
+            ]
+        },
+        "weighted_f1": {
+            "mean": 0.8994080518128748,
+            "std": 0.006415268215613843,
+            "fold_scores": [
+                0.8954862871807556,
+                0.8951137713158712,
+                0.9026140518134699,
+                0.9105481347844514,
+                0.8932780139698258
+            ]
+        },
+        "macro_f1": {
+            "mean": 0.898334418808353,
+            "std": 0.006795042446416276,
+            "fold_scores": [
+                0.8952045385838923,
+                0.8938627177956352,
+                0.9013050625502667,
+                0.9101767767070275,
+                0.8911229984049432
+            ]
+        }
+    },
+    "original_model_comparison": {
+        "original_checksum_verified": true,
+        "original_accuracy": 0.909,
+        "retrained_accuracy": 0.909,
+        "reference_accuracy": 0.909,
+        "prediction_agreement": 1.0,
+        "exact_prediction_match": true,
+        "probability_match": true,
+        "maximum_probability_difference": 8.550637975446307e-11
+    },
+    "retrained_model_sha256": "17ce296a04ee39f2324fe9b5b488bb57002c48ed2b37c10092792a4b4020be19",
+    "environment": {
+        "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "scikit_learn": "1.6.1",
+        "pandas": "2.2.3",
+        "numpy": "2.2.6",
+        "joblib": "1.6.0"
+    }
+}

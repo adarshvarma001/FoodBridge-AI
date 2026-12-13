@@ -1,0 +1,254 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Final Historical Reconstruction",
+    "validated_at": "2026-12-07T16:20:57.429227+00:00",
+    "total_checks": 21,
+    "passed_checks": 21,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "historical_windows": {
+        "previous_day_demand": 1,
+        "previous_week_avg_demand": 7,
+        "previous_month_avg_demand": 30
+    },
+    "feature_statistics": {
+        "historical": {
+            "previous_day_demand": {
+                "records_checked": 328800,
+                "matching_records": 328800,
+                "mismatched_records": 0,
+                "expected_missing_values": 300,
+                "actual_missing_values": 300,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "tolerance": 0.0
+            },
+            "previous_week_avg_demand": {
+                "records_checked": 328800,
+                "matching_records": 328800,
+                "mismatched_records": 0,
+                "expected_missing_values": 300,
+                "actual_missing_values": 300,
+                "maximum_absolute_difference": 0.00428571428574287,
+                "mean_absolute_difference": 0.002437608175678439,
+                "tolerance": 0.005001
+            },
+            "previous_month_avg_demand": {
+                "records_checked": 328800,
+                "matching_records": 328800,
+                "mismatched_records": 0,
+                "expected_missing_values": 300,
+                "actual_missing_values": 300,
+                "maximum_absolute_difference": 0.005000000000109139,
+                "mean_absolute_difference": 0.0022110806333461627,
+                "tolerance": 0.005001
+            }
+        },
+        "model_ready": {
+            "previous_day_demand": {
+                "records_checked": 319800,
+                "matching_records": 319800,
+                "mismatched_records": 0,
+                "expected_missing_values": 0,
+                "actual_missing_values": 0,
+                "maximum_absolute_difference": 0.0,
+                "mean_absolute_difference": 0.0,
+                "tolerance": 0.0
+            },
+            "previous_week_avg_demand": {
+                "records_checked": 319800,
+                "matching_records": 319800,
+                "mismatched_records": 0,
+                "expected_missing_values": 0,
+                "actual_missing_values": 0,
+                "maximum_absolute_difference": 0.00428571428574287,
+                "mean_absolute_difference": 0.002447230411852592,
+                "tolerance": 0.005001
+            },
+            "previous_month_avg_demand": {
+                "records_checked": 319800,
+                "matching_records": 319800,
+                "mismatched_records": 0,
+                "expected_missing_values": 0,
+                "actual_missing_values": 0,
+                "maximum_absolute_difference": 0.0033333333335576754,
+                "mean_absolute_difference": 0.0022209818636648336,
+                "tolerance": 0.005001
+            }
+        }
+    },
+    "window_availability": {
+        "previous_day_demand": {
+            "window_days": 1,
+            "records_without_full_window": 300,
+            "records_with_full_window": 328500
+        },
+        "previous_week_avg_demand": {
+            "window_days": 7,
+            "records_without_full_window": 2100,
+            "records_with_full_window": 326700
+        },
+        "previous_month_avg_demand": {
+            "window_days": 30,
+            "records_without_full_window": 9000,
+            "records_with_full_window": 319800
+        }
+    },
+    "causality_test": {
+        "modified_date": "2023-03-02",
+        "modified_records": 300,
+        "demand_increment": 1000,
+        "source_dataset_modified": false
+    },
+    "total_feature_mismatches": 0,
+    "checks": [
+        {
+            "check_name": "Continuous daily NGO history",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Historical windows require consecutive daily records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: reconstruction key alignment",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Every record must have a reconstructed match.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: previous_day_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Stored historical values must match reconstruction.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: previous_week_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Stored historical values must match reconstruction.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: previous_month_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Stored historical values must match reconstruction.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: reconstruction key alignment",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Every record must have a reconstructed match.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: previous_day_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Stored historical values must match reconstruction.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: previous_week_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Stored historical values must match reconstruction.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: previous_month_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Stored historical values must match reconstruction.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "First-day NGO records",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Each NGO must have exactly one first-day record.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Correct initial missing values: previous_day_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only the first day may have missing lag values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Correct initial missing values: previous_week_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only the first day may have missing lag values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Correct initial missing values: previous_month_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only the first day may have missing lag values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready full historical windows",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Every model-ready record must have 30 prior days.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready historical missing values",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "All model-ready lag features must be available.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Causality preservation: previous_day_demand",
+            "records_checked": 18300,
+            "error_count": 0,
+            "description": "Changing current demand must not affect current or past features.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Causality preservation: previous_week_avg_demand",
+            "records_checked": 18300,
+            "error_count": 0,
+            "description": "Changing current demand must not affect current or past features.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Causality preservation: previous_month_avg_demand",
+            "records_checked": 18300,
+            "error_count": 0,
+            "description": "Changing current demand must not affect current or past features.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Next-day response: previous_day_demand",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Historical features must respond only after demand becomes known.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Next-day response: previous_week_avg_demand",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Historical features must respond only after demand becomes known.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Next-day response: previous_month_avg_demand",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Historical features must respond only after demand becomes known.",
+            "status": "PASSED"
+        }
+    ]
+}

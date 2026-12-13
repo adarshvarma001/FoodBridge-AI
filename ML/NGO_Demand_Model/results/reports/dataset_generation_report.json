@@ -1,0 +1,237 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Synthetic Dataset Generation",
+    "dataset_type": "SYNTHETIC",
+    "generated_at": "2026-12-07T16:10:52.838347+00:00",
+    "random_state": 42,
+    "generation_parameters": {
+        "annual_growth_range": [
+            0.01,
+            0.08
+        ],
+        "meals_per_beneficiary_range": [
+            0.8,
+            2.2
+        ],
+        "seasonal_amplitude_range": [
+            0.03,
+            0.15
+        ],
+        "weekend_multiplier_range": [
+            0.95,
+            1.12
+        ],
+        "holiday_multiplier_range": [
+            0.9,
+            1.2
+        ],
+        "historical_persistence_range": [
+            0.2,
+            0.65
+        ],
+        "random_noise_std_range": [
+            0.03,
+            0.1
+        ],
+        "unexpected_event_probability": 0.03,
+        "unexpected_event_multiplier_range": [
+            0.8,
+            1.35
+        ]
+    },
+    "source_checksums": {
+        "city_master": "e21c9d021e687a1e562ed309423acf30032f942ec2dd99b88e1c6106ac6e887c",
+        "ngo_master": "14f95fc5cac24fc60a1901ce6cc6bfebb5c0345b623af1cb9cad7a8c0c4266fe",
+        "ngo_proximity": "d527d44bb0bac5005258db17604e309cc69f0a5a6a773217bbb725d494b0af48",
+        "ngo_demand": "d973f85e0a306d43adfdfad213c6d663d467b707d00c079f024ef86b0f324954",
+        "holiday_calendar": "67f8f511638d624d62a1e5cafdbbc03c54d3bfed8c5f7be90f2572aba41cb1b2"
+    },
+    "total_checks": 19,
+    "passed_checks": 19,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "checks": [
+        {
+            "check_name": "Expected generated records",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Complete three-year NGO history.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Expected model-ready records",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Records after historical warm-up.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Generated dataset schema",
+            "records_checked": 17,
+            "error_count": 0,
+            "description": "Generated schema must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Duplicate primary keys",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "NGO-date combinations must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready missing values",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model-ready data must not contain nulls.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Valid NGO foreign keys",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "All NGOs must exist in master data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Complete NGO histories",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have 1096 daily records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Demand must not be negative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Positive beneficiary count",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Beneficiary population must be positive.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Positive daily capacity",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Daily capacity must be positive.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative food stock",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Food stock cannot be negative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Stock within simulated capacity",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory follows simulated stock limit.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative donation history",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Donation age cannot be negative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "City-date holiday consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "NGOs in the same city share holiday flags.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "day_of_week calendar alignment",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Generated feature must match calendar.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "month calendar alignment",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Generated feature must match calendar.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "is_weekend calendar alignment",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Generated feature must match calendar.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "is_holiday calendar alignment",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Generated feature must match calendar.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Original source preservation",
+            "records_checked": 5,
+            "error_count": 0,
+            "description": "Source datasets must remain unchanged.",
+            "status": "PASSED"
+        }
+    ],
+    "analysis": {
+        "generated_records": 328800,
+        "model_ready_records": 319800,
+        "warmup_records_removed": 9000,
+        "unique_ngos": 300,
+        "unique_cities": 20,
+        "start_date": "2023-01-01",
+        "end_date": "2025-12-31",
+        "minimum_demand": 67,
+        "maximum_demand": 2748,
+        "mean_demand": 710.6551,
+        "median_demand": 647.0,
+        "demand_standard_deviation": 386.3861,
+        "total_meal_demand": 233663387,
+        "zero_demand_records": 0,
+        "records_exceeding_capacity": 225410,
+        "percentage_exceeding_capacity": 68.5554,
+        "average_meals_per_beneficiary": 1.5685,
+        "average_food_stock": 202.4029,
+        "zero_stock_records": 52553,
+        "holiday_records": 16995,
+        "weekend_records": 93900,
+        "chronological_split": {
+            "training_records": 210300,
+            "validation_records": 54300,
+            "testing_records": 55200
+        }
+    },
+    "output_files": {
+        "foodbridge_ngo_demand_v1.csv": {
+            "rows": 328800,
+            "columns": 17,
+            "sha256": "1a6cfe57a0bfb31bb30dc5a2640ca4228c3a41f177d416d7b90ee6bb33ad9101",
+            "size_bytes": 34233177
+        },
+        "foodbridge_ngo_demand_model_ready.csv": {
+            "rows": 319800,
+            "columns": 17,
+            "sha256": "43062a007dcc64fba9f0732417fb453730f50d767c55c855d5566fb178ba256a",
+            "size_bytes": 33305113
+        },
+        "foodbridge_ngo_simulation_profiles.csv": {
+            "rows": 300,
+            "columns": 11,
+            "sha256": "51775d6cb718a976039a38c598b88af625cda2ebf8d121712604443974fb977d",
+            "size_bytes": 60988
+        }
+    }
+}

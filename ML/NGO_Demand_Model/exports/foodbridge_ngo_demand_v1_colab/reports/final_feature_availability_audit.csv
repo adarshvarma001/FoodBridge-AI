@@ -1,0 +1,18 @@
+feature,role,availability,included_in_model,source_or_assumption
+ngo_id,IDENTIFIER,IDENTIFIER,False,Used for grouping and lookup
+date,TEMPORAL_IDENTIFIER,IDENTIFIER,False,Used for chronological splitting
+city,MODEL_FEATURE,KNOWN,True,NGO master data
+ngo_type,MODEL_FEATURE,KNOWN,True,NGO master data
+beneficiary_group,MODEL_FEATURE,KNOWN,True,NGO master data
+daily_capacity_meals,MODEL_FEATURE,KNOWN,True,Configured NGO capacity
+current_beneficiaries,MODEL_FEATURE,CONDITIONAL,True,Planned or estimated beneficiary count available before the forecast cutoff.
+previous_day_demand,MODEL_FEATURE,HISTORICAL,True,Observed demand before forecast date
+previous_week_avg_demand,MODEL_FEATURE,HISTORICAL,True,Mean demand from preceding seven days
+previous_month_avg_demand,MODEL_FEATURE,HISTORICAL,True,Mean demand from preceding thirty days
+available_food_stock,ALLOCATION_FEATURE,OPERATIONAL,False,Used by allocation module
+days_since_last_donation,OPERATIONAL_FEATURE,OPERATIONAL,False,Used by operational module
+day_of_week,MODEL_FEATURE,KNOWN_IN_ADVANCE,True,Derived from forecast date
+month,MODEL_FEATURE,KNOWN_IN_ADVANCE,True,Derived from forecast date
+is_weekend,MODEL_FEATURE,KNOWN_IN_ADVANCE,True,Derived from forecast date
+is_holiday,MODEL_FEATURE,KNOWN_IN_ADVANCE,True,Regional holiday calendar
+expected_meal_demand,TARGET,FUTURE_TARGET,False,Unavailable at forecast time

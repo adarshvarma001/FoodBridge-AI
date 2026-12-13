@@ -1,0 +1,148 @@
+check_name,records_checked,error_count,description,status
+Generation report status,1,0,Dataset generation must have passed.,PASSED
+Checksum: foodbridge_ngo_demand_v1.csv,1,0,Saved dataset must match its recorded checksum.,PASSED
+Checksum: foodbridge_ngo_demand_model_ready.csv,1,0,Saved dataset must match its recorded checksum.,PASSED
+Checksum: foodbridge_ngo_simulation_profiles.csv,1,0,Saved dataset must match its recorded checksum.,PASSED
+Source preservation: city_master,1,0,Original source must remain unchanged.,PASSED
+Source preservation: ngo_master,1,0,Original source must remain unchanged.,PASSED
+Source preservation: ngo_proximity,1,0,Original source must remain unchanged.,PASSED
+Source preservation: ngo_demand,1,0,Original source must remain unchanged.,PASSED
+Source preservation: holiday_calendar,1,0,Original source must remain unchanged.,PASSED
+Dataset dimensions: historical,328800,0,"Expected shape: (328800, 17)",PASSED
+Dataset dimensions: model_ready,319800,0,"Expected shape: (319800, 17)",PASSED
+Dataset dimensions: profiles,300,0,"Expected shape: (300, 11)",PASSED
+Dataset dimensions: calendar,21920,0,"Expected shape: (21920, 10)",PASSED
+historical: column schema,17,0,Dataset columns must match configuration.,PASSED
+historical: required ML features,12,0,All configured model features must exist.,PASSED
+historical: target column,1,0,Target variable must exist.,PASSED
+historical: categorical type city,328800,0,Categorical feature must contain strings.,PASSED
+historical: categorical type ngo_type,328800,0,Categorical feature must contain strings.,PASSED
+historical: categorical type beneficiary_group,328800,0,Categorical feature must contain strings.,PASSED
+historical: numerical type daily_capacity_meals,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type current_beneficiaries,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type previous_day_demand,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type previous_week_avg_demand,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type previous_month_avg_demand,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type day_of_week,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type month,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type is_weekend,328800,0,Numerical feature must be numeric.,PASSED
+historical: numerical type is_holiday,328800,0,Numerical feature must be numeric.,PASSED
+historical: duplicate primary keys,328800,0,NGO-date combinations must be unique.,PASSED
+historical: missing primary keys,328800,0,Primary keys cannot be missing.,PASSED
+historical: unique NGO count,300,0,All 300 NGOs must be represented.,PASSED
+historical: unique city count,20,0,All 20 cities must be represented.,PASSED
+historical: records per NGO,300,0,Every NGO must have complete daily coverage.,PASSED
+historical: valid dates,328800,0,Every record must contain a valid date.,PASSED
+historical: missing NGO-date records,328800,0,Every expected NGO-date must exist.,PASSED
+historical: unexpected NGO-date records,328800,0,Records must remain inside the expected date range.,PASSED
+historical: infinite numerical values,328800,0,Numerical values must not be infinite.,PASSED
+historical: nonnegative expected_meal_demand,328800,0,Values must be nonnegative.,PASSED
+historical: nonnegative available_food_stock,328800,0,Values must be nonnegative.,PASSED
+historical: nonnegative days_since_last_donation,328800,0,Values must be nonnegative.,PASSED
+historical: nonnegative previous_day_demand,328800,0,Values must be nonnegative.,PASSED
+historical: nonnegative previous_week_avg_demand,328800,0,Values must be nonnegative.,PASSED
+historical: nonnegative previous_month_avg_demand,328800,0,Values must be nonnegative.,PASSED
+historical: positive daily_capacity_meals,328800,0,Values must be greater than zero.,PASSED
+historical: positive current_beneficiaries,328800,0,Values must be greater than zero.,PASSED
+historical: integer values expected_meal_demand,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values daily_capacity_meals,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values current_beneficiaries,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values days_since_last_donation,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values day_of_week,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values month,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values is_weekend,328800,0,Column must contain whole-number values.,PASSED
+historical: integer values is_holiday,328800,0,Column must contain whole-number values.,PASSED
+historical: valid range day_of_week,328800,0,"Allowed range: (0, 6)",PASSED
+historical: valid range month,328800,0,"Allowed range: (1, 12)",PASSED
+historical: valid range is_weekend,328800,0,"Allowed range: (0, 1)",PASSED
+historical: valid range is_holiday,328800,0,"Allowed range: (0, 1)",PASSED
+historical: inventory capacity constraint,328800,0,Inventory must respect the simulated stock limit.,PASSED
+model_ready: column schema,17,0,Dataset columns must match configuration.,PASSED
+model_ready: required ML features,12,0,All configured model features must exist.,PASSED
+model_ready: target column,1,0,Target variable must exist.,PASSED
+model_ready: categorical type city,319800,0,Categorical feature must contain strings.,PASSED
+model_ready: categorical type ngo_type,319800,0,Categorical feature must contain strings.,PASSED
+model_ready: categorical type beneficiary_group,319800,0,Categorical feature must contain strings.,PASSED
+model_ready: numerical type daily_capacity_meals,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type current_beneficiaries,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type previous_day_demand,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type previous_week_avg_demand,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type previous_month_avg_demand,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type day_of_week,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type month,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type is_weekend,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: numerical type is_holiday,319800,0,Numerical feature must be numeric.,PASSED
+model_ready: duplicate primary keys,319800,0,NGO-date combinations must be unique.,PASSED
+model_ready: missing primary keys,319800,0,Primary keys cannot be missing.,PASSED
+model_ready: unique NGO count,300,0,All 300 NGOs must be represented.,PASSED
+model_ready: unique city count,20,0,All 20 cities must be represented.,PASSED
+model_ready: records per NGO,300,0,Every NGO must have complete daily coverage.,PASSED
+model_ready: valid dates,319800,0,Every record must contain a valid date.,PASSED
+model_ready: missing NGO-date records,319800,0,Every expected NGO-date must exist.,PASSED
+model_ready: unexpected NGO-date records,319800,0,Records must remain inside the expected date range.,PASSED
+model_ready: infinite numerical values,319800,0,Numerical values must not be infinite.,PASSED
+model_ready: nonnegative expected_meal_demand,319800,0,Values must be nonnegative.,PASSED
+model_ready: nonnegative available_food_stock,319800,0,Values must be nonnegative.,PASSED
+model_ready: nonnegative days_since_last_donation,319800,0,Values must be nonnegative.,PASSED
+model_ready: nonnegative previous_day_demand,319800,0,Values must be nonnegative.,PASSED
+model_ready: nonnegative previous_week_avg_demand,319800,0,Values must be nonnegative.,PASSED
+model_ready: nonnegative previous_month_avg_demand,319800,0,Values must be nonnegative.,PASSED
+model_ready: positive daily_capacity_meals,319800,0,Values must be greater than zero.,PASSED
+model_ready: positive current_beneficiaries,319800,0,Values must be greater than zero.,PASSED
+model_ready: integer values expected_meal_demand,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values daily_capacity_meals,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values current_beneficiaries,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values days_since_last_donation,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values day_of_week,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values month,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values is_weekend,319800,0,Column must contain whole-number values.,PASSED
+model_ready: integer values is_holiday,319800,0,Column must contain whole-number values.,PASSED
+model_ready: valid range day_of_week,319800,0,"Allowed range: (0, 6)",PASSED
+model_ready: valid range month,319800,0,"Allowed range: (1, 12)",PASSED
+model_ready: valid range is_weekend,319800,0,"Allowed range: (0, 1)",PASSED
+model_ready: valid range is_holiday,319800,0,"Allowed range: (0, 1)",PASSED
+model_ready: inventory capacity constraint,319800,0,Inventory must respect the simulated stock limit.,PASSED
+Historical missing value count,328800,0,Exactly 900 historical null values are expected.,PASSED
+Model-ready missing value count,319800,0,Training data must not contain missing values.,PASSED
+Missing value placement: ngo_id,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: date,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: city,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: ngo_type,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: beneficiary_group,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: daily_capacity_meals,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: current_beneficiaries,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: previous_day_demand,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: previous_week_avg_demand,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: previous_month_avg_demand,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: available_food_stock,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: days_since_last_donation,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: day_of_week,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: month,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: is_weekend,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: is_holiday,328800,0,Only first-day historical lags may be missing.,PASSED
+Missing value placement: expected_meal_demand,328800,0,Only first-day historical lags may be missing.,PASSED
+NGO master primary key uniqueness,300,0,NGO identifiers must be unique.,PASSED
+City master primary key uniqueness,20,0,City identifiers must be unique.,PASSED
+NGO master city foreign keys,300,0,NGO cities must exist in the city master.,PASSED
+Historical NGO foreign keys,328800,0,All generated NGOs must exist in master data.,PASSED
+NGO master alignment: city,328800,0,Static NGO attributes must match master data.,PASSED
+NGO master alignment: ngo_type,328800,0,Static NGO attributes must match master data.,PASSED
+NGO master alignment: beneficiary_group,328800,0,Static NGO attributes must match master data.,PASSED
+NGO master alignment: daily_capacity_meals,328800,0,Static NGO attributes must match master data.,PASSED
+Calendar primary key uniqueness,21920,0,City-date calendar keys must be unique.,PASSED
+Calendar alignment: day_of_week,328800,0,Calendar features must match reference data.,PASSED
+Calendar alignment: month,328800,0,Calendar features must match reference data.,PASSED
+Calendar alignment: is_weekend,328800,0,Calendar features must match reference data.,PASSED
+Calendar alignment: is_holiday,328800,0,Calendar features must match reference data.,PASSED
+Independent calendar calculation: day_of_week,328800,0,Calendar feature must agree with actual date.,PASSED
+Independent calendar calculation: month,328800,0,Calendar feature must agree with actual date.,PASSED
+Independent calendar calculation: is_weekend,328800,0,Calendar feature must agree with actual date.,PASSED
+City-date holiday consistency,21920,0,All NGOs in a city must share the holiday flag.,PASSED
+Simulation profile duplicate NGO IDs,300,0,Each NGO must have exactly one profile.,PASSED
+Simulation profile missing values,300,0,Simulation profiles must be complete.,PASSED
+Simulation profile NGO coverage,300,0,Profiles must cover exactly the master NGO IDs.,PASSED
+Simulation procurement probability range,300,0,Procurement probabilities must respect configuration.,PASSED
+Simulation profile finite values,300,0,Simulation parameters must be finite.,PASSED
+Expected warm-up records removed,328800,0,Exactly 9000 warm-up records must be removed.,PASSED
+Exact model-ready dataset reconstruction,319800,0,Model-ready dataset must exactly match history after warm-up.,PASSED
+Model-ready start date,319800,0,Model-ready records must start on 2023-01-31.,PASSED

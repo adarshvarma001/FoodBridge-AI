@@ -1,0 +1,301 @@
+ngo_id,ngo_name,city_id,city,state,area_zone,ngo_type,beneficiary_group,latitude,longitude,service_radius_km,daily_capacity_meals,current_beneficiaries,is_synthetic
+NGO_0001,Synthetic NGO Chennai_01,CITY_001,Chennai,Tamil Nadu,Zone_1,Elder Care,Homeless,13.108966,80.30362,4.13,225,200,True
+NGO_0002,Synthetic NGO Chennai_02,CITY_001,Chennai,Tamil Nadu,Zone_2,Elder Care,Homeless,13.071632,80.270112,8.4,523,355,True
+NGO_0003,Synthetic NGO Chennai_03,CITY_001,Chennai,Tamil Nadu,Zone_3,Community Center,Homeless,13.122153,80.287063,5.73,305,226,True
+NGO_0004,Synthetic NGO Chennai_04,CITY_001,Chennai,Tamil Nadu,Zone_4,Community Center,Low Income Families,13.113446,80.268953,12.1,697,469,True
+NGO_0005,Synthetic NGO Chennai_05,CITY_001,Chennai,Tamil Nadu,Zone_5,Community Center,Elderly,13.067709,80.258375,8.6,207,117,True
+NGO_0006,Synthetic NGO Chennai_06,CITY_001,Chennai,Tamil Nadu,Zone_1,Orphanage,Low Income Families,13.097779,80.345658,14.61,910,604,True
+NGO_0007,Synthetic NGO Chennai_07,CITY_001,Chennai,Tamil Nadu,Zone_2,Shelter,Low Income Families,13.122214,80.266712,8.71,920,579,True
+NGO_0008,Synthetic NGO Chennai_08,CITY_001,Chennai,Tamil Nadu,Zone_3,Orphanage,Homeless,13.108714,80.28971,12.99,549,456,True
+NGO_0009,Synthetic NGO Chennai_09,CITY_001,Chennai,Tamil Nadu,Zone_4,Shelter,Mixed Community,13.1132,80.278526,5.4,866,478,True
+NGO_0010,Synthetic NGO Chennai_10,CITY_001,Chennai,Tamil Nadu,Zone_5,Elder Care,Homeless,13.104795,80.2197,12.37,395,280,True
+NGO_0011,Synthetic NGO Chennai_11,CITY_001,Chennai,Tamil Nadu,Zone_1,Orphanage,Low Income Families,13.135023,80.240396,8.65,580,433,True
+NGO_0012,Synthetic NGO Chennai_12,CITY_001,Chennai,Tamil Nadu,Zone_2,Community Kitchen,Homeless,13.088396,80.291218,9.71,268,175,True
+NGO_0013,Synthetic NGO Chennai_13,CITY_001,Chennai,Tamil Nadu,Zone_3,Community Kitchen,Children,13.112729,80.264004,13.24,663,418,True
+NGO_0014,Synthetic NGO Chennai_14,CITY_001,Chennai,Tamil Nadu,Zone_4,Elder Care,Low Income Families,13.100101,80.275685,10.94,521,388,True
+NGO_0015,Synthetic NGO Chennai_15,CITY_001,Chennai,Tamil Nadu,Zone_5,Elder Care,Mixed Community,13.071873,80.286687,5.0,579,323,True
+NGO_0016,Synthetic NGO Bengaluru_01,CITY_002,Bengaluru,Karnataka,Zone_1,Community Kitchen,Low Income Families,12.929746,77.611644,4.94,715,518,True
+NGO_0017,Synthetic NGO Bengaluru_02,CITY_002,Bengaluru,Karnataka,Zone_2,Community Kitchen,Elderly,12.994888,77.591153,6.62,948,730,True
+NGO_0018,Synthetic NGO Bengaluru_03,CITY_002,Bengaluru,Karnataka,Zone_3,Orphanage,Children,12.920951,77.548306,14.54,742,644,True
+NGO_0019,Synthetic NGO Bengaluru_04,CITY_002,Bengaluru,Karnataka,Zone_4,Elder Care,Elderly,13.017073,77.582131,11.6,571,403,True
+NGO_0020,Synthetic NGO Bengaluru_05,CITY_002,Bengaluru,Karnataka,Zone_5,Elder Care,Children,12.938349,77.582734,8.47,376,233,True
+NGO_0021,Synthetic NGO Bengaluru_06,CITY_002,Bengaluru,Karnataka,Zone_1,Food Bank,Mixed Community,12.950805,77.543988,12.1,764,612,True
+NGO_0022,Synthetic NGO Bengaluru_07,CITY_002,Bengaluru,Karnataka,Zone_2,Orphanage,Elderly,12.972365,77.650662,10.8,642,372,True
+NGO_0023,Synthetic NGO Bengaluru_08,CITY_002,Bengaluru,Karnataka,Zone_3,Shelter,Homeless,13.019172,77.623829,4.73,794,465,True
+NGO_0024,Synthetic NGO Bengaluru_09,CITY_002,Bengaluru,Karnataka,Zone_4,Food Bank,Elderly,12.949209,77.56217,9.97,185,124,True
+NGO_0025,Synthetic NGO Bengaluru_10,CITY_002,Bengaluru,Karnataka,Zone_5,Orphanage,Children,12.920122,77.559055,12.39,671,388,True
+NGO_0026,Synthetic NGO Bengaluru_11,CITY_002,Bengaluru,Karnataka,Zone_1,Food Bank,Elderly,13.073585,77.609104,9.86,169,120,True
+NGO_0027,Synthetic NGO Bengaluru_12,CITY_002,Bengaluru,Karnataka,Zone_2,Food Bank,Mixed Community,12.957062,77.573177,3.26,837,702,True
+NGO_0028,Synthetic NGO Bengaluru_13,CITY_002,Bengaluru,Karnataka,Zone_3,Community Kitchen,Mixed Community,12.966048,77.558352,4.3,432,339,True
+NGO_0029,Synthetic NGO Bengaluru_14,CITY_002,Bengaluru,Karnataka,Zone_4,Food Bank,Children,13.033478,77.59916,4.29,251,218,True
+NGO_0030,Synthetic NGO Bengaluru_15,CITY_002,Bengaluru,Karnataka,Zone_5,Community Center,Children,12.937821,77.569217,7.45,711,597,True
+NGO_0031,Synthetic NGO Hyderabad_01,CITY_003,Hyderabad,Telangana,Zone_1,Elder Care,Mixed Community,17.417605,78.500173,9.18,541,346,True
+NGO_0032,Synthetic NGO Hyderabad_02,CITY_003,Hyderabad,Telangana,Zone_2,Community Center,Mixed Community,17.400613,78.470776,8.22,419,375,True
+NGO_0033,Synthetic NGO Hyderabad_03,CITY_003,Hyderabad,Telangana,Zone_3,Community Center,Low Income Families,17.3906,78.482548,9.23,278,183,True
+NGO_0034,Synthetic NGO Hyderabad_04,CITY_003,Hyderabad,Telangana,Zone_4,Community Kitchen,Homeless,17.370618,78.52542,4.13,787,638,True
+NGO_0035,Synthetic NGO Hyderabad_05,CITY_003,Hyderabad,Telangana,Zone_5,Food Bank,Low Income Families,17.337114,78.544482,12.97,473,285,True
+NGO_0036,Synthetic NGO Hyderabad_06,CITY_003,Hyderabad,Telangana,Zone_1,Elder Care,Low Income Families,17.436151,78.447953,6.72,947,778,True
+NGO_0037,Synthetic NGO Hyderabad_07,CITY_003,Hyderabad,Telangana,Zone_2,Community Center,Elderly,17.379279,78.498515,5.76,422,251,True
+NGO_0038,Synthetic NGO Hyderabad_08,CITY_003,Hyderabad,Telangana,Zone_3,Community Kitchen,Homeless,17.313244,78.484995,11.33,576,433,True
+NGO_0039,Synthetic NGO Hyderabad_09,CITY_003,Hyderabad,Telangana,Zone_4,Food Bank,Mixed Community,17.417057,78.440276,4.57,504,299,True
+NGO_0040,Synthetic NGO Hyderabad_10,CITY_003,Hyderabad,Telangana,Zone_5,Orphanage,Mixed Community,17.368054,78.475231,8.86,834,652,True
+NGO_0041,Synthetic NGO Hyderabad_11,CITY_003,Hyderabad,Telangana,Zone_1,Community Center,Elderly,17.360642,78.478865,9.66,416,321,True
+NGO_0042,Synthetic NGO Hyderabad_12,CITY_003,Hyderabad,Telangana,Zone_2,Community Center,Low Income Families,17.388167,78.494688,14.59,393,298,True
+NGO_0043,Synthetic NGO Hyderabad_13,CITY_003,Hyderabad,Telangana,Zone_3,Community Center,Homeless,17.33378,78.466025,3.21,304,178,True
+NGO_0044,Synthetic NGO Hyderabad_14,CITY_003,Hyderabad,Telangana,Zone_4,Food Bank,Mixed Community,17.362105,78.411545,9.37,834,635,True
+NGO_0045,Synthetic NGO Hyderabad_15,CITY_003,Hyderabad,Telangana,Zone_5,Community Center,Homeless,17.36647,78.45601,10.82,944,805,True
+NGO_0046,Synthetic NGO Mumbai_01,CITY_004,Mumbai,Maharashtra,Zone_1,Food Bank,Elderly,19.150524,72.83264,11.95,663,554,True
+NGO_0047,Synthetic NGO Mumbai_02,CITY_004,Mumbai,Maharashtra,Zone_2,Community Kitchen,Mixed Community,19.063111,72.889654,12.9,966,636,True
+NGO_0048,Synthetic NGO Mumbai_03,CITY_004,Mumbai,Maharashtra,Zone_3,Community Center,Low Income Families,19.103207,72.892917,6.42,206,124,True
+NGO_0049,Synthetic NGO Mumbai_04,CITY_004,Mumbai,Maharashtra,Zone_4,Community Kitchen,Elderly,19.066676,72.885826,3.64,537,406,True
+NGO_0050,Synthetic NGO Mumbai_05,CITY_004,Mumbai,Maharashtra,Zone_5,Orphanage,Homeless,19.08144,72.890011,9.05,167,142,True
+NGO_0051,Synthetic NGO Mumbai_06,CITY_004,Mumbai,Maharashtra,Zone_1,Community Center,Elderly,19.072595,72.950961,9.85,824,573,True
+NGO_0052,Synthetic NGO Mumbai_07,CITY_004,Mumbai,Maharashtra,Zone_2,Food Bank,Low Income Families,19.037066,72.91939,3.62,186,162,True
+NGO_0053,Synthetic NGO Mumbai_08,CITY_004,Mumbai,Maharashtra,Zone_3,Community Kitchen,Mixed Community,19.091905,72.838835,12.62,736,605,True
+NGO_0054,Synthetic NGO Mumbai_09,CITY_004,Mumbai,Maharashtra,Zone_4,Orphanage,Homeless,19.065774,72.874078,9.43,867,632,True
+NGO_0055,Synthetic NGO Mumbai_10,CITY_004,Mumbai,Maharashtra,Zone_5,Community Center,Mixed Community,19.06771,72.883878,6.2,972,582,True
+NGO_0056,Synthetic NGO Mumbai_11,CITY_004,Mumbai,Maharashtra,Zone_1,Shelter,Elderly,19.08748,72.938157,7.41,543,368,True
+NGO_0057,Synthetic NGO Mumbai_12,CITY_004,Mumbai,Maharashtra,Zone_2,Food Bank,Elderly,19.039149,72.865994,14.39,777,676,True
+NGO_0058,Synthetic NGO Mumbai_13,CITY_004,Mumbai,Maharashtra,Zone_3,Community Center,Elderly,19.117209,72.893068,13.18,472,367,True
+NGO_0059,Synthetic NGO Mumbai_14,CITY_004,Mumbai,Maharashtra,Zone_4,Elder Care,Elderly,19.078329,72.85329,11.82,322,199,True
+NGO_0060,Synthetic NGO Mumbai_15,CITY_004,Mumbai,Maharashtra,Zone_5,Orphanage,Homeless,19.069327,72.918694,4.14,603,484,True
+NGO_0061,Synthetic NGO Delhi_01,CITY_005,Delhi,Delhi,Zone_1,Community Kitchen,Elderly,28.611557,77.16798,12.61,644,488,True
+NGO_0062,Synthetic NGO Delhi_02,CITY_005,Delhi,Delhi,Zone_2,Shelter,Homeless,28.589437,77.17352,6.04,946,715,True
+NGO_0063,Synthetic NGO Delhi_03,CITY_005,Delhi,Delhi,Zone_3,Community Kitchen,Elderly,28.591069,77.249436,9.87,192,136,True
+NGO_0064,Synthetic NGO Delhi_04,CITY_005,Delhi,Delhi,Zone_4,Elder Care,Elderly,28.616421,77.223486,8.91,674,512,True
+NGO_0065,Synthetic NGO Delhi_05,CITY_005,Delhi,Delhi,Zone_5,Community Center,Mixed Community,28.558544,77.260658,10.89,268,186,True
+NGO_0066,Synthetic NGO Delhi_06,CITY_005,Delhi,Delhi,Zone_1,Community Center,Homeless,28.642382,77.246397,13.78,251,205,True
+NGO_0067,Synthetic NGO Delhi_07,CITY_005,Delhi,Delhi,Zone_2,Food Bank,Homeless,28.608736,77.203662,4.77,689,604,True
+NGO_0068,Synthetic NGO Delhi_08,CITY_005,Delhi,Delhi,Zone_3,Orphanage,Elderly,28.609525,77.260851,9.64,459,402,True
+NGO_0069,Synthetic NGO Delhi_09,CITY_005,Delhi,Delhi,Zone_4,Elder Care,Homeless,28.6143,77.255514,11.61,457,403,True
+NGO_0070,Synthetic NGO Delhi_10,CITY_005,Delhi,Delhi,Zone_5,Shelter,Low Income Families,28.695368,77.201819,4.46,557,421,True
+NGO_0071,Synthetic NGO Delhi_11,CITY_005,Delhi,Delhi,Zone_1,Elder Care,Elderly,28.659734,77.152921,6.54,177,125,True
+NGO_0072,Synthetic NGO Delhi_12,CITY_005,Delhi,Delhi,Zone_2,Food Bank,Elderly,28.629287,77.227347,12.38,160,94,True
+NGO_0073,Synthetic NGO Delhi_13,CITY_005,Delhi,Delhi,Zone_3,Community Center,Low Income Families,28.597388,77.225079,4.28,482,433,True
+NGO_0074,Synthetic NGO Delhi_14,CITY_005,Delhi,Delhi,Zone_4,Community Kitchen,Homeless,28.618738,77.235605,13.76,898,503,True
+NGO_0075,Synthetic NGO Delhi_15,CITY_005,Delhi,Delhi,Zone_5,Food Bank,Elderly,28.620787,77.237718,13.93,359,279,True
+NGO_0076,Synthetic NGO Kolkata_01,CITY_006,Kolkata,West Bengal,Zone_1,Community Center,Low Income Families,22.568486,88.392933,10.27,271,225,True
+NGO_0077,Synthetic NGO Kolkata_02,CITY_006,Kolkata,West Bengal,Zone_2,Food Bank,Children,22.548861,88.39013,14.13,969,794,True
+NGO_0078,Synthetic NGO Kolkata_03,CITY_006,Kolkata,West Bengal,Zone_3,Community Center,Homeless,22.619069,88.36148,4.5,872,633,True
+NGO_0079,Synthetic NGO Kolkata_04,CITY_006,Kolkata,West Bengal,Zone_4,Elder Care,Elderly,22.543291,88.343096,11.82,609,376,True
+NGO_0080,Synthetic NGO Kolkata_05,CITY_006,Kolkata,West Bengal,Zone_5,Community Kitchen,Children,22.600725,88.424127,10.34,686,390,True
+NGO_0081,Synthetic NGO Kolkata_06,CITY_006,Kolkata,West Bengal,Zone_1,Orphanage,Low Income Families,22.568012,88.299818,5.08,209,121,True
+NGO_0082,Synthetic NGO Kolkata_07,CITY_006,Kolkata,West Bengal,Zone_2,Elder Care,Low Income Families,22.535159,88.341,12.41,186,143,True
+NGO_0083,Synthetic NGO Kolkata_08,CITY_006,Kolkata,West Bengal,Zone_3,Orphanage,Elderly,22.618823,88.351902,9.94,892,709,True
+NGO_0084,Synthetic NGO Kolkata_09,CITY_006,Kolkata,West Bengal,Zone_4,Food Bank,Homeless,22.611611,88.377318,9.1,273,188,True
+NGO_0085,Synthetic NGO Kolkata_10,CITY_006,Kolkata,West Bengal,Zone_5,Shelter,Low Income Families,22.575028,88.369507,6.66,927,648,True
+NGO_0086,Synthetic NGO Kolkata_11,CITY_006,Kolkata,West Bengal,Zone_1,Elder Care,Homeless,22.571695,88.374887,7.91,251,157,True
+NGO_0087,Synthetic NGO Kolkata_12,CITY_006,Kolkata,West Bengal,Zone_2,Orphanage,Homeless,22.556546,88.353638,8.69,957,601,True
+NGO_0088,Synthetic NGO Kolkata_13,CITY_006,Kolkata,West Bengal,Zone_3,Community Kitchen,Elderly,22.58477,88.349652,10.78,419,326,True
+NGO_0089,Synthetic NGO Kolkata_14,CITY_006,Kolkata,West Bengal,Zone_4,Food Bank,Children,22.609835,88.323932,10.51,674,455,True
+NGO_0090,Synthetic NGO Kolkata_15,CITY_006,Kolkata,West Bengal,Zone_5,Community Center,Elderly,22.622763,88.367103,14.05,820,595,True
+NGO_0091,Synthetic NGO Pune_01,CITY_007,Pune,Maharashtra,Zone_1,Orphanage,Children,18.535461,73.826896,8.93,774,457,True
+NGO_0092,Synthetic NGO Pune_02,CITY_007,Pune,Maharashtra,Zone_2,Community Kitchen,Low Income Families,18.558385,73.869529,6.37,830,553,True
+NGO_0093,Synthetic NGO Pune_03,CITY_007,Pune,Maharashtra,Zone_3,Food Bank,Homeless,18.456301,73.844954,12.93,564,479,True
+NGO_0094,Synthetic NGO Pune_04,CITY_007,Pune,Maharashtra,Zone_4,Shelter,Children,18.551731,73.831518,4.44,417,282,True
+NGO_0095,Synthetic NGO Pune_05,CITY_007,Pune,Maharashtra,Zone_5,Community Center,Low Income Families,18.535621,73.837115,11.25,576,459,True
+NGO_0096,Synthetic NGO Pune_06,CITY_007,Pune,Maharashtra,Zone_1,Elder Care,Children,18.523882,73.853686,5.51,997,731,True
+NGO_0097,Synthetic NGO Pune_07,CITY_007,Pune,Maharashtra,Zone_2,Community Kitchen,Homeless,18.551824,73.913713,9.67,547,461,True
+NGO_0098,Synthetic NGO Pune_08,CITY_007,Pune,Maharashtra,Zone_3,Elder Care,Mixed Community,18.513703,73.905834,7.71,291,168,True
+NGO_0099,Synthetic NGO Pune_09,CITY_007,Pune,Maharashtra,Zone_4,Elder Care,Low Income Families,18.575165,73.844038,5.17,860,746,True
+NGO_0100,Synthetic NGO Pune_10,CITY_007,Pune,Maharashtra,Zone_5,Community Center,Low Income Families,18.465598,73.879011,8.88,519,391,True
+NGO_0101,Synthetic NGO Pune_11,CITY_007,Pune,Maharashtra,Zone_1,Shelter,Low Income Families,18.461374,73.827782,10.65,765,594,True
+NGO_0102,Synthetic NGO Pune_12,CITY_007,Pune,Maharashtra,Zone_2,Shelter,Homeless,18.514829,73.863819,7.4,221,163,True
+NGO_0103,Synthetic NGO Pune_13,CITY_007,Pune,Maharashtra,Zone_3,Shelter,Mixed Community,18.539879,73.867075,13.22,899,653,True
+NGO_0104,Synthetic NGO Pune_14,CITY_007,Pune,Maharashtra,Zone_4,Shelter,Mixed Community,18.494027,73.820571,7.09,868,628,True
+NGO_0105,Synthetic NGO Pune_15,CITY_007,Pune,Maharashtra,Zone_5,Orphanage,Elderly,18.517926,73.8684,10.57,871,533,True
+NGO_0106,Synthetic NGO Ahmedabad_01,CITY_008,Ahmedabad,Gujarat,Zone_1,Community Kitchen,Children,23.048379,72.565812,14.13,239,168,True
+NGO_0107,Synthetic NGO Ahmedabad_02,CITY_008,Ahmedabad,Gujarat,Zone_2,Food Bank,Low Income Families,23.020121,72.580571,11.44,507,391,True
+NGO_0108,Synthetic NGO Ahmedabad_03,CITY_008,Ahmedabad,Gujarat,Zone_3,Elder Care,Mixed Community,23.069267,72.615078,12.14,659,570,True
+NGO_0109,Synthetic NGO Ahmedabad_04,CITY_008,Ahmedabad,Gujarat,Zone_4,Elder Care,Children,23.012218,72.533875,4.37,588,474,True
+NGO_0110,Synthetic NGO Ahmedabad_05,CITY_008,Ahmedabad,Gujarat,Zone_5,Elder Care,Elderly,22.993189,72.579641,14.64,969,866,True
+NGO_0111,Synthetic NGO Ahmedabad_06,CITY_008,Ahmedabad,Gujarat,Zone_1,Food Bank,Mixed Community,22.964688,72.526563,12.33,281,202,True
+NGO_0112,Synthetic NGO Ahmedabad_07,CITY_008,Ahmedabad,Gujarat,Zone_2,Community Center,Mixed Community,23.030958,72.509276,7.94,774,640,True
+NGO_0113,Synthetic NGO Ahmedabad_08,CITY_008,Ahmedabad,Gujarat,Zone_3,Community Kitchen,Children,23.000218,72.59034,12.87,703,395,True
+NGO_0114,Synthetic NGO Ahmedabad_09,CITY_008,Ahmedabad,Gujarat,Zone_4,Community Kitchen,Children,23.041331,72.535199,11.1,622,497,True
+NGO_0115,Synthetic NGO Ahmedabad_10,CITY_008,Ahmedabad,Gujarat,Zone_5,Elder Care,Low Income Families,22.977608,72.596384,3.59,709,448,True
+NGO_0116,Synthetic NGO Ahmedabad_11,CITY_008,Ahmedabad,Gujarat,Zone_1,Community Kitchen,Homeless,23.007077,72.572524,9.18,886,697,True
+NGO_0117,Synthetic NGO Ahmedabad_12,CITY_008,Ahmedabad,Gujarat,Zone_2,Community Kitchen,Homeless,23.008093,72.619092,5.85,601,509,True
+NGO_0118,Synthetic NGO Ahmedabad_13,CITY_008,Ahmedabad,Gujarat,Zone_3,Orphanage,Children,23.111726,72.557216,10.08,491,338,True
+NGO_0119,Synthetic NGO Ahmedabad_14,CITY_008,Ahmedabad,Gujarat,Zone_4,Food Bank,Elderly,22.983531,72.591685,7.1,247,197,True
+NGO_0120,Synthetic NGO Ahmedabad_15,CITY_008,Ahmedabad,Gujarat,Zone_5,Shelter,Mixed Community,23.094344,72.577419,7.9,904,540,True
+NGO_0121,Synthetic NGO Jaipur_01,CITY_009,Jaipur,Rajasthan,Zone_1,Orphanage,Low Income Families,26.867923,75.726726,7.71,251,218,True
+NGO_0122,Synthetic NGO Jaipur_02,CITY_009,Jaipur,Rajasthan,Zone_2,Food Bank,Elderly,26.906304,75.845676,3.81,998,619,True
+NGO_0123,Synthetic NGO Jaipur_03,CITY_009,Jaipur,Rajasthan,Zone_3,Community Kitchen,Children,26.918609,75.829738,8.04,622,550,True
+NGO_0124,Synthetic NGO Jaipur_04,CITY_009,Jaipur,Rajasthan,Zone_4,Community Center,Homeless,26.880815,75.775318,13.76,535,338,True
+NGO_0125,Synthetic NGO Jaipur_05,CITY_009,Jaipur,Rajasthan,Zone_5,Food Bank,Mixed Community,26.894105,75.697534,10.09,626,487,True
+NGO_0126,Synthetic NGO Jaipur_06,CITY_009,Jaipur,Rajasthan,Zone_1,Community Kitchen,Children,26.866311,75.816553,4.87,923,790,True
+NGO_0127,Synthetic NGO Jaipur_07,CITY_009,Jaipur,Rajasthan,Zone_2,Food Bank,Low Income Families,26.92597,75.781458,8.26,151,108,True
+NGO_0128,Synthetic NGO Jaipur_08,CITY_009,Jaipur,Rajasthan,Zone_3,Community Center,Mixed Community,26.894154,75.772061,5.22,627,468,True
+NGO_0129,Synthetic NGO Jaipur_09,CITY_009,Jaipur,Rajasthan,Zone_4,Community Kitchen,Elderly,26.897533,75.798293,8.2,421,236,True
+NGO_0130,Synthetic NGO Jaipur_10,CITY_009,Jaipur,Rajasthan,Zone_5,Community Center,Mixed Community,26.883465,75.759915,5.95,705,403,True
+NGO_0131,Synthetic NGO Jaipur_11,CITY_009,Jaipur,Rajasthan,Zone_1,Shelter,Children,26.951354,75.778723,4.34,987,675,True
+NGO_0132,Synthetic NGO Jaipur_12,CITY_009,Jaipur,Rajasthan,Zone_2,Elder Care,Low Income Families,26.878241,75.75543,6.62,589,405,True
+NGO_0133,Synthetic NGO Jaipur_13,CITY_009,Jaipur,Rajasthan,Zone_3,Shelter,Low Income Families,26.936958,75.751072,3.01,346,251,True
+NGO_0134,Synthetic NGO Jaipur_14,CITY_009,Jaipur,Rajasthan,Zone_4,Food Bank,Elderly,26.857678,75.811301,12.37,151,127,True
+NGO_0135,Synthetic NGO Jaipur_15,CITY_009,Jaipur,Rajasthan,Zone_5,Food Bank,Children,26.832574,75.734918,11.2,600,377,True
+NGO_0136,Synthetic NGO Lucknow_01,CITY_010,Lucknow,Uttar Pradesh,Zone_1,Elder Care,Children,26.873556,80.906294,8.53,424,338,True
+NGO_0137,Synthetic NGO Lucknow_02,CITY_010,Lucknow,Uttar Pradesh,Zone_2,Community Kitchen,Homeless,26.840132,80.955935,3.11,312,192,True
+NGO_0138,Synthetic NGO Lucknow_03,CITY_010,Lucknow,Uttar Pradesh,Zone_3,Elder Care,Low Income Families,26.790004,80.867546,5.9,190,142,True
+NGO_0139,Synthetic NGO Lucknow_04,CITY_010,Lucknow,Uttar Pradesh,Zone_4,Orphanage,Homeless,26.850166,80.978779,10.43,346,210,True
+NGO_0140,Synthetic NGO Lucknow_05,CITY_010,Lucknow,Uttar Pradesh,Zone_5,Community Center,Homeless,26.81544,80.946601,14.03,872,618,True
+NGO_0141,Synthetic NGO Lucknow_06,CITY_010,Lucknow,Uttar Pradesh,Zone_1,Orphanage,Mixed Community,26.886462,80.91397,6.82,973,807,True
+NGO_0142,Synthetic NGO Lucknow_07,CITY_010,Lucknow,Uttar Pradesh,Zone_2,Community Kitchen,Homeless,26.890438,80.968438,6.81,987,569,True
+NGO_0143,Synthetic NGO Lucknow_08,CITY_010,Lucknow,Uttar Pradesh,Zone_3,Community Kitchen,Homeless,26.849627,80.926733,11.7,883,704,True
+NGO_0144,Synthetic NGO Lucknow_09,CITY_010,Lucknow,Uttar Pradesh,Zone_4,Food Bank,Homeless,26.894273,80.955132,10.13,444,263,True
+NGO_0145,Synthetic NGO Lucknow_10,CITY_010,Lucknow,Uttar Pradesh,Zone_5,Community Kitchen,Homeless,26.860595,80.948314,14.9,810,446,True
+NGO_0146,Synthetic NGO Lucknow_11,CITY_010,Lucknow,Uttar Pradesh,Zone_1,Community Center,Low Income Families,26.909615,80.977497,4.52,739,638,True
+NGO_0147,Synthetic NGO Lucknow_12,CITY_010,Lucknow,Uttar Pradesh,Zone_2,Community Center,Elderly,26.808815,80.940913,3.61,227,172,True
+NGO_0148,Synthetic NGO Lucknow_13,CITY_010,Lucknow,Uttar Pradesh,Zone_3,Community Kitchen,Children,26.860394,80.883665,3.22,606,459,True
+NGO_0149,Synthetic NGO Lucknow_14,CITY_010,Lucknow,Uttar Pradesh,Zone_4,Food Bank,Mixed Community,26.848062,80.916623,9.64,282,194,True
+NGO_0150,Synthetic NGO Lucknow_15,CITY_010,Lucknow,Uttar Pradesh,Zone_5,Elder Care,Homeless,26.891757,80.984699,12.1,893,798,True
+NGO_0151,Synthetic NGO Coimbatore_01,CITY_011,Coimbatore,Tamil Nadu,Zone_1,Shelter,Mixed Community,11.009727,76.935574,9.24,277,191,True
+NGO_0152,Synthetic NGO Coimbatore_02,CITY_011,Coimbatore,Tamil Nadu,Zone_2,Community Center,Low Income Families,11.027701,76.94173,11.19,587,353,True
+NGO_0153,Synthetic NGO Coimbatore_03,CITY_011,Coimbatore,Tamil Nadu,Zone_3,Community Center,Children,11.067122,76.915127,8.64,456,367,True
+NGO_0154,Synthetic NGO Coimbatore_04,CITY_011,Coimbatore,Tamil Nadu,Zone_4,Orphanage,Mixed Community,11.017882,76.951684,11.9,301,242,True
+NGO_0155,Synthetic NGO Coimbatore_05,CITY_011,Coimbatore,Tamil Nadu,Zone_5,Elder Care,Mixed Community,10.977328,76.942507,13.39,604,500,True
+NGO_0156,Synthetic NGO Coimbatore_06,CITY_011,Coimbatore,Tamil Nadu,Zone_1,Orphanage,Low Income Families,11.066762,77.020109,3.28,635,566,True
+NGO_0157,Synthetic NGO Coimbatore_07,CITY_011,Coimbatore,Tamil Nadu,Zone_2,Shelter,Mixed Community,11.013535,76.960387,6.83,990,755,True
+NGO_0158,Synthetic NGO Coimbatore_08,CITY_011,Coimbatore,Tamil Nadu,Zone_3,Orphanage,Elderly,10.992046,76.989715,14.22,762,543,True
+NGO_0159,Synthetic NGO Coimbatore_09,CITY_011,Coimbatore,Tamil Nadu,Zone_4,Food Bank,Children,11.02655,76.956289,4.95,207,163,True
+NGO_0160,Synthetic NGO Coimbatore_10,CITY_011,Coimbatore,Tamil Nadu,Zone_5,Community Kitchen,Children,11.04013,76.921429,4.19,471,383,True
+NGO_0161,Synthetic NGO Coimbatore_11,CITY_011,Coimbatore,Tamil Nadu,Zone_1,Community Center,Children,11.045886,76.908824,9.26,647,461,True
+NGO_0162,Synthetic NGO Coimbatore_12,CITY_011,Coimbatore,Tamil Nadu,Zone_2,Shelter,Children,11.02656,76.920524,14.51,386,300,True
+NGO_0163,Synthetic NGO Coimbatore_13,CITY_011,Coimbatore,Tamil Nadu,Zone_3,Shelter,Mixed Community,11.016369,76.948066,12.18,723,619,True
+NGO_0164,Synthetic NGO Coimbatore_14,CITY_011,Coimbatore,Tamil Nadu,Zone_4,Elder Care,Mixed Community,11.049968,76.916911,14.44,244,140,True
+NGO_0165,Synthetic NGO Coimbatore_15,CITY_011,Coimbatore,Tamil Nadu,Zone_5,Community Kitchen,Mixed Community,11.001703,76.868241,13.15,499,382,True
+NGO_0166,Synthetic NGO Madurai_01,CITY_012,Madurai,Tamil Nadu,Zone_1,Shelter,Elderly,9.910906,78.12115,4.92,409,346,True
+NGO_0167,Synthetic NGO Madurai_02,CITY_012,Madurai,Tamil Nadu,Zone_2,Orphanage,Elderly,9.941961,78.066053,7.86,469,382,True
+NGO_0168,Synthetic NGO Madurai_03,CITY_012,Madurai,Tamil Nadu,Zone_3,Community Kitchen,Homeless,9.98079,78.098023,4.45,775,669,True
+NGO_0169,Synthetic NGO Madurai_04,CITY_012,Madurai,Tamil Nadu,Zone_4,Community Kitchen,Children,9.887531,78.093489,7.96,768,543,True
+NGO_0170,Synthetic NGO Madurai_05,CITY_012,Madurai,Tamil Nadu,Zone_5,Food Bank,Children,9.959759,78.160313,13.49,375,250,True
+NGO_0171,Synthetic NGO Madurai_06,CITY_012,Madurai,Tamil Nadu,Zone_1,Orphanage,Homeless,9.859372,78.108673,14.28,605,520,True
+NGO_0172,Synthetic NGO Madurai_07,CITY_012,Madurai,Tamil Nadu,Zone_2,Community Kitchen,Homeless,9.919384,78.185676,9.36,361,266,True
+NGO_0173,Synthetic NGO Madurai_08,CITY_012,Madurai,Tamil Nadu,Zone_3,Shelter,Children,9.925411,78.135491,8.78,852,752,True
+NGO_0174,Synthetic NGO Madurai_09,CITY_012,Madurai,Tamil Nadu,Zone_4,Community Kitchen,Low Income Families,9.945834,78.07952,6.04,262,146,True
+NGO_0175,Synthetic NGO Madurai_10,CITY_012,Madurai,Tamil Nadu,Zone_5,Community Kitchen,Low Income Families,9.956224,78.136977,8.58,473,326,True
+NGO_0176,Synthetic NGO Madurai_11,CITY_012,Madurai,Tamil Nadu,Zone_1,Orphanage,Elderly,9.936954,78.017229,12.82,930,752,True
+NGO_0177,Synthetic NGO Madurai_12,CITY_012,Madurai,Tamil Nadu,Zone_2,Shelter,Mixed Community,9.941914,78.079115,3.6,465,311,True
+NGO_0178,Synthetic NGO Madurai_13,CITY_012,Madurai,Tamil Nadu,Zone_3,Community Kitchen,Homeless,10.003702,78.119733,12.52,280,174,True
+NGO_0179,Synthetic NGO Madurai_14,CITY_012,Madurai,Tamil Nadu,Zone_4,Community Center,Elderly,9.92136,78.118554,14.92,329,213,True
+NGO_0180,Synthetic NGO Madurai_15,CITY_012,Madurai,Tamil Nadu,Zone_5,Community Center,Low Income Families,9.957553,78.121011,4.83,522,402,True
+NGO_0181,Synthetic NGO Visakhapatnam_01,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_1,Shelter,Low Income Families,17.65181,83.182044,8.53,572,446,True
+NGO_0182,Synthetic NGO Visakhapatnam_02,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_2,Orphanage,Elderly,17.702333,83.234718,7.11,934,571,True
+NGO_0183,Synthetic NGO Visakhapatnam_03,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_3,Elder Care,Mixed Community,17.708919,83.169351,13.71,227,184,True
+NGO_0184,Synthetic NGO Visakhapatnam_04,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_4,Food Bank,Mixed Community,17.676208,83.201602,6.63,869,766,True
+NGO_0185,Synthetic NGO Visakhapatnam_05,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_5,Shelter,Homeless,17.682959,83.230845,11.64,758,551,True
+NGO_0186,Synthetic NGO Visakhapatnam_06,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_1,Elder Care,Mixed Community,17.715631,83.216425,7.11,778,539,True
+NGO_0187,Synthetic NGO Visakhapatnam_07,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_2,Shelter,Children,17.698707,83.241953,10.87,545,426,True
+NGO_0188,Synthetic NGO Visakhapatnam_08,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_3,Food Bank,Low Income Families,17.643582,83.268981,12.34,257,218,True
+NGO_0189,Synthetic NGO Visakhapatnam_09,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_4,Food Bank,Mixed Community,17.688626,83.208915,4.66,789,512,True
+NGO_0190,Synthetic NGO Visakhapatnam_10,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_5,Food Bank,Homeless,17.697862,83.232844,9.5,718,571,True
+NGO_0191,Synthetic NGO Visakhapatnam_11,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_1,Community Center,Elderly,17.688062,83.218338,6.85,804,716,True
+NGO_0192,Synthetic NGO Visakhapatnam_12,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_2,Orphanage,Children,17.669287,83.235481,7.8,669,572,True
+NGO_0193,Synthetic NGO Visakhapatnam_13,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_3,Orphanage,Children,17.714999,83.242209,6.87,969,717,True
+NGO_0194,Synthetic NGO Visakhapatnam_14,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_4,Elder Care,Elderly,17.690367,83.191819,5.93,527,458,True
+NGO_0195,Synthetic NGO Visakhapatnam_15,CITY_013,Visakhapatnam,Andhra Pradesh,Zone_5,Community Center,Children,17.702113,83.175039,12.18,962,785,True
+NGO_0196,Synthetic NGO Vijayawada_01,CITY_014,Vijayawada,Andhra Pradesh,Zone_1,Community Kitchen,Elderly,16.457994,80.699521,10.74,867,564,True
+NGO_0197,Synthetic NGO Vijayawada_02,CITY_014,Vijayawada,Andhra Pradesh,Zone_2,Food Bank,Elderly,16.500821,80.698892,12.79,409,348,True
+NGO_0198,Synthetic NGO Vijayawada_03,CITY_014,Vijayawada,Andhra Pradesh,Zone_3,Orphanage,Low Income Families,16.504091,80.610481,12.57,648,546,True
+NGO_0199,Synthetic NGO Vijayawada_04,CITY_014,Vijayawada,Andhra Pradesh,Zone_4,Community Kitchen,Homeless,16.467188,80.639975,14.98,349,215,True
+NGO_0200,Synthetic NGO Vijayawada_05,CITY_014,Vijayawada,Andhra Pradesh,Zone_5,Community Center,Low Income Families,16.552365,80.746322,14.19,808,721,True
+NGO_0201,Synthetic NGO Vijayawada_06,CITY_014,Vijayawada,Andhra Pradesh,Zone_1,Community Kitchen,Mixed Community,16.521341,80.650167,13.62,688,538,True
+NGO_0202,Synthetic NGO Vijayawada_07,CITY_014,Vijayawada,Andhra Pradesh,Zone_2,Shelter,Low Income Families,16.452173,80.670864,8.08,267,198,True
+NGO_0203,Synthetic NGO Vijayawada_08,CITY_014,Vijayawada,Andhra Pradesh,Zone_3,Orphanage,Children,16.512513,80.625038,14.99,357,260,True
+NGO_0204,Synthetic NGO Vijayawada_09,CITY_014,Vijayawada,Andhra Pradesh,Zone_4,Community Kitchen,Low Income Families,16.523509,80.682078,6.82,733,521,True
+NGO_0205,Synthetic NGO Vijayawada_10,CITY_014,Vijayawada,Andhra Pradesh,Zone_5,Shelter,Children,16.524388,80.609593,12.45,301,253,True
+NGO_0206,Synthetic NGO Vijayawada_11,CITY_014,Vijayawada,Andhra Pradesh,Zone_1,Community Center,Mixed Community,16.551825,80.677408,11.99,193,160,True
+NGO_0207,Synthetic NGO Vijayawada_12,CITY_014,Vijayawada,Andhra Pradesh,Zone_2,Shelter,Children,16.509771,80.650765,4.15,292,176,True
+NGO_0208,Synthetic NGO Vijayawada_13,CITY_014,Vijayawada,Andhra Pradesh,Zone_3,Food Bank,Elderly,16.471598,80.663761,3.01,909,638,True
+NGO_0209,Synthetic NGO Vijayawada_14,CITY_014,Vijayawada,Andhra Pradesh,Zone_4,Elder Care,Low Income Families,16.496745,80.709997,5.02,873,525,True
+NGO_0210,Synthetic NGO Vijayawada_15,CITY_014,Vijayawada,Andhra Pradesh,Zone_5,Community Kitchen,Mixed Community,16.474903,80.638792,12.83,179,104,True
+NGO_0211,Synthetic NGO Kochi_01,CITY_015,Kochi,Kerala,Zone_1,Shelter,Elderly,9.93336,76.268603,9.05,510,414,True
+NGO_0212,Synthetic NGO Kochi_02,CITY_015,Kochi,Kerala,Zone_2,Elder Care,Elderly,9.850014,76.197246,5.5,777,631,True
+NGO_0213,Synthetic NGO Kochi_03,CITY_015,Kochi,Kerala,Zone_3,Community Kitchen,Homeless,9.917751,76.302967,12.88,968,667,True
+NGO_0214,Synthetic NGO Kochi_04,CITY_015,Kochi,Kerala,Zone_4,Elder Care,Mixed Community,9.940743,76.247648,8.38,223,153,True
+NGO_0215,Synthetic NGO Kochi_05,CITY_015,Kochi,Kerala,Zone_5,Community Center,Mixed Community,9.845419,76.217681,5.65,306,238,True
+NGO_0216,Synthetic NGO Kochi_06,CITY_015,Kochi,Kerala,Zone_1,Community Center,Children,9.878444,76.232819,9.61,980,823,True
+NGO_0217,Synthetic NGO Kochi_07,CITY_015,Kochi,Kerala,Zone_2,Elder Care,Elderly,9.918475,76.227078,8.83,465,298,True
+NGO_0218,Synthetic NGO Kochi_08,CITY_015,Kochi,Kerala,Zone_3,Food Bank,Elderly,9.92823,76.211293,9.73,172,117,True
+NGO_0219,Synthetic NGO Kochi_09,CITY_015,Kochi,Kerala,Zone_4,Food Bank,Low Income Families,9.884983,76.297214,11.12,792,453,True
+NGO_0220,Synthetic NGO Kochi_10,CITY_015,Kochi,Kerala,Zone_5,Shelter,Low Income Families,9.883026,76.256233,10.76,594,362,True
+NGO_0221,Synthetic NGO Kochi_11,CITY_015,Kochi,Kerala,Zone_1,Community Center,Low Income Families,9.966463,76.258317,3.71,864,540,True
+NGO_0222,Synthetic NGO Kochi_12,CITY_015,Kochi,Kerala,Zone_2,Shelter,Elderly,9.88822,76.234871,5.57,549,321,True
+NGO_0223,Synthetic NGO Kochi_13,CITY_015,Kochi,Kerala,Zone_3,Food Bank,Low Income Families,9.945908,76.263716,13.32,502,332,True
+NGO_0224,Synthetic NGO Kochi_14,CITY_015,Kochi,Kerala,Zone_4,Shelter,Children,9.900417,76.347157,6.18,509,388,True
+NGO_0225,Synthetic NGO Kochi_15,CITY_015,Kochi,Kerala,Zone_5,Food Bank,Mixed Community,9.906226,76.17449,4.29,506,298,True
+NGO_0226,Synthetic NGO Mysuru_01,CITY_016,Mysuru,Karnataka,Zone_1,Shelter,Homeless,12.253962,76.685773,12.05,905,757,True
+NGO_0227,Synthetic NGO Mysuru_02,CITY_016,Mysuru,Karnataka,Zone_2,Orphanage,Low Income Families,12.264269,76.657738,6.89,738,650,True
+NGO_0228,Synthetic NGO Mysuru_03,CITY_016,Mysuru,Karnataka,Zone_3,Community Kitchen,Elderly,12.315617,76.620166,14.74,998,723,True
+NGO_0229,Synthetic NGO Mysuru_04,CITY_016,Mysuru,Karnataka,Zone_4,Shelter,Children,12.298828,76.650845,10.02,601,357,True
+NGO_0230,Synthetic NGO Mysuru_05,CITY_016,Mysuru,Karnataka,Zone_5,Orphanage,Children,12.317437,76.693716,13.39,976,738,True
+NGO_0231,Synthetic NGO Mysuru_06,CITY_016,Mysuru,Karnataka,Zone_1,Shelter,Homeless,12.332371,76.64178,14.12,641,561,True
+NGO_0232,Synthetic NGO Mysuru_07,CITY_016,Mysuru,Karnataka,Zone_2,Elder Care,Children,12.241222,76.673255,9.82,497,353,True
+NGO_0233,Synthetic NGO Mysuru_08,CITY_016,Mysuru,Karnataka,Zone_3,Orphanage,Children,12.273803,76.666507,7.54,397,231,True
+NGO_0234,Synthetic NGO Mysuru_09,CITY_016,Mysuru,Karnataka,Zone_4,Food Bank,Low Income Families,12.330777,76.642809,5.57,621,463,True
+NGO_0235,Synthetic NGO Mysuru_10,CITY_016,Mysuru,Karnataka,Zone_5,Elder Care,Elderly,12.266538,76.662573,10.17,795,623,True
+NGO_0236,Synthetic NGO Mysuru_11,CITY_016,Mysuru,Karnataka,Zone_1,Community Center,Low Income Families,12.346527,76.626277,14.09,369,277,True
+NGO_0237,Synthetic NGO Mysuru_12,CITY_016,Mysuru,Karnataka,Zone_2,Community Kitchen,Homeless,12.352502,76.652129,3.32,983,796,True
+NGO_0238,Synthetic NGO Mysuru_13,CITY_016,Mysuru,Karnataka,Zone_3,Community Kitchen,Mixed Community,12.225306,76.667254,3.07,182,150,True
+NGO_0239,Synthetic NGO Mysuru_14,CITY_016,Mysuru,Karnataka,Zone_4,Food Bank,Mixed Community,12.365923,76.668247,6.24,946,573,True
+NGO_0240,Synthetic NGO Mysuru_15,CITY_016,Mysuru,Karnataka,Zone_5,Shelter,Homeless,12.221278,76.648417,14.58,897,795,True
+NGO_0241,Synthetic NGO Salem_01,CITY_017,Salem,Tamil Nadu,Zone_1,Community Center,Mixed Community,11.630513,78.147872,7.49,823,481,True
+NGO_0242,Synthetic NGO Salem_02,CITY_017,Salem,Tamil Nadu,Zone_2,Shelter,Mixed Community,11.690685,78.137211,14.79,309,235,True
+NGO_0243,Synthetic NGO Salem_03,CITY_017,Salem,Tamil Nadu,Zone_3,Shelter,Mixed Community,11.652137,78.1047,12.54,924,779,True
+NGO_0244,Synthetic NGO Salem_04,CITY_017,Salem,Tamil Nadu,Zone_4,Community Kitchen,Children,11.684091,78.210268,3.29,464,339,True
+NGO_0245,Synthetic NGO Salem_05,CITY_017,Salem,Tamil Nadu,Zone_5,Shelter,Elderly,11.637682,78.126374,7.52,581,445,True
+NGO_0246,Synthetic NGO Salem_06,CITY_017,Salem,Tamil Nadu,Zone_1,Community Kitchen,Low Income Families,11.698161,78.156253,5.57,737,441,True
+NGO_0247,Synthetic NGO Salem_07,CITY_017,Salem,Tamil Nadu,Zone_2,Food Bank,Elderly,11.626683,78.176679,7.86,638,531,True
+NGO_0248,Synthetic NGO Salem_08,CITY_017,Salem,Tamil Nadu,Zone_3,Shelter,Mixed Community,11.680699,78.169026,13.46,442,341,True
+NGO_0249,Synthetic NGO Salem_09,CITY_017,Salem,Tamil Nadu,Zone_4,Shelter,Low Income Families,11.679665,78.127565,14.92,456,403,True
+NGO_0250,Synthetic NGO Salem_10,CITY_017,Salem,Tamil Nadu,Zone_5,Orphanage,Low Income Families,11.63867,78.178058,13.84,516,291,True
+NGO_0251,Synthetic NGO Salem_11,CITY_017,Salem,Tamil Nadu,Zone_1,Community Center,Homeless,11.676642,78.212953,4.87,414,305,True
+NGO_0252,Synthetic NGO Salem_12,CITY_017,Salem,Tamil Nadu,Zone_2,Community Kitchen,Mixed Community,11.649938,78.137111,8.34,862,493,True
+NGO_0253,Synthetic NGO Salem_13,CITY_017,Salem,Tamil Nadu,Zone_3,Community Center,Children,11.651011,78.159193,14.57,296,172,True
+NGO_0254,Synthetic NGO Salem_14,CITY_017,Salem,Tamil Nadu,Zone_4,Elder Care,Mixed Community,11.697886,78.092984,14.71,414,349,True
+NGO_0255,Synthetic NGO Salem_15,CITY_017,Salem,Tamil Nadu,Zone_5,Community Center,Homeless,11.677059,78.165463,9.52,458,395,True
+NGO_0256,Synthetic NGO Tiruchirappalli_01,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_1,Food Bank,Mixed Community,10.833411,78.604353,8.48,258,176,True
+NGO_0257,Synthetic NGO Tiruchirappalli_02,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_2,Shelter,Low Income Families,10.834207,78.66667,12.36,388,273,True
+NGO_0258,Synthetic NGO Tiruchirappalli_03,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_3,Food Bank,Mixed Community,10.842209,78.68571,4.89,483,300,True
+NGO_0259,Synthetic NGO Tiruchirappalli_04,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_4,Community Center,Mixed Community,10.784113,78.724844,14.73,390,246,True
+NGO_0260,Synthetic NGO Tiruchirappalli_05,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_5,Orphanage,Low Income Families,10.783358,78.687492,5.34,336,251,True
+NGO_0261,Synthetic NGO Tiruchirappalli_06,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_1,Community Center,Children,10.790192,78.722662,12.61,460,352,True
+NGO_0262,Synthetic NGO Tiruchirappalli_07,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_2,Orphanage,Mixed Community,10.834633,78.752577,4.09,607,381,True
+NGO_0263,Synthetic NGO Tiruchirappalli_08,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_3,Shelter,Homeless,10.791481,78.697097,9.49,496,304,True
+NGO_0264,Synthetic NGO Tiruchirappalli_09,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_4,Orphanage,Children,10.796846,78.672799,8.22,954,601,True
+NGO_0265,Synthetic NGO Tiruchirappalli_10,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_5,Elder Care,Mixed Community,10.781018,78.672185,4.29,803,581,True
+NGO_0266,Synthetic NGO Tiruchirappalli_11,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_1,Orphanage,Elderly,10.787579,78.6893,14.94,293,211,True
+NGO_0267,Synthetic NGO Tiruchirappalli_12,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_2,Shelter,Mixed Community,10.803121,78.656026,5.74,586,453,True
+NGO_0268,Synthetic NGO Tiruchirappalli_13,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_3,Orphanage,Low Income Families,10.871902,78.757775,13.76,508,363,True
+NGO_0269,Synthetic NGO Tiruchirappalli_14,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_4,Community Kitchen,Mixed Community,10.786817,78.690866,8.14,760,587,True
+NGO_0270,Synthetic NGO Tiruchirappalli_15,CITY_018,Tiruchirappalli,Tamil Nadu,Zone_5,Food Bank,Mixed Community,10.793676,78.767186,10.95,849,666,True
+NGO_0271,Synthetic NGO Chandigarh_01,CITY_019,Chandigarh,Chandigarh,Zone_1,Community Center,Homeless,30.74939,76.813999,9.07,941,760,True
+NGO_0272,Synthetic NGO Chandigarh_02,CITY_019,Chandigarh,Chandigarh,Zone_2,Shelter,Elderly,30.68335,76.717533,4.57,465,288,True
+NGO_0273,Synthetic NGO Chandigarh_03,CITY_019,Chandigarh,Chandigarh,Zone_3,Orphanage,Low Income Families,30.726623,76.773702,4.33,468,414,True
+NGO_0274,Synthetic NGO Chandigarh_04,CITY_019,Chandigarh,Chandigarh,Zone_4,Elder Care,Low Income Families,30.793005,76.795149,9.35,785,674,True
+NGO_0275,Synthetic NGO Chandigarh_05,CITY_019,Chandigarh,Chandigarh,Zone_5,Elder Care,Low Income Families,30.704968,76.810132,8.74,769,462,True
+NGO_0276,Synthetic NGO Chandigarh_06,CITY_019,Chandigarh,Chandigarh,Zone_1,Shelter,Children,30.71173,76.778606,9.6,752,599,True
+NGO_0277,Synthetic NGO Chandigarh_07,CITY_019,Chandigarh,Chandigarh,Zone_2,Community Kitchen,Elderly,30.744598,76.739147,12.78,276,195,True
+NGO_0278,Synthetic NGO Chandigarh_08,CITY_019,Chandigarh,Chandigarh,Zone_3,Shelter,Mixed Community,30.711439,76.82578,5.12,559,398,True
+NGO_0279,Synthetic NGO Chandigarh_09,CITY_019,Chandigarh,Chandigarh,Zone_4,Shelter,Homeless,30.73179,76.849313,6.27,442,263,True
+NGO_0280,Synthetic NGO Chandigarh_10,CITY_019,Chandigarh,Chandigarh,Zone_5,Community Kitchen,Elderly,30.764646,76.709489,5.83,355,290,True
+NGO_0281,Synthetic NGO Chandigarh_11,CITY_019,Chandigarh,Chandigarh,Zone_1,Community Center,Children,30.722269,76.711691,14.99,200,152,True
+NGO_0282,Synthetic NGO Chandigarh_12,CITY_019,Chandigarh,Chandigarh,Zone_2,Shelter,Mixed Community,30.726707,76.764544,8.53,573,331,True
+NGO_0283,Synthetic NGO Chandigarh_13,CITY_019,Chandigarh,Chandigarh,Zone_3,Community Kitchen,Elderly,30.754905,76.798838,9.82,754,560,True
+NGO_0284,Synthetic NGO Chandigarh_14,CITY_019,Chandigarh,Chandigarh,Zone_4,Orphanage,Mixed Community,30.803606,76.74582,12.52,556,470,True
+NGO_0285,Synthetic NGO Chandigarh_15,CITY_019,Chandigarh,Chandigarh,Zone_5,Community Center,Homeless,30.724169,76.808797,7.82,805,518,True
+NGO_0286,Synthetic NGO Bhubaneswar_01,CITY_020,Bhubaneswar,Odisha,Zone_1,Elder Care,Homeless,20.287817,85.762174,9.68,892,583,True
+NGO_0287,Synthetic NGO Bhubaneswar_02,CITY_020,Bhubaneswar,Odisha,Zone_2,Food Bank,Children,20.270748,85.80414,7.83,333,280,True
+NGO_0288,Synthetic NGO Bhubaneswar_03,CITY_020,Bhubaneswar,Odisha,Zone_3,Community Kitchen,Homeless,20.270599,85.851504,12.74,316,203,True
+NGO_0289,Synthetic NGO Bhubaneswar_04,CITY_020,Bhubaneswar,Odisha,Zone_4,Community Center,Homeless,20.26752,85.784361,5.82,934,603,True
+NGO_0290,Synthetic NGO Bhubaneswar_05,CITY_020,Bhubaneswar,Odisha,Zone_5,Shelter,Mixed Community,20.301772,85.85004,8.19,269,171,True
+NGO_0291,Synthetic NGO Bhubaneswar_06,CITY_020,Bhubaneswar,Odisha,Zone_1,Elder Care,Homeless,20.295647,85.773624,5.56,810,446,True
+NGO_0292,Synthetic NGO Bhubaneswar_07,CITY_020,Bhubaneswar,Odisha,Zone_2,Orphanage,Elderly,20.218603,85.8366,5.5,806,589,True
+NGO_0293,Synthetic NGO Bhubaneswar_08,CITY_020,Bhubaneswar,Odisha,Zone_3,Elder Care,Homeless,20.291922,85.767768,7.46,770,474,True
+NGO_0294,Synthetic NGO Bhubaneswar_09,CITY_020,Bhubaneswar,Odisha,Zone_4,Food Bank,Low Income Families,20.280157,85.775975,13.34,225,174,True
+NGO_0295,Synthetic NGO Bhubaneswar_10,CITY_020,Bhubaneswar,Odisha,Zone_5,Elder Care,Low Income Families,20.311939,85.83573,14.08,778,494,True
+NGO_0296,Synthetic NGO Bhubaneswar_11,CITY_020,Bhubaneswar,Odisha,Zone_1,Community Center,Homeless,20.294177,85.864144,8.62,986,611,True
+NGO_0297,Synthetic NGO Bhubaneswar_12,CITY_020,Bhubaneswar,Odisha,Zone_2,Food Bank,Elderly,20.313883,85.831334,13.89,297,246,True
+NGO_0298,Synthetic NGO Bhubaneswar_13,CITY_020,Bhubaneswar,Odisha,Zone_3,Orphanage,Children,20.287267,85.82301,4.62,544,478,True
+NGO_0299,Synthetic NGO Bhubaneswar_14,CITY_020,Bhubaneswar,Odisha,Zone_4,Shelter,Mixed Community,20.233905,85.83584,3.42,586,355,True
+NGO_0300,Synthetic NGO Bhubaneswar_15,CITY_020,Bhubaneswar,Odisha,Zone_5,Elder Care,Homeless,20.322765,85.865643,14.01,341,289,True

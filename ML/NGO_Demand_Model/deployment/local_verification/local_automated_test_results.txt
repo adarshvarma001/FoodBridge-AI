@@ -1,0 +1,28 @@
+
+test_allocation_calculation (test_prediction.TestNGODemandModel.test_allocation_calculation) ... ok
+test_batch_prediction (test_prediction.TestNGODemandModel.test_batch_prediction) ... ok
+test_empty_batch (test_prediction.TestNGODemandModel.test_empty_batch) ... ok
+test_feature_count (test_prediction.TestNGODemandModel.test_feature_count) ... ok
+test_integrated_prediction (test_prediction.TestNGODemandModel.test_integrated_prediction) ... ok
+test_invalid_holiday (test_prediction.TestNGODemandModel.test_invalid_holiday) ... ok
+test_invalid_month (test_prediction.TestNGODemandModel.test_invalid_month) ... ok
+test_invalid_stock (test_prediction.TestNGODemandModel.test_invalid_stock) ... ok
+test_invalid_weekday (test_prediction.TestNGODemandModel.test_invalid_weekday) ... ok
+test_invalid_weekend (test_prediction.TestNGODemandModel.test_invalid_weekend) ... ok
+test_missing_feature (test_prediction.TestNGODemandModel.test_missing_feature) ... ok
+test_model_loading (test_prediction.TestNGODemandModel.test_model_loading) ... ok
+test_negative_capacity (test_prediction.TestNGODemandModel.test_negative_capacity) ... ok
+test_nonfinite_value (test_prediction.TestNGODemandModel.test_nonfinite_value) ... ok
+test_repeatability (test_prediction.TestNGODemandModel.test_repeatability) ... ok
+test_single_batch_equivalence (test_prediction.TestNGODemandModel.test_single_batch_equivalence) ... ok
+test_single_prediction (test_prediction.TestNGODemandModel.test_single_prediction) ... ok
+test_sufficient_stock (test_prediction.TestNGODemandModel.test_sufficient_stock) ... ok
+test_unexpected_feature (test_prediction.TestNGODemandModel.test_unexpected_feature) ... ok
+test_unknown_category (test_prediction.TestNGODemandModel.test_unknown_category) ... ok
+test_valid_input (test_prediction.TestNGODemandModel.test_valid_input) ... ok
+test_zero_capacity (test_prediction.TestNGODemandModel.test_zero_capacity) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.628s
+
+OK

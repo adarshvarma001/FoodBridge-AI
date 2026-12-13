@@ -1,0 +1,154 @@
+{
+    "project": "FoodBridge AI",
+    "stage": 6,
+    "stage_name": "Final Model Testing and Evaluation",
+    "model_version": "foodbridge_ngo_demand_v1",
+    "created_at": "2026-12-08T08:27:04.562799+00:00",
+    "selected_model": {
+        "model": "LightGBM",
+        "config_id": "lightgbm_config_02",
+        "feature_set": "A",
+        "optimized_parameters": {
+            "n_estimators": 300,
+            "learning_rate": 0.05,
+            "num_leaves": 63,
+            "min_child_samples": 30,
+            "reg_lambda": 1.0
+        }
+    },
+    "dataset_summary": {
+        "original_training_records": 210300,
+        "original_validation_records": 54300,
+        "final_training_records": 264600,
+        "independent_test_records": 55200
+    },
+    "training_summary": {
+        "model": "LightGBM",
+        "config_id": "lightgbm_config_02",
+        "feature_set": "A",
+        "model_version": "foodbridge_ngo_demand_v1",
+        "training_records": 264600,
+        "training_days": 882,
+        "training_start": "2023-01-31",
+        "training_end": "2025-06-30",
+        "training_seconds": 22.677562143000017,
+        "model_relative_path": "models/final/foodbridge_ngo_demand_model_v1.joblib",
+        "model_size_bytes": 609099,
+        "sha256": "161f520b045b05a64fdd4a34f2b78b51a72d36de7e333417be60602d823e4ceb",
+        "selection_report_sha256": "0e262b4c6cca72c1361b377df16a95c2eac3976f8115a1db1fd94dbff6ae8368",
+        "serialization_verified": true,
+        "serialization_sample_records": 1000,
+        "test_dataset_loaded": false,
+        "configuration_changed": false
+    },
+    "validation_metrics": {
+        "mae": 41.54200862758285,
+        "rmse": 61.8966618773704,
+        "r2": 0.9761209095126351,
+        "wape": 5.66044907085737
+    },
+    "test_metrics": {
+        "records": 55200,
+        "mae": 42.65179724515826,
+        "rmse": 63.76709284273256,
+        "r2": 0.9754550323781778,
+        "wape": 5.684332285408672,
+        "bias": 2.174294931318716,
+        "underprediction_rate": 47.78442028985507,
+        "overprediction_rate": 52.21557971014493,
+        "severe_underprediction_rate": 4.746376811594203,
+        "within_50_meals_percentage": 70.92934782608695,
+        "within_100_meals_percentage": 90.04710144927536,
+        "p90_absolute_error": 99.63539146407035,
+        "p95_absolute_error": 134.41085604579823,
+        "maximum_absolute_error": 669.0527121422697,
+        "negative_predictions": 0
+    },
+    "generalization_gap": {
+        "mae_difference": 1.1097886175754041,
+        "mae_difference_percentage": 2.671485212774551
+    },
+    "baseline_comparison": {
+        "weekly_baseline_mae": 49.687065036231886,
+        "weekly_baseline_improvement_percentage": 14.159153465682671,
+        "best_tested_baseline": "Previous Week Average",
+        "best_tested_baseline_mae": 49.687065036231886,
+        "best_baseline_improvement_percentage": 14.159153465682671,
+        "experimental_15_percent_test_improvement": false
+    },
+    "group_analysis": [
+        {
+            "dimension": "ngo_id",
+            "groups": 300,
+            "mean_group_wape": 5.716981847803245,
+            "minimum_group_wape": 2.761763280547393,
+            "maximum_group_wape": 9.048561939383465,
+            "groups_above_10_percent_wape": 0,
+            "groups_with_negative_bias": 125
+        },
+        {
+            "dimension": "city",
+            "groups": 20,
+            "mean_group_wape": 5.6715635167672005,
+            "minimum_group_wape": 5.217998811116215,
+            "maximum_group_wape": 6.569583720039314,
+            "groups_above_10_percent_wape": 0,
+            "groups_with_negative_bias": 2
+        },
+        {
+            "dimension": "ngo_type",
+            "groups": 6,
+            "mean_group_wape": 5.696548510806841,
+            "minimum_group_wape": 5.209426855903275,
+            "maximum_group_wape": 5.89191249190823,
+            "groups_above_10_percent_wape": 0,
+            "groups_with_negative_bias": 0
+        },
+        {
+            "dimension": "beneficiary_group",
+            "groups": 5,
+            "mean_group_wape": 5.695403208805095,
+            "minimum_group_wape": 5.396332813260213,
+            "maximum_group_wape": 5.980400158359258,
+            "groups_above_10_percent_wape": 0,
+            "groups_with_negative_bias": 0
+        }
+    ],
+    "visualizations": [
+        "results/final_evaluation/figures/actual_vs_predicted.png",
+        "results/final_evaluation/figures/residual_distribution.png",
+        "results/final_evaluation/figures/baseline_comparison.png",
+        "results/final_evaluation/figures/city_level_performance.png",
+        "results/final_evaluation/figures/monthly_performance.png",
+        "results/final_evaluation/figures/demand_range_bias.png"
+    ],
+    "evaluation_checks": {
+        "frozen_configuration_preserved": true,
+        "independent_test_records_verified": true,
+        "finite_predictions": true,
+        "nonnegative_predictions": true,
+        "beats_weekly_historical_baseline": true,
+        "beats_best_tested_historical_baseline": true,
+        "serialization_verified": true,
+        "model_artifact_integrity": true,
+        "group_analysis_completed": true
+    },
+    "evaluation_passed": true,
+    "known_limitations": [
+        "Training and testing data are synthetic.",
+        "Forecasts are rolling one-day-ahead predictions.",
+        "Historical demand features require previously observed demand.",
+        "Real-world generalization remains unverified.",
+        "Forecast errors may increase during unexpected demand events.",
+        "Only three historical baselines were evaluated in the final test comparison.",
+        "Observed demand-range bias does not alone establish forecast-time risk."
+    ],
+    "final_model_selected": true,
+    "final_model_retrained": true,
+    "test_dataset_loaded": true,
+    "test_metrics_calculated": true,
+    "test_used_for_model_selection": false,
+    "production_ready": false,
+    "stage_completion_percentage": 100.0,
+    "overall_status": "READY_FOR_DEPLOYMENT_PREPARATION"
+}

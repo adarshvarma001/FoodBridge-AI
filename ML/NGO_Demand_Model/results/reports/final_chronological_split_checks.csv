@@ -1,0 +1,57 @@
+check_name,records_checked,error_count,description,status
+train: expected record count,210300,0,Split must contain the expected records.,PASSED
+train: expected day count,701,0,Split must contain the expected dates.,PASSED
+train: start date,210300,0,Split start date must match configuration.,PASSED
+train: end date,210300,0,Split end date must match configuration.,PASSED
+train: unique NGO count,300,0,All NGOs must be represented.,PASSED
+train: unique city count,20,0,All cities must be represented.,PASSED
+train: complete NGO coverage,300,0,Every NGO must have complete daily coverage.,PASSED
+train: complete daily coverage,701,0,Every date must contain all 300 NGOs.,PASSED
+train: duplicate primary keys,210300,0,NGO-date keys must be unique.,PASSED
+train: missing values,210300,0,Model-ready splits must contain no missing values.,PASSED
+train: required model columns,13,0,All features and target must exist.,PASSED
+validation: expected record count,54300,0,Split must contain the expected records.,PASSED
+validation: expected day count,181,0,Split must contain the expected dates.,PASSED
+validation: start date,54300,0,Split start date must match configuration.,PASSED
+validation: end date,54300,0,Split end date must match configuration.,PASSED
+validation: unique NGO count,300,0,All NGOs must be represented.,PASSED
+validation: unique city count,20,0,All cities must be represented.,PASSED
+validation: complete NGO coverage,300,0,Every NGO must have complete daily coverage.,PASSED
+validation: complete daily coverage,181,0,Every date must contain all 300 NGOs.,PASSED
+validation: duplicate primary keys,54300,0,NGO-date keys must be unique.,PASSED
+validation: missing values,54300,0,Model-ready splits must contain no missing values.,PASSED
+validation: required model columns,13,0,All features and target must exist.,PASSED
+test: expected record count,55200,0,Split must contain the expected records.,PASSED
+test: expected day count,184,0,Split must contain the expected dates.,PASSED
+test: start date,55200,0,Split start date must match configuration.,PASSED
+test: end date,55200,0,Split end date must match configuration.,PASSED
+test: unique NGO count,300,0,All NGOs must be represented.,PASSED
+test: unique city count,20,0,All cities must be represented.,PASSED
+test: complete NGO coverage,300,0,Every NGO must have complete daily coverage.,PASSED
+test: complete daily coverage,184,0,Every date must contain all 300 NGOs.,PASSED
+test: duplicate primary keys,55200,0,NGO-date keys must be unique.,PASSED
+test: missing values,55200,0,Model-ready splits must contain no missing values.,PASSED
+test: required model columns,13,0,All features and target must exist.,PASSED
+train-validation: date overlap,882,0,Different splits must not share dates.,PASSED
+train-validation: primary key overlap,264600,0,No record may appear in multiple splits.,PASSED
+train-validation: chronological order,264600,0,Earlier splits must precede later splits.,PASSED
+train-test: date overlap,885,0,Different splits must not share dates.,PASSED
+train-test: primary key overlap,265500,0,No record may appear in multiple splits.,PASSED
+train-test: chronological order,265500,0,Earlier splits must precede later splits.,PASSED
+validation-test: date overlap,365,0,Different splits must not share dates.,PASSED
+validation-test: primary key overlap,109500,0,No record may appear in multiple splits.,PASSED
+validation-test: chronological order,109500,0,Earlier splits must precede later splits.,PASSED
+train-validation: boundary continuity,1,0,Adjacent splits must have consecutive dates.,PASSED
+validation-test: boundary continuity,1,0,Adjacent splits must have consecutive dates.,PASSED
+Combined split record count,319800,0,Splits must cover the entire model-ready dataset.,PASSED
+Combined split duplicate keys,319800,0,Combined splits must contain unique records.,PASSED
+Exact model-ready reconstruction,319800,0,Combined splits must reconstruct the original dataset.,PASSED
+Expected warm-up record count,9000,0,Each NGO must contribute 30 warm-up records.,PASSED
+train: warm-up exclusion,210300,0,Warm-up records must not enter model splits.,PASSED
+validation: warm-up exclusion,54300,0,Warm-up records must not enter model splits.,PASSED
+test: warm-up exclusion,55200,0,Warm-up records must not enter model splits.,PASSED
+train: historical context availability,300,0,First-day forecasts require sufficient prior history.,PASSED
+validation: historical context availability,300,0,First-day forecasts require sufficient prior history.,PASSED
+test: historical context availability,300,0,First-day forecasts require sufficient prior history.,PASSED
+Source preservation: historical,1,0,Source dataset must remain unchanged.,PASSED
+Source preservation: model_ready,1,0,Source dataset must remain unchanged.,PASSED

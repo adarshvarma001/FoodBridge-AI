@@ -1,0 +1,63 @@
+split,feature,category,count,percentage
+train,city,Chennai,10515,5.0
+train,city,Bengaluru,10515,5.0
+train,city,Hyderabad,10515,5.0
+train,city,Mumbai,10515,5.0
+train,city,Delhi,10515,5.0
+train,city,Kolkata,10515,5.0
+train,city,Pune,10515,5.0
+train,city,Ahmedabad,10515,5.0
+train,city,Jaipur,10515,5.0
+train,city,Lucknow,10515,5.0
+train,city,Coimbatore,10515,5.0
+train,city,Madurai,10515,5.0
+train,city,Visakhapatnam,10515,5.0
+train,city,Vijayawada,10515,5.0
+train,city,Kochi,10515,5.0
+train,city,Mysuru,10515,5.0
+train,city,Salem,10515,5.0
+train,city,Tiruchirappalli,10515,5.0
+train,city,Chandigarh,10515,5.0
+train,city,Bhubaneswar,10515,5.0
+train,ngo_type,Community Kitchen,38555,18.333333
+train,ngo_type,Community Center,37854,18.0
+train,ngo_type,Shelter,35751,17.0
+train,ngo_type,Food Bank,34349,16.333333
+train,ngo_type,Elder Care,32947,15.666667
+train,ngo_type,Orphanage,30844,14.666667
+train,beneficiary_group,Mixed Community,45565,21.666667
+train,beneficiary_group,Homeless,43462,20.666667
+train,beneficiary_group,Low Income Families,42761,20.333333
+train,beneficiary_group,Elderly,42060,20.0
+train,beneficiary_group,Children,36452,17.333333
+validation,city,Chennai,2715,5.0
+validation,city,Bengaluru,2715,5.0
+validation,city,Hyderabad,2715,5.0
+validation,city,Mumbai,2715,5.0
+validation,city,Delhi,2715,5.0
+validation,city,Kolkata,2715,5.0
+validation,city,Pune,2715,5.0
+validation,city,Ahmedabad,2715,5.0
+validation,city,Jaipur,2715,5.0
+validation,city,Lucknow,2715,5.0
+validation,city,Coimbatore,2715,5.0
+validation,city,Madurai,2715,5.0
+validation,city,Visakhapatnam,2715,5.0
+validation,city,Vijayawada,2715,5.0
+validation,city,Kochi,2715,5.0
+validation,city,Mysuru,2715,5.0
+validation,city,Salem,2715,5.0
+validation,city,Tiruchirappalli,2715,5.0
+validation,city,Chandigarh,2715,5.0
+validation,city,Bhubaneswar,2715,5.0
+validation,ngo_type,Community Kitchen,9955,18.333333
+validation,ngo_type,Community Center,9774,18.0
+validation,ngo_type,Shelter,9231,17.0
+validation,ngo_type,Food Bank,8869,16.333333
+validation,ngo_type,Elder Care,8507,15.666667
+validation,ngo_type,Orphanage,7964,14.666667
+validation,beneficiary_group,Mixed Community,11765,21.666667
+validation,beneficiary_group,Homeless,11222,20.666667
+validation,beneficiary_group,Low Income Families,11041,20.333333
+validation,beneficiary_group,Elderly,10860,20.0
+validation,beneficiary_group,Children,9412,17.333333

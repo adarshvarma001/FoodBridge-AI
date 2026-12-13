@@ -47,3 +47,31 @@ chroma_db/
 
 # Cache
 .cache/
+# Additional virtual environments
+.venv-*/
+
+# Local test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.venv_verify/
+
+# Temporary backup files
+*.tmp
+*.temp
+*.bak
+/ML/NGO_Demand_Model/exports/backups/
+
+# Essential trained models (small, reviewed deployment artifacts)
+!/Backend/ml_artifacts/urgency/foodbridge_urgency_model.pkl
+!/Backend/ml_artifacts/ngo_demand/foodbridge_ngo_demand_v1/models/foodbridge_ngo_demand_model_v1.joblib
+!/ML/Urgency_Model/models/foodbridge_urgency_model.pkl
+!/ML/Urgency_Model/models/foodbridge_urgency_retrained.pkl
+!/ML/NGO_Demand_Model/deployment/foodbridge_ngo_demand_v1/models/foodbridge_ngo_demand_model_v1.joblib
+
+# Local API verification log
+/Backend/demand_api_verification.txt

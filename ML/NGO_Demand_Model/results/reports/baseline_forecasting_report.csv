@@ -1,0 +1,6 @@
+baseline,test_records,mae,rmse,r2,wape_percent,mean_bias
+Previous Day,21900,39.799,62.3973,0.943252,7.1192,-0.2072
+Previous 7-Day Average,21900,67.5714,90.1364,0.881582,12.087,-2.2869
+Previous 30-Day Average,21900,79.5935,105.2407,0.83857,14.2375,-6.732
+NGO Historical Mean,21900,103.4371,136.3013,0.72922,18.5026,70.3514
+Global Training Mean,21900,228.5343,271.2172,-0.072138,40.8797,70.3514

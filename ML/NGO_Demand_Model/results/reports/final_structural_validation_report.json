@@ -1,0 +1,1068 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Final Structural Validation",
+    "validated_at": "2026-12-07T16:18:00.485331+00:00",
+    "dataset_type": "SYNTHETIC",
+    "dataset_shapes": {
+        "historical": [
+            328800,
+            17
+        ],
+        "model_ready": [
+            319800,
+            17
+        ],
+        "profiles": [
+            300,
+            11
+        ],
+        "calendar": [
+            21920,
+            10
+        ],
+        "ngo_master": [
+            300,
+            14
+        ],
+        "city_master": [
+            20,
+            5
+        ]
+    },
+    "total_checks": 147,
+    "passed_checks": 147,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "checks": [
+        {
+            "check_name": "Generation report status",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset generation must have passed.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Checksum: foodbridge_ngo_demand_v1.csv",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Saved dataset must match its recorded checksum.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Checksum: foodbridge_ngo_demand_model_ready.csv",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Saved dataset must match its recorded checksum.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Checksum: foodbridge_ngo_simulation_profiles.csv",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Saved dataset must match its recorded checksum.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: city_master",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Original source must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: ngo_master",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Original source must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: ngo_proximity",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Original source must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: ngo_demand",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Original source must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: holiday_calendar",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Original source must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset dimensions: historical",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Expected shape: (328800, 17)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset dimensions: model_ready",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Expected shape: (319800, 17)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset dimensions: profiles",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Expected shape: (300, 11)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset dimensions: calendar",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Expected shape: (21920, 10)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: column schema",
+            "records_checked": 17,
+            "error_count": 0,
+            "description": "Dataset columns must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: required ML features",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "All configured model features must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: target column",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Target variable must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: categorical type city",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Categorical feature must contain strings.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: categorical type ngo_type",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Categorical feature must contain strings.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: categorical type beneficiary_group",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Categorical feature must contain strings.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type daily_capacity_meals",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type current_beneficiaries",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type previous_day_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type previous_week_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type previous_month_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: numerical type is_holiday",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: duplicate primary keys",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "NGO-date combinations must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: missing primary keys",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Primary keys cannot be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: unique NGO count",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "All 300 NGOs must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: unique city count",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "All 20 cities must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: records per NGO",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have complete daily coverage.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: valid dates",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Every record must contain a valid date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: missing NGO-date records",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Every expected NGO-date must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: unexpected NGO-date records",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Records must remain inside the expected date range.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: infinite numerical values",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Numerical values must not be infinite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: nonnegative expected_meal_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: nonnegative available_food_stock",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: nonnegative days_since_last_donation",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: nonnegative previous_day_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: nonnegative previous_week_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: nonnegative previous_month_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: positive daily_capacity_meals",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be greater than zero.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: positive current_beneficiaries",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Values must be greater than zero.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values expected_meal_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values daily_capacity_meals",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values current_beneficiaries",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values days_since_last_donation",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: integer values is_holiday",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: valid range day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Allowed range: (0, 6)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: valid range month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Allowed range: (1, 12)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: valid range is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Allowed range: (0, 1)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: valid range is_holiday",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Allowed range: (0, 1)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "historical: inventory capacity constraint",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory must respect the simulated stock limit.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: column schema",
+            "records_checked": 17,
+            "error_count": 0,
+            "description": "Dataset columns must match configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: required ML features",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "All configured model features must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: target column",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Target variable must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: categorical type city",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Categorical feature must contain strings.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: categorical type ngo_type",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Categorical feature must contain strings.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: categorical type beneficiary_group",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Categorical feature must contain strings.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type daily_capacity_meals",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type current_beneficiaries",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type previous_day_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type previous_week_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type previous_month_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type day_of_week",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type month",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type is_weekend",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: numerical type is_holiday",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical feature must be numeric.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: duplicate primary keys",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "NGO-date combinations must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: missing primary keys",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Primary keys cannot be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: unique NGO count",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "All 300 NGOs must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: unique city count",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "All 20 cities must be represented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: records per NGO",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Every NGO must have complete daily coverage.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: valid dates",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Every record must contain a valid date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: missing NGO-date records",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Every expected NGO-date must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: unexpected NGO-date records",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Records must remain inside the expected date range.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: infinite numerical values",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Numerical values must not be infinite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: nonnegative expected_meal_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: nonnegative available_food_stock",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: nonnegative days_since_last_donation",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: nonnegative previous_day_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: nonnegative previous_week_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: nonnegative previous_month_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be nonnegative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: positive daily_capacity_meals",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be greater than zero.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: positive current_beneficiaries",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Values must be greater than zero.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values expected_meal_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values daily_capacity_meals",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values current_beneficiaries",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values days_since_last_donation",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values day_of_week",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values month",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values is_weekend",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: integer values is_holiday",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Column must contain whole-number values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: valid range day_of_week",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Allowed range: (0, 6)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: valid range month",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Allowed range: (1, 12)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: valid range is_weekend",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Allowed range: (0, 1)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: valid range is_holiday",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Allowed range: (0, 1)",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "model_ready: inventory capacity constraint",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Inventory must respect the simulated stock limit.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical missing value count",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Exactly 900 historical null values are expected.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready missing value count",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Training data must not contain missing values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: ngo_id",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: date",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: city",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: ngo_type",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: beneficiary_group",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: daily_capacity_meals",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: current_beneficiaries",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: previous_day_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: previous_week_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: previous_month_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: available_food_stock",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: days_since_last_donation",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: is_holiday",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing value placement: expected_meal_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Only first-day historical lags may be missing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO master primary key uniqueness",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "NGO identifiers must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "City master primary key uniqueness",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "City identifiers must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO master city foreign keys",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "NGO cities must exist in the city master.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical NGO foreign keys",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "All generated NGOs must exist in master data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO master alignment: city",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Static NGO attributes must match master data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO master alignment: ngo_type",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Static NGO attributes must match master data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO master alignment: beneficiary_group",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Static NGO attributes must match master data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "NGO master alignment: daily_capacity_meals",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Static NGO attributes must match master data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar primary key uniqueness",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "City-date calendar keys must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar alignment: day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar features must match reference data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar alignment: month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar features must match reference data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar alignment: is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar features must match reference data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar alignment: is_holiday",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar features must match reference data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Independent calendar calculation: day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar feature must agree with actual date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Independent calendar calculation: month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar feature must agree with actual date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Independent calendar calculation: is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Calendar feature must agree with actual date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "City-date holiday consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "All NGOs in a city must share the holiday flag.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Simulation profile duplicate NGO IDs",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Each NGO must have exactly one profile.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Simulation profile missing values",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Simulation profiles must be complete.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Simulation profile NGO coverage",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Profiles must cover exactly the master NGO IDs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Simulation procurement probability range",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Procurement probabilities must respect configuration.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Simulation profile finite values",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Simulation parameters must be finite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Expected warm-up records removed",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Exactly 9000 warm-up records must be removed.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Exact model-ready dataset reconstruction",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model-ready dataset must exactly match history after warm-up.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready start date",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model-ready records must start on 2023-01-31.",
+            "status": "PASSED"
+        }
+    ]
+}

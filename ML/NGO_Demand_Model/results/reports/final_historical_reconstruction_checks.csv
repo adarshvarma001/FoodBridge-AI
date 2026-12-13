@@ -1,0 +1,22 @@
+check_name,records_checked,error_count,description,status
+Continuous daily NGO history,328800,0,Historical windows require consecutive daily records.,PASSED
+historical: reconstruction key alignment,328800,0,Every record must have a reconstructed match.,PASSED
+historical: previous_day_demand,328800,0,Stored historical values must match reconstruction.,PASSED
+historical: previous_week_avg_demand,328800,0,Stored historical values must match reconstruction.,PASSED
+historical: previous_month_avg_demand,328800,0,Stored historical values must match reconstruction.,PASSED
+model_ready: reconstruction key alignment,319800,0,Every record must have a reconstructed match.,PASSED
+model_ready: previous_day_demand,319800,0,Stored historical values must match reconstruction.,PASSED
+model_ready: previous_week_avg_demand,319800,0,Stored historical values must match reconstruction.,PASSED
+model_ready: previous_month_avg_demand,319800,0,Stored historical values must match reconstruction.,PASSED
+First-day NGO records,328800,0,Each NGO must have exactly one first-day record.,PASSED
+Correct initial missing values: previous_day_demand,328800,0,Only the first day may have missing lag values.,PASSED
+Correct initial missing values: previous_week_avg_demand,328800,0,Only the first day may have missing lag values.,PASSED
+Correct initial missing values: previous_month_avg_demand,328800,0,Only the first day may have missing lag values.,PASSED
+Model-ready full historical windows,319800,0,Every model-ready record must have 30 prior days.,PASSED
+Model-ready historical missing values,319800,0,All model-ready lag features must be available.,PASSED
+Causality preservation: previous_day_demand,18300,0,Changing current demand must not affect current or past features.,PASSED
+Causality preservation: previous_week_avg_demand,18300,0,Changing current demand must not affect current or past features.,PASSED
+Causality preservation: previous_month_avg_demand,18300,0,Changing current demand must not affect current or past features.,PASSED
+Next-day response: previous_day_demand,300,0,Historical features must respond only after demand becomes known.,PASSED
+Next-day response: previous_week_avg_demand,300,0,Historical features must respond only after demand becomes known.,PASSED
+Next-day response: previous_month_avg_demand,300,0,Historical features must respond only after demand becomes known.,PASSED

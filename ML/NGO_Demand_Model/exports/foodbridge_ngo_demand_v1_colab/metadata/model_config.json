@@ -1,0 +1,144 @@
+{
+    "project": "FoodBridge AI",
+    "module": "FoodBridge AI NGO Demand Prediction",
+    "model_version": "foodbridge_ngo_demand_v1",
+    "export_version": "1.0.0",
+    "dataset_type": "SYNTHETIC",
+    "problem_type": "REGRESSION",
+    "random_state": 42,
+    "datasets": {
+        "historical": "datasets/foodbridge_ngo_demand_v1.csv",
+        "model_ready": "datasets/foodbridge_ngo_demand_model_ready.csv",
+        "holiday_calendar": "datasets/foodbridge_holiday_calendar.csv",
+        "simulation_profiles": "datasets/foodbridge_ngo_simulation_profiles.csv"
+    },
+    "features": {
+        "model_features": [
+            "city",
+            "ngo_type",
+            "beneficiary_group",
+            "daily_capacity_meals",
+            "current_beneficiaries",
+            "previous_day_demand",
+            "previous_week_avg_demand",
+            "previous_month_avg_demand",
+            "day_of_week",
+            "month",
+            "is_weekend",
+            "is_holiday"
+        ],
+        "categorical_features": [
+            "city",
+            "ngo_type",
+            "beneficiary_group"
+        ],
+        "numerical_features": [
+            "daily_capacity_meals",
+            "current_beneficiaries",
+            "previous_day_demand",
+            "previous_week_avg_demand",
+            "previous_month_avg_demand",
+            "day_of_week",
+            "month",
+            "is_weekend",
+            "is_holiday"
+        ],
+        "feature_roles": {
+            "ngo_id": "IDENTIFIER",
+            "date": "TEMPORAL_IDENTIFIER",
+            "city": "MODEL_FEATURE",
+            "ngo_type": "MODEL_FEATURE",
+            "beneficiary_group": "MODEL_FEATURE",
+            "daily_capacity_meals": "MODEL_FEATURE",
+            "current_beneficiaries": "MODEL_FEATURE",
+            "previous_day_demand": "MODEL_FEATURE",
+            "previous_week_avg_demand": "MODEL_FEATURE",
+            "previous_month_avg_demand": "MODEL_FEATURE",
+            "available_food_stock": "ALLOCATION_FEATURE",
+            "days_since_last_donation": "OPERATIONAL_FEATURE",
+            "day_of_week": "MODEL_FEATURE",
+            "month": "MODEL_FEATURE",
+            "is_weekend": "MODEL_FEATURE",
+            "is_holiday": "MODEL_FEATURE",
+            "expected_meal_demand": "TARGET"
+        },
+        "target": "expected_meal_demand"
+    },
+    "forecast": {
+        "protocol": "ROLLING_ONE_DAY_AHEAD",
+        "cutoff": "END_OF_PREVIOUS_DAY",
+        "horizon_days": 1,
+        "beneficiary_assumption": "Planned or estimated beneficiary count available before the forecast cutoff."
+    },
+    "splits": {
+        "train": {
+            "start": "2023-01-31",
+            "end": "2024-12-31",
+            "records": 210300
+        },
+        "validation": {
+            "start": "2025-01-01",
+            "end": "2025-06-30",
+            "records": 54300
+        },
+        "test": {
+            "start": "2025-07-01",
+            "end": "2025-12-31",
+            "records": 55200
+        }
+    },
+    "evaluation": {
+        "primary_metric": "mae",
+        "metrics": [
+            "mae",
+            "rmse",
+            "r2",
+            "wape",
+            "bias"
+        ],
+        "baseline_benchmark": {
+            "best_baseline": "Previous Week Average",
+            "mae": 48.387807366482505,
+            "rmse": 71.69539796450769,
+            "r2": 0.9679619640056379,
+            "wape": 6.593246891450759,
+            "bias": -0.22180073664825037,
+            "target_improvement_percentage": 15.0,
+            "experimental_target_mae": 41.12963626151013
+        },
+        "target_mae_improvement": 0.15
+    },
+    "training_protocol": {
+        "random_split_allowed": false,
+        "fit_preprocessing_on_train_only": true,
+        "validation_for_model_selection": true,
+        "test_reserved_for_final_evaluation": true,
+        "rolling_one_day_ahead": true,
+        "date_based_cross_validation": true
+    },
+    "excluded_model_features": [
+        "ngo_id",
+        "date",
+        "available_food_stock",
+        "days_since_last_donation",
+        "expected_meal_demand"
+    ],
+    "dataset_summary": {
+        "historical_records": 328800,
+        "model_ready_records": 319800,
+        "warmup_records": 9000,
+        "unique_ngos": 300,
+        "unique_cities": 20,
+        "model_features": 12
+    },
+    "known_limitations": [
+        "All NGO and demand records are synthetic.",
+        "Planned or estimated beneficiary count available before the forecast cutoff.",
+        "Historical demand must be available before each forecast.",
+        "High month drift reflects different calendar coverage.",
+        "The model is not yet validated on real-world NGO data.",
+        "Inventory values represent simulated opening-day stock snapshots.",
+        "Demand forecasting and food allocation must remain separate."
+    ],
+    "production_ready": false
+}

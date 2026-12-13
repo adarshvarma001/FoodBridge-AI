@@ -1,0 +1,133 @@
+{
+    "project": "FoodBridge AI",
+    "stage": 8,
+    "task": "8.8",
+    "created_at": "2026-12-08T08:45:49.066385+00:00",
+    "operating_system": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.9",
+    "dependencies": {
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "scipy": "1.15.3",
+        "scikit-learn": "1.6.1",
+        "lightgbm": "4.6.0",
+        "joblib": "1.6.0",
+        "threadpoolctl": "3.8.0"
+    },
+    "absolute_tolerance": 1e-06,
+    "relative_tolerance": 1e-09,
+    "colab_prediction": {
+        "predicted_meal_demand": 288.7346052556258,
+        "model_version": "foodbridge_ngo_demand_v1",
+        "forecast_horizon_days": 1,
+        "status": "SUCCESS",
+        "predicted_gross_demand": 288.7346052556258,
+        "available_food_stock": 100.0,
+        "daily_capacity_meals": 225.0,
+        "unmet_demand": 188.7346052556258,
+        "recommended_additional_meals": 125.0,
+        "demand_beyond_capacity": 63.73460525562581,
+        "remaining_unmet_after_allocation": 63.73460525562581
+    },
+    "local_prediction": {
+        "predicted_meal_demand": 288.7346052556258,
+        "model_version": "foodbridge_ngo_demand_v1",
+        "forecast_horizon_days": 1,
+        "status": "SUCCESS",
+        "predicted_gross_demand": 288.7346052556258,
+        "available_food_stock": 100.0,
+        "daily_capacity_meals": 225.0,
+        "unmet_demand": 188.7346052556258,
+        "recommended_additional_meals": 125.0,
+        "demand_beyond_capacity": 63.73460525562581,
+        "remaining_unmet_after_allocation": 63.73460525562581
+    },
+    "field_comparisons": [
+        {
+            "field": "predicted_meal_demand",
+            "colab_value": 288.7346052556258,
+            "local_value": 288.7346052556258,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "model_version",
+            "colab_value": "foodbridge_ngo_demand_v1",
+            "local_value": "foodbridge_ngo_demand_v1",
+            "absolute_difference": null,
+            "passed": true
+        },
+        {
+            "field": "forecast_horizon_days",
+            "colab_value": 1,
+            "local_value": 1,
+            "absolute_difference": 0,
+            "passed": true
+        },
+        {
+            "field": "status",
+            "colab_value": "SUCCESS",
+            "local_value": "SUCCESS",
+            "absolute_difference": null,
+            "passed": true
+        },
+        {
+            "field": "predicted_gross_demand",
+            "colab_value": 288.7346052556258,
+            "local_value": 288.7346052556258,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "available_food_stock",
+            "colab_value": 100.0,
+            "local_value": 100.0,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "daily_capacity_meals",
+            "colab_value": 225.0,
+            "local_value": 225.0,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "unmet_demand",
+            "colab_value": 188.7346052556258,
+            "local_value": 188.7346052556258,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "recommended_additional_meals",
+            "colab_value": 125.0,
+            "local_value": 125.0,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "demand_beyond_capacity",
+            "colab_value": 63.73460525562581,
+            "local_value": 63.73460525562581,
+            "absolute_difference": 0.0,
+            "passed": true
+        },
+        {
+            "field": "remaining_unmet_after_allocation",
+            "colab_value": 63.73460525562581,
+            "local_value": 63.73460525562581,
+            "absolute_difference": 0.0,
+            "passed": true
+        }
+    ],
+    "field_checks_passed": 11,
+    "field_checks_total": 11,
+    "batch_records_verified": 10,
+    "batch_records_total": 10,
+    "model_sha256": "161f520b045b05a64fdd4a34f2b78b51a72d36de7e333417be60602d823e4ceb",
+    "model_integrity_verified": true,
+    "prediction_equivalence_verified": true,
+    "model_retrained": false,
+    "production_ready": false
+}

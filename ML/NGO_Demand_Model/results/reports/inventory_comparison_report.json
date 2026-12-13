@@ -1,0 +1,375 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Inventory Refinement Validation",
+    "generated_at": "2026-12-07T16:13:47.781954+00:00",
+    "total_checks": 46,
+    "passed_checks": 46,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "initial_inventory": {
+        "records": 328800,
+        "minimum_stock": 0.0,
+        "maximum_stock": 445.55,
+        "average_stock": 0.9823586678832121,
+        "median_stock": 0.0,
+        "standard_deviation": 11.308380064326805,
+        "first_quartile": 0.0,
+        "third_quartile": 0.0,
+        "zero_stock_records": 324030,
+        "positive_stock_records": 4770,
+        "zero_stock_percentage": 98.5492700729927,
+        "negative_stock_records": 0,
+        "stock_exceeding_capacity": 0,
+        "stock_exceeding_demand": 21,
+        "average_stock_to_capacity_ratio": 0.0016874900813173299,
+        "average_stock_to_demand_ratio": 0.0028024741129312187
+    },
+    "refined_inventory": {
+        "records": 328800,
+        "minimum_stock": 0.0,
+        "maximum_stock": 978.16,
+        "average_stock": 202.40286952554746,
+        "median_stock": 175.2,
+        "standard_deviation": 158.88040823353123,
+        "first_quartile": 82.85,
+        "third_quartile": 302.34,
+        "zero_stock_records": 52553,
+        "positive_stock_records": 276247,
+        "zero_stock_percentage": 15.983272506082724,
+        "negative_stock_records": 0,
+        "stock_exceeding_capacity": 0,
+        "stock_exceeding_demand": 9427,
+        "average_stock_to_capacity_ratio": 0.3472153363174798,
+        "average_stock_to_demand_ratio": 0.3302339299036605
+    },
+    "improvement": {
+        "zero_stock_records_reduced": 271477,
+        "relative_zero_stock_reduction": 83.78143999012437,
+        "average_stock_increase": 201.42051085766425
+    },
+    "checks": [
+        {
+            "check_name": "Historical record count",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Historical record count must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready record count",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model-ready record count must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical schema preservation",
+            "records_checked": 17,
+            "error_count": 0,
+            "description": "Historical dataset schema must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical NGO-date key preservation",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "All historical NGO-date keys must match.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready NGO-date key preservation",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "All model-ready NGO-date keys must match.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Duplicate historical keys",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Historical primary keys must remain unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: ngo_id",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: date",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: city",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: ngo_type",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: beneficiary_group",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: daily_capacity_meals",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: current_beneficiaries",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: previous_day_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: previous_week_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: previous_month_avg_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: days_since_last_donation",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: day_of_week",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: month",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: is_weekend",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: is_holiday",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Preserved column: expected_meal_demand",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory refinement must not change this column.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: city",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: ngo_type",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: beneficiary_group",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: daily_capacity_meals",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: current_beneficiaries",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: previous_day_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: previous_week_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: previous_month_avg_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: day_of_week",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: month",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: is_weekend",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: is_holiday",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready preservation: expected_meal_demand",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Model training values must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Simulation profile shape",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Exactly 300 profiles and 11 columns are required.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Original simulation profile preservation",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Existing profile parameters must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Procurement probability range",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Procurement probability must be within range.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Nonnegative inventory",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory cannot be negative.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Inventory within simulated capacity",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory must respect simulated capacity.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Average inventory improvement",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Average inventory should increase.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Zero-stock reduction",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Zero-stock records should decrease.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model-ready missing values",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Training data must not contain missing values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Finite inventory values",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Inventory values must be finite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Backup file checksum integrity",
+            "records_checked": 3,
+            "error_count": 0,
+            "description": "Backup datasets must match original generation hashes.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Refined file checksum integrity",
+            "records_checked": 3,
+            "error_count": 0,
+            "description": "Refined datasets must match current generation hashes.",
+            "status": "PASSED"
+        }
+    ]
+}

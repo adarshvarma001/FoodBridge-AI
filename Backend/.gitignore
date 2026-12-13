@@ -1,0 +1,77 @@
+# Python virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Code quality caches
+.ruff_cache/
+.mypy_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Application logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# User-uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+tmp/
+temp/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Additional virtual environments
+.venv-*/
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Code quality caches
+.ruff_cache/
+.mypy_cache/
+
+# ML deployment archives
+/ML/**/*.zip
+
+# ML raw and processed datasets
+/ML/**/datasets/raw/
+/ML/**/datasets/processed/
+/ML/**/datasets/backup_v1_initial/

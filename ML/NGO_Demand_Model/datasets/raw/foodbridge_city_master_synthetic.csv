@@ -1,0 +1,21 @@
+city_id,city,state,city_latitude,city_longitude
+CITY_001,Chennai,Tamil Nadu,13.0827,80.2707
+CITY_002,Bengaluru,Karnataka,12.9716,77.5946
+CITY_003,Hyderabad,Telangana,17.385,78.4867
+CITY_004,Mumbai,Maharashtra,19.076,72.8777
+CITY_005,Delhi,Delhi,28.6139,77.209
+CITY_006,Kolkata,West Bengal,22.5726,88.3639
+CITY_007,Pune,Maharashtra,18.5204,73.8567
+CITY_008,Ahmedabad,Gujarat,23.0225,72.5714
+CITY_009,Jaipur,Rajasthan,26.9124,75.7873
+CITY_010,Lucknow,Uttar Pradesh,26.8467,80.9462
+CITY_011,Coimbatore,Tamil Nadu,11.0168,76.9558
+CITY_012,Madurai,Tamil Nadu,9.9252,78.1198
+CITY_013,Visakhapatnam,Andhra Pradesh,17.6868,83.2185
+CITY_014,Vijayawada,Andhra Pradesh,16.5062,80.648
+CITY_015,Kochi,Kerala,9.9312,76.2673
+CITY_016,Mysuru,Karnataka,12.2958,76.6394
+CITY_017,Salem,Tamil Nadu,11.6643,78.146
+CITY_018,Tiruchirappalli,Tamil Nadu,10.7905,78.7047
+CITY_019,Chandigarh,Chandigarh,30.7333,76.7794
+CITY_020,Bhubaneswar,Odisha,20.2961,85.8245

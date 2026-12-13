@@ -1,0 +1,324 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Final Data Leakage Audit",
+    "validated_at": "2026-12-07T16:25:03.449339+00:00",
+    "dataset_type": "SYNTHETIC",
+    "forecast_protocol": "ROLLING_ONE_DAY_AHEAD",
+    "forecast_cutoff": "END_OF_PREVIOUS_DAY",
+    "forecast_horizon_days": 1,
+    "source_checksums": {
+        "historical": "1a6cfe57a0bfb31bb30dc5a2640ca4228c3a41f177d416d7b90ee6bb33ad9101",
+        "model_ready": "43062a007dcc64fba9f0732417fb453730f50d767c55c855d5566fb178ba256a"
+    },
+    "total_checks": 38,
+    "passed_checks": 38,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "model_feature_count": 12,
+    "model_features": [
+        "city",
+        "ngo_type",
+        "beneficiary_group",
+        "daily_capacity_meals",
+        "current_beneficiaries",
+        "previous_day_demand",
+        "previous_week_avg_demand",
+        "previous_month_avg_demand",
+        "day_of_week",
+        "month",
+        "is_weekend",
+        "is_holiday"
+    ],
+    "excluded_columns": [
+        "ngo_id",
+        "date",
+        "available_food_stock",
+        "days_since_last_donation",
+        "expected_meal_demand"
+    ],
+    "conditional_features": [
+        "current_beneficiaries"
+    ],
+    "beneficiary_assumption": "Planned or estimated beneficiary count available before the forecast cutoff.",
+    "correlation_scope": "TRAIN_ONLY",
+    "correlation_records": 210300,
+    "high_correlation_features": [
+        "previous_month_avg_demand",
+        "previous_week_avg_demand",
+        "previous_day_demand"
+    ],
+    "features_requiring_review": [],
+    "test_metrics_calculated": false,
+    "preprocessing_fitted": false,
+    "model_trained": false,
+    "production_readiness": "CONDITIONAL_ON_FORECAST_TIME_FEATURE_AVAILABILITY",
+    "checks": [
+        {
+            "check_name": "Unique model features",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Model feature names must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Expected model feature count",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Exactly twelve model features are required.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Required model features exist",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "All model inputs must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Target excluded from model inputs",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Target must not enter model features.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Forbidden feature exclusion",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Identifiers and operational columns are excluded.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Categorical-numerical separation",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Feature types must not overlap.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Complete feature type coverage",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Every model feature must have a defined type.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Complete feature role coverage",
+            "records_checked": 17,
+            "error_count": 0,
+            "description": "Every dataset column must have a defined role.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model feature availability classification",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Future-only features cannot enter the model.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Conditional feature documentation",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Conditional features must be explicitly documented.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical reconstruction status",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Historical reconstruction must pass.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Historical feature mismatches",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Stored historical features must match past demand.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Past-only evidence: previous_day_demand",
+            "records_checked": 4,
+            "error_count": 0,
+            "description": "Reconstruction and causality evidence must pass.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Past-only evidence: previous_week_avg_demand",
+            "records_checked": 4,
+            "error_count": 0,
+            "description": "Reconstruction and causality evidence must pass.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Past-only evidence: previous_month_avg_demand",
+            "records_checked": 4,
+            "error_count": 0,
+            "description": "Reconstruction and causality evidence must pass.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Chronological split status",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Chronological validation must pass.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Random split prohibited",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Random splitting is not permitted.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Test reservation protocol",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Test data must remain reserved.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training precedes validation",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Training must precede validation.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Validation precedes testing",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Validation must precede testing.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training-only audit record count",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Statistical leakage checks use training data only.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: daily_capacity_meals",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: current_beneficiaries",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: previous_day_demand",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: previous_week_avg_demand",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: previous_month_avg_demand",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: day_of_week",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: month",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: is_weekend",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "No direct target duplication: is_holiday",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature must not be an exact copy of the target.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training feature matrix dimensions",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Training matrix must contain twelve features.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training feature-target alignment",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Feature and target rows must align.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training feature missing values",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Training inputs must be complete.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training target missing values",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Training targets must be complete.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training numerical feature finiteness",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Training numerical features must be finite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Training target finiteness",
+            "records_checked": 210300,
+            "error_count": 0,
+            "description": "Training targets must be finite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: historical",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Source dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Source preservation: model_ready",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Source dataset must remain unchanged.",
+            "status": "PASSED"
+        }
+    ]
+}

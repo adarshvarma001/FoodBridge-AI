@@ -1,0 +1,50 @@
+{
+    "project": "FoodBridge AI",
+    "module": "FoodBridge AI NGO Demand Prediction",
+    "model_version": "foodbridge_ngo_demand_v1",
+    "export_version": "1.0.0",
+    "created_at": "2026-12-07T16:40:38.654091+00:00",
+    "package_name": "foodbridge_ngo_demand_v1_colab",
+    "package_directory": "D:\\FY Project\\ML\\NGO_Demand_Model\\exports\\foodbridge_ngo_demand_v1_colab",
+    "zip_path": "D:\\FY Project\\ML\\NGO_Demand_Model\\exports\\foodbridge_ngo_demand_v1_colab.zip",
+    "zip_sha256": "ab588dc4b3e0e68318256571f5b6de81a4796e99cedb67560fd503f5e38e751b",
+    "source_files": 13,
+    "generated_metadata_files": 2,
+    "total_package_files": 15,
+    "package_size_bytes": 68958326,
+    "zip_size_bytes": 13639956,
+    "package_size_mib": 65.7638,
+    "zip_size_mib": 13.0081,
+    "compression_savings_percentage": 80.22,
+    "verification": {
+        "zip_crc_integrity": "PASSED",
+        "zip_file_inventory": "PASSED",
+        "tracked_file_checksums": "PASSED",
+        "manifest_content": "PASSED",
+        "verified_tracked_files": 14,
+        "total_verified_files": 15
+    },
+    "dataset_summary": {
+        "historical_records": 328800,
+        "model_ready_records": 319800,
+        "warmup_records": 9000,
+        "unique_ngos": 300,
+        "unique_cities": 20,
+        "model_features": 12
+    },
+    "baseline_benchmark": {
+        "best_baseline": "Previous Week Average",
+        "mae": 48.387807366482505,
+        "rmse": 71.69539796450769,
+        "r2": 0.9679619640056379,
+        "wape": 6.593246891450759,
+        "bias": -0.22180073664825037,
+        "target_improvement_percentage": 15.0,
+        "experimental_target_mae": 41.12963626151013
+    },
+    "source_files_unchanged": true,
+    "test_metrics_calculated": false,
+    "ml_model_trained": false,
+    "google_drive_uploaded": false,
+    "overall_status": "READY_FOR_COLAB_UPLOAD"
+}

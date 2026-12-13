@@ -1,0 +1,513 @@
+{
+    "project": "FoodBridge AI",
+    "module": "FoodBridge AI NGO Demand Prediction",
+    "model_version": "foodbridge_ngo_demand_v1",
+    "generated_at": "2026-12-07T16:34:11.391429+00:00",
+    "dataset_type": "SYNTHETIC",
+    "problem_type": "REGRESSION",
+    "overall_status": "READY_FOR_ML_DEVELOPMENT",
+    "total_checks": 43,
+    "passed_checks": 43,
+    "failed_checks": 0,
+    "dataset_files": {
+        "historical": {
+            "filename": "foodbridge_ngo_demand_v1.csv",
+            "rows": 328800,
+            "columns": 17,
+            "size_bytes": 34233177,
+            "sha256": "1a6cfe57a0bfb31bb30dc5a2640ca4228c3a41f177d416d7b90ee6bb33ad9101"
+        },
+        "model_ready": {
+            "filename": "foodbridge_ngo_demand_model_ready.csv",
+            "rows": 319800,
+            "columns": 17,
+            "size_bytes": 33305113,
+            "sha256": "43062a007dcc64fba9f0732417fb453730f50d767c55c855d5566fb178ba256a"
+        },
+        "simulation_profiles": {
+            "filename": "foodbridge_ngo_simulation_profiles.csv",
+            "rows": 300,
+            "columns": 11,
+            "size_bytes": 60988,
+            "sha256": "51775d6cb718a976039a38c598b88af625cda2ebf8d121712604443974fb977d"
+        },
+        "holiday_calendar": {
+            "filename": "foodbridge_holiday_calendar.csv",
+            "rows": 21920,
+            "columns": 10,
+            "size_bytes": 1309554,
+            "sha256": "67f8f511638d624d62a1e5cafdbbc03c54d3bfed8c5f7be90f2572aba41cb1b2"
+        }
+    },
+    "dataset_summary": {
+        "historical_records": 328800,
+        "model_ready_records": 319800,
+        "warmup_records": 9000,
+        "unique_ngos": 300,
+        "unique_cities": 20,
+        "model_features": 12
+    },
+    "forecast_configuration": {
+        "protocol": "ROLLING_ONE_DAY_AHEAD",
+        "cutoff": "END_OF_PREVIOUS_DAY",
+        "horizon_days": 1
+    },
+    "feature_configuration": {
+        "model_features": [
+            "city",
+            "ngo_type",
+            "beneficiary_group",
+            "daily_capacity_meals",
+            "current_beneficiaries",
+            "previous_day_demand",
+            "previous_week_avg_demand",
+            "previous_month_avg_demand",
+            "day_of_week",
+            "month",
+            "is_weekend",
+            "is_holiday"
+        ],
+        "categorical_features": [
+            "city",
+            "ngo_type",
+            "beneficiary_group"
+        ],
+        "numerical_features": [
+            "daily_capacity_meals",
+            "current_beneficiaries",
+            "previous_day_demand",
+            "previous_week_avg_demand",
+            "previous_month_avg_demand",
+            "day_of_week",
+            "month",
+            "is_weekend",
+            "is_holiday"
+        ],
+        "feature_roles": {
+            "ngo_id": "IDENTIFIER",
+            "date": "TEMPORAL_IDENTIFIER",
+            "city": "MODEL_FEATURE",
+            "ngo_type": "MODEL_FEATURE",
+            "beneficiary_group": "MODEL_FEATURE",
+            "daily_capacity_meals": "MODEL_FEATURE",
+            "current_beneficiaries": "MODEL_FEATURE",
+            "previous_day_demand": "MODEL_FEATURE",
+            "previous_week_avg_demand": "MODEL_FEATURE",
+            "previous_month_avg_demand": "MODEL_FEATURE",
+            "available_food_stock": "ALLOCATION_FEATURE",
+            "days_since_last_donation": "OPERATIONAL_FEATURE",
+            "day_of_week": "MODEL_FEATURE",
+            "month": "MODEL_FEATURE",
+            "is_weekend": "MODEL_FEATURE",
+            "is_holiday": "MODEL_FEATURE",
+            "expected_meal_demand": "TARGET"
+        },
+        "target": "expected_meal_demand"
+    },
+    "chronological_splits": {
+        "train": {
+            "start": "2023-01-31",
+            "end": "2024-12-31",
+            "records": 210300
+        },
+        "validation": {
+            "start": "2025-01-01",
+            "end": "2025-06-30",
+            "records": 54300
+        },
+        "test": {
+            "start": "2025-07-01",
+            "end": "2025-12-31",
+            "records": 55200
+        }
+    },
+    "generation_provenance": {
+        "generation_random_state": 42,
+        "inventory_random_state": 43,
+        "procurement_probability_range": [
+            0.7,
+            0.95
+        ],
+        "procurement_quantity_ratio_range": [
+            0.15,
+            0.65
+        ]
+    },
+    "validation_summary": {
+        "generation": {
+            "status": "PASSED",
+            "total_checks": 19,
+            "passed_checks": 19,
+            "failed_checks": 0
+        },
+        "inventory": {
+            "status": "PASSED",
+            "total_checks": 46,
+            "passed_checks": 46,
+            "failed_checks": 0
+        },
+        "history": {
+            "status": "PASSED",
+            "total_checks": 21,
+            "passed_checks": 21,
+            "failed_checks": 0
+        },
+        "splits": {
+            "status": "PASSED",
+            "total_checks": 56,
+            "passed_checks": 56,
+            "failed_checks": 0
+        },
+        "leakage": {
+            "status": "PASSED",
+            "total_checks": 38,
+            "passed_checks": 38,
+            "failed_checks": 0
+        },
+        "statistics": {
+            "status": "COMPLETED",
+            "total_checks": null,
+            "passed_checks": null,
+            "failed_checks": null
+        },
+        "baselines": {
+            "status": "COMPLETED",
+            "total_checks": null,
+            "passed_checks": null,
+            "failed_checks": null
+        }
+    },
+    "distribution_drift": {
+        "low_drift": 14,
+        "moderate_drift": 0,
+        "high_drift": 1,
+        "high_drift_features": [
+            "month"
+        ]
+    },
+    "baseline_benchmark": {
+        "best_baseline": "Previous Week Average",
+        "mae": 48.387807366482505,
+        "rmse": 71.69539796450769,
+        "r2": 0.9679619640056379,
+        "wape": 6.593246891450759,
+        "bias": -0.22180073664825037,
+        "target_improvement_percentage": 15.0,
+        "experimental_target_mae": 41.12963626151013
+    },
+    "known_limitations": [
+        "All NGO and demand records are synthetic.",
+        "Planned or estimated beneficiary count available before the forecast cutoff.",
+        "Historical demand must be available before each forecast.",
+        "High month drift reflects different calendar coverage.",
+        "The model is not yet validated on real-world NGO data.",
+        "Inventory values represent simulated opening-day stock snapshots.",
+        "Demand forecasting and food allocation must remain separate."
+    ],
+    "test_metrics_calculated": false,
+    "ml_model_trained": false,
+    "production_ready": false,
+    "checks": [
+        {
+            "check_name": "Prerequisite report: generation",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected PASSED; found PASSED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Prerequisite report: inventory",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected PASSED; found PASSED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Prerequisite report: history",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected PASSED; found PASSED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Prerequisite report: splits",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected PASSED; found PASSED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Prerequisite report: leakage",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected PASSED; found PASSED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Prerequisite report: statistics",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected COMPLETED; found COMPLETED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Prerequisite report: baselines",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Expected COMPLETED; found COMPLETED.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset shape: historical",
+            "records_checked": 328800,
+            "error_count": 0,
+            "description": "Dataset dimensions must match specification.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset shape: model_ready",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Dataset dimensions must match specification.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset shape: simulation_profiles",
+            "records_checked": 300,
+            "error_count": 0,
+            "description": "Dataset dimensions must match specification.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Dataset shape: holiday_calendar",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Dataset dimensions must match specification.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "splits: historical checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "splits: model_ready checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "leakage: historical checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "leakage: model_ready checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "baselines: historical checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "baselines: model_ready checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Statistical analysis checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Dataset must match statistical analysis.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Generation checksum: historical",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Generated artifact must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Generation checksum: model_ready",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Generated artifact must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Generation checksum: simulation_profiles",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Generated artifact must remain unchanged.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Holiday calendar checksum",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Calendar must match generation source.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Model feature count",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Exactly twelve model features.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Unique model features",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Feature names must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Target exclusion",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Target cannot enter model inputs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Categorical feature count",
+            "records_checked": 3,
+            "error_count": 0,
+            "description": "Three categorical features required.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Numerical feature count",
+            "records_checked": 9,
+            "error_count": 0,
+            "description": "Nine numerical features required.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Feature role consistency",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "Feature roles must match model inputs.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Chronological split record total",
+            "records_checked": 319800,
+            "error_count": 0,
+            "description": "Split counts must match model-ready dataset.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Forecast horizon",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Forecast horizon must be one day.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Test statistics not calculated",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Final test set must remain reserved.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Outlier preservation",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Valid outliers must remain in the dataset.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Statistical analysis scope",
+            "records_checked": 2,
+            "error_count": 0,
+            "description": "Only train and validation may be analyzed.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Statistical figure count",
+            "records_checked": 12,
+            "error_count": 0,
+            "description": "All statistical figures must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Baseline model count",
+            "records_checked": 6,
+            "error_count": 0,
+            "description": "All six baseline methods must be evaluated.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Baseline evaluation split",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Baselines must use validation data.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Baseline validation records",
+            "records_checked": 54300,
+            "error_count": 0,
+            "description": "Validation record count must match.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Test baseline metrics not calculated",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Test set must remain reserved.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "ML training not started",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "ML training begins in the next stage.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Best baseline identity",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Baseline ranking must be consistent.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Benchmark MAE consistency",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Reported benchmark must match metrics.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Benchmark metric validity",
+            "records_checked": 1,
+            "error_count": 0,
+            "description": "Benchmark MAE must be positive and finite.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Baseline figure count",
+            "records_checked": 7,
+            "error_count": 0,
+            "description": "All baseline figures must exist.",
+            "status": "PASSED"
+        }
+    ]
+}

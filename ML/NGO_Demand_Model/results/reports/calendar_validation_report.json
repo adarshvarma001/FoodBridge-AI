@@ -1,0 +1,200 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "validation_stage": "Calendar and Temporal Consistency",
+    "generated_at": "2026-12-07T15:40:17.640205+00:00",
+    "total_checks": 8,
+    "passed_checks": 7,
+    "failed_checks": 1,
+    "overall_status": "FAILED",
+    "checks": [
+        {
+            "check_name": "Valid day_of_week range",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "day_of_week must contain valid values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Valid month range",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "month must contain valid values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Valid is_weekend range",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "is_weekend must contain valid values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Valid is_holiday range",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "is_holiday must contain valid values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar day_of_week consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Stored value must match the date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar month consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Stored value must match the date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Calendar is_weekend consistency",
+            "records_checked": 109500,
+            "error_count": 0,
+            "description": "Stored value must match the date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "City-date holiday consistency",
+            "records_checked": 7300,
+            "error_count": 3002,
+            "description": "NGOs in the same city and date must share the city-level holiday indicator.",
+            "status": "FAILED"
+        }
+    ],
+    "analysis": {
+        "holiday_distribution": {
+            "total_holiday_records": 3808,
+            "total_non_holiday_records": 105692,
+            "holiday_record_percentage": 3.4776,
+            "dates_with_mixed_holiday_flags": 365,
+            "state_date_groups_with_mixed_flags": 2424,
+            "city_date_groups_with_mixed_flags": 3002,
+            "minimum_holidays_per_ngo": 4,
+            "maximum_holidays_per_ngo": 21,
+            "average_holidays_per_ngo": 12.6933
+        },
+        "weekend_distribution": {
+            "weekend_records": 31200,
+            "weekday_records": 78300,
+            "weekend_percentage": 28.4932,
+            "average_weekend_demand": 631.1959,
+            "average_weekday_demand": 608.9964
+        },
+        "monthly_demand": [
+            {
+                "month": 1,
+                "records": 9300,
+                "total_demand": 5400242,
+                "average_demand": 580.6712,
+                "minimum_demand": 76,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 2,
+                "records": 8400,
+                "total_demand": 5451503,
+                "average_demand": 648.9885,
+                "minimum_demand": 129,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 3,
+                "records": 9300,
+                "total_demand": 6237861,
+                "average_demand": 670.7377,
+                "minimum_demand": 152,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 4,
+                "records": 9000,
+                "total_demand": 6093717,
+                "average_demand": 677.0797,
+                "minimum_demand": 154,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 5,
+                "records": 9300,
+                "total_demand": 6270395,
+                "average_demand": 674.236,
+                "minimum_demand": 152,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 6,
+                "records": 9000,
+                "total_demand": 5947758,
+                "average_demand": 660.862,
+                "minimum_demand": 130,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 7,
+                "records": 9300,
+                "total_demand": 5899677,
+                "average_demand": 634.3739,
+                "minimum_demand": 124,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 8,
+                "records": 9300,
+                "total_demand": 5637864,
+                "average_demand": 606.2219,
+                "minimum_demand": 112,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 9,
+                "records": 9000,
+                "total_demand": 5101520,
+                "average_demand": 566.8356,
+                "minimum_demand": 103,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 10,
+                "records": 9300,
+                "total_demand": 5036369,
+                "average_demand": 541.5451,
+                "minimum_demand": 88,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 11,
+                "records": 9000,
+                "total_demand": 4985299,
+                "average_demand": 553.9221,
+                "minimum_demand": 93,
+                "maximum_demand": 1197
+            },
+            {
+                "month": 12,
+                "records": 9300,
+                "total_demand": 5315528,
+                "average_demand": 571.5622,
+                "minimum_demand": 94,
+                "maximum_demand": 1197
+            }
+        ],
+        "holiday_demand": [
+            {
+                "is_holiday": 0,
+                "records": 105692,
+                "average_demand": 614.227,
+                "total_demand": 64918881
+            },
+            {
+                "is_holiday": 1,
+                "records": 3808,
+                "average_demand": 645.7069,
+                "total_demand": 2458852
+            }
+        ]
+    }
+}

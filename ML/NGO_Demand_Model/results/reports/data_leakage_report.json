@@ -1,0 +1,320 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "validation_stage": "Data Leakage Audit",
+    "generated_at": "2026-12-07T15:43:40.641717+00:00",
+    "audit_status": "COMPLETED",
+    "training_readiness": "REVIEW_REQUIRED",
+    "feature_availability": [
+        {
+            "feature": "ngo_id",
+            "status": "IDENTIFIER",
+            "reason": "Used for grouping and entity lookup; may be evaluated as a categorical feature."
+        },
+        {
+            "feature": "date",
+            "status": "TEMPORAL_KEY",
+            "reason": "Used for chronological splitting and calendar feature generation."
+        },
+        {
+            "feature": "city",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "ngo_type",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "beneficiary_group",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "daily_capacity_meals",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "current_beneficiaries",
+            "status": "REQUIRES_TIMESTAMP",
+            "reason": "Availability at forecast cutoff must be established."
+        },
+        {
+            "feature": "previous_day_demand",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "previous_week_avg_demand",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "previous_month_avg_demand",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "available_food_stock",
+            "status": "REQUIRES_TIMESTAMP",
+            "reason": "Availability at forecast cutoff must be established."
+        },
+        {
+            "feature": "days_since_last_donation",
+            "status": "REQUIRES_TIMESTAMP",
+            "reason": "Availability at forecast cutoff must be established."
+        },
+        {
+            "feature": "day_of_week",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "month",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "is_weekend",
+            "status": "CANDIDATE_FEATURE",
+            "reason": "Available or derivable before the forecast, subject to data contract."
+        },
+        {
+            "feature": "is_holiday",
+            "status": "REQUIRES_CORRECTION",
+            "reason": "Existing city-date holiday inconsistency must be corrected."
+        },
+        {
+            "feature": "expected_meal_demand",
+            "status": "TARGET_ONLY",
+            "reason": "Future demand cannot be used as an input feature."
+        }
+    ],
+    "correlation_analysis": [
+        {
+            "feature": "previous_day_demand",
+            "pearson_correlation": 0.9818506144,
+            "absolute_correlation": 0.9818506144,
+            "review_required": true
+        },
+        {
+            "feature": "previous_week_avg_demand",
+            "pearson_correlation": 0.9668989332,
+            "absolute_correlation": 0.9668989332,
+            "review_required": true
+        },
+        {
+            "feature": "previous_month_avg_demand",
+            "pearson_correlation": 0.9563846684,
+            "absolute_correlation": 0.9563846684,
+            "review_required": true
+        },
+        {
+            "feature": "daily_capacity_meals",
+            "pearson_correlation": 0.9270087701,
+            "absolute_correlation": 0.9270087701,
+            "review_required": false
+        },
+        {
+            "feature": "current_beneficiaries",
+            "pearson_correlation": 0.9191029234,
+            "absolute_correlation": 0.9191029234,
+            "review_required": false
+        },
+        {
+            "feature": "available_food_stock",
+            "pearson_correlation": 0.4864289849,
+            "absolute_correlation": 0.4864289849,
+            "review_required": false
+        },
+        {
+            "feature": "days_since_last_donation",
+            "pearson_correlation": 0.1839702967,
+            "absolute_correlation": 0.1839702967,
+            "review_required": false
+        },
+        {
+            "feature": "month",
+            "pearson_correlation": -0.1136352684,
+            "absolute_correlation": 0.1136352684,
+            "review_required": false
+        },
+        {
+            "feature": "is_weekend",
+            "pearson_correlation": 0.0358961032,
+            "absolute_correlation": 0.0358961032,
+            "review_required": false
+        },
+        {
+            "feature": "day_of_week",
+            "pearson_correlation": 0.0228076746,
+            "absolute_correlation": 0.0228076746,
+            "review_required": false
+        },
+        {
+            "feature": "is_holiday",
+            "pearson_correlation": 0.0206609737,
+            "absolute_correlation": 0.0206609737,
+            "review_required": false
+        }
+    ],
+    "historical_feature_checks": [
+        {
+            "feature": "previous_day_demand",
+            "records_checked": 109200,
+            "excluded_records": 300,
+            "mismatches": 0,
+            "status": "PASSED"
+        },
+        {
+            "feature": "previous_week_avg_demand",
+            "records_checked": 109200,
+            "excluded_records": 300,
+            "mismatches": 0,
+            "status": "PASSED"
+        },
+        {
+            "feature": "previous_month_avg_demand",
+            "records_checked": 109200,
+            "excluded_records": 300,
+            "mismatches": 0,
+            "status": "PASSED"
+        }
+    ],
+    "baseline_forecasting": [
+        {
+            "baseline": "Previous Day",
+            "test_records": 21900,
+            "mae": 39.799,
+            "rmse": 62.3973,
+            "r2": 0.943252,
+            "wape_percent": 7.1192,
+            "mean_bias": -0.2072
+        },
+        {
+            "baseline": "Previous 7-Day Average",
+            "test_records": 21900,
+            "mae": 67.5714,
+            "rmse": 90.1364,
+            "r2": 0.881582,
+            "wape_percent": 12.087,
+            "mean_bias": -2.2869
+        },
+        {
+            "baseline": "Previous 30-Day Average",
+            "test_records": 21900,
+            "mae": 79.5935,
+            "rmse": 105.2407,
+            "r2": 0.83857,
+            "wape_percent": 14.2375,
+            "mean_bias": -6.732
+        },
+        {
+            "baseline": "NGO Historical Mean",
+            "test_records": 21900,
+            "mae": 103.4371,
+            "rmse": 136.3013,
+            "r2": 0.72922,
+            "wape_percent": 18.5026,
+            "mean_bias": 70.3514
+        },
+        {
+            "baseline": "Global Training Mean",
+            "test_records": 21900,
+            "mae": 228.5343,
+            "rmse": 271.2172,
+            "r2": -0.072138,
+            "wape_percent": 40.8797,
+            "mean_bias": 70.3514
+        }
+    ],
+    "split_strategy_audit": [
+        {
+            "strategy": "Chronological",
+            "train_records": 87600,
+            "test_records": 21900,
+            "train_start": "2025-01-01",
+            "train_end": "2025-10-19",
+            "test_start": "2025-10-20",
+            "test_end": "2025-12-31",
+            "overlapping_dates": 0,
+            "training_records_after_first_test_date": 0,
+            "temporal_order_valid": true
+        },
+        {
+            "strategy": "Random",
+            "train_records": 87600,
+            "test_records": 21900,
+            "train_start": "2025-01-01",
+            "train_end": "2025-12-31",
+            "test_start": "2025-01-01",
+            "test_end": "2025-12-31",
+            "overlapping_dates": 365,
+            "training_records_after_first_test_date": 87355,
+            "temporal_order_valid": false
+        }
+    ],
+    "target_distribution": {
+        "minimum_target": 76,
+        "maximum_target": 1197,
+        "records_at_minimum": 1,
+        "records_at_maximum": 215,
+        "percentage_at_maximum": 0.1963,
+        "unique_target_values": 1109,
+        "most_frequent_targets": [
+            {
+                "demand": 301,
+                "frequency": 712
+            },
+            {
+                "demand": 1162,
+                "frequency": 498
+            },
+            {
+                "demand": 490,
+                "frequency": 489
+            },
+            {
+                "demand": 547,
+                "frequency": 475
+            },
+            {
+                "demand": 270,
+                "frequency": 434
+            },
+            {
+                "demand": 223,
+                "frequency": 428
+            },
+            {
+                "demand": 558,
+                "frequency": 424
+            },
+            {
+                "demand": 502,
+                "frequency": 421
+            },
+            {
+                "demand": 691,
+                "frequency": 412
+            },
+            {
+                "demand": 746,
+                "frequency": 409
+            }
+        ]
+    },
+    "logical_relationships": {
+        "demand_exceeds_capacity": 74036,
+        "stock_exceeds_demand": 2366,
+        "stock_exceeds_capacity": 0,
+        "zero_beneficiary_records": 0,
+        "minimum_meals_per_beneficiary": 0.4968,
+        "maximum_meals_per_beneficiary": 2.5306,
+        "average_meals_per_beneficiary": 1.4696,
+        "records_above_three_meals_per_beneficiary": 0,
+        "records_without_full_month_history": 9000
+    }
+}

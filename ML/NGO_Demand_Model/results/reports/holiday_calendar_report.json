@@ -1,0 +1,294 @@
+{
+    "project": "FoodBridge AI",
+    "module": "NGO Demand Prediction",
+    "stage": "Holiday Calendar Generation",
+    "generated_at": "2026-12-07T15:52:17.791152+00:00",
+    "calendar_source": "Python holidays library",
+    "holidays_library_version": "0.85",
+    "country": "IN",
+    "years": [
+        2023,
+        2024,
+        2025
+    ],
+    "total_checks": 14,
+    "passed_checks": 14,
+    "failed_checks": 0,
+    "overall_status": "PASSED",
+    "checks": [
+        {
+            "check_name": "Expected calendar records",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Calendar must contain all expected records.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing values",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Calendar must not contain missing values.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Duplicate primary keys",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "City and date must be unique.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Valid city foreign keys",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Every city must exist in city master.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Complete city calendars",
+            "records_checked": 20,
+            "error_count": 0,
+            "description": "Every city must contain 1096 days.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Missing city-date combinations",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Every expected city-date must exist.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Day-of-week consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Weekday must match calendar date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Month consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Month must match calendar date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Weekend consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Weekend must match calendar date.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Binary holiday indicator",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Holiday flag must be zero or one.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Valid holiday types",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Holiday type must be recognized.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Holiday type consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Holiday type must match holiday flag.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Holiday name consistency",
+            "records_checked": 21920,
+            "error_count": 0,
+            "description": "Holiday name must match holiday flag.",
+            "status": "PASSED"
+        },
+        {
+            "check_name": "Regional holiday consistency",
+            "records_checked": 14248,
+            "error_count": 0,
+            "description": "Cities within the same state share the configured regional calendar.",
+            "status": "PASSED"
+        }
+    ],
+    "analysis": {
+        "total_records": 21920,
+        "unique_cities": 20,
+        "unique_states": 13,
+        "unique_dates": 1096,
+        "total_holiday_records": 1133,
+        "total_weekend_records": 6260,
+        "holiday_type_distribution": {
+            "NONE": 20787,
+            "NATIONAL": 938,
+            "REGIONAL": 193,
+            "BOTH": 2
+        },
+        "annual_summary": [
+            {
+                "year": 2023,
+                "records": 7300,
+                "holiday_records": 385,
+                "weekend_records": 2100
+            },
+            {
+                "year": 2024,
+                "records": 7320,
+                "holiday_records": 384,
+                "weekend_records": 2080
+            },
+            {
+                "year": 2025,
+                "records": 7300,
+                "holiday_records": 364,
+                "weekend_records": 2080
+            }
+        ],
+        "city_summary": [
+            {
+                "city": "Ahmedabad",
+                "state": "Gujarat",
+                "total_days": 1096,
+                "holiday_days": 58,
+                "weekend_days": 313
+            },
+            {
+                "city": "Bengaluru",
+                "state": "Karnataka",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Bhubaneswar",
+                "state": "Odisha",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Chandigarh",
+                "state": "Chandigarh",
+                "total_days": 1096,
+                "holiday_days": 50,
+                "weekend_days": 313
+            },
+            {
+                "city": "Chennai",
+                "state": "Tamil Nadu",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Coimbatore",
+                "state": "Tamil Nadu",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Delhi",
+                "state": "Delhi",
+                "total_days": 1096,
+                "holiday_days": 50,
+                "weekend_days": 313
+            },
+            {
+                "city": "Hyderabad",
+                "state": "Telangana",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Jaipur",
+                "state": "Rajasthan",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Kochi",
+                "state": "Kerala",
+                "total_days": 1096,
+                "holiday_days": 55,
+                "weekend_days": 313
+            },
+            {
+                "city": "Kolkata",
+                "state": "West Bengal",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Lucknow",
+                "state": "Uttar Pradesh",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Madurai",
+                "state": "Tamil Nadu",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Mumbai",
+                "state": "Maharashtra",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Mysuru",
+                "state": "Karnataka",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Pune",
+                "state": "Maharashtra",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Salem",
+                "state": "Tamil Nadu",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Tiruchirappalli",
+                "state": "Tamil Nadu",
+                "total_days": 1096,
+                "holiday_days": 59,
+                "weekend_days": 313
+            },
+            {
+                "city": "Vijayawada",
+                "state": "Andhra Pradesh",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            },
+            {
+                "city": "Visakhapatnam",
+                "state": "Andhra Pradesh",
+                "total_days": 1096,
+                "holiday_days": 56,
+                "weekend_days": 313
+            }
+        ]
+    }
+}
