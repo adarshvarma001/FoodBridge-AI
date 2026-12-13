@@ -1,0 +1,108 @@
+name: FoodBridge CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: Backend
+    env:
+      PYTHON_DOTENV_DISABLED: '1'
+      APP_ENV: development
+      APP_DEBUG: 'false'
+      LOG_LEVEL: WARNING
+      # Public CI-only values; never use these outside the disposable runner.
+      SECRET_KEY: foodbridge-ci-only-flask-key-not-for-deployment
+      JWT_SECRET_KEY: foodbridge-ci-only-jwt-key-not-for-deployment
+      TEST_DATABASE_URL: 'sqlite:///:memory:'
+      DATABASE_URL: ''
+    services:
+      postgis:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: foodbridge_ci
+          POSTGRES_USER: foodbridge_ci
+          POSTGRES_PASSWORD: ci_only
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U foodbridge_ci -d foodbridge_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11.9'
+          cache: pip
+          cache-dependency-path: Backend/requirements*.txt
+      - name: Install backend dependencies
+        run: |
+          python -m pip install -r requirements-dev-lock.txt -r requirements-dev.txt
+          python -m pip check
+      - name: Ruff
+        run: python -m ruff check app scripts tests run.py wsgi.py
+      - name: Pytest (all existing tests; no PostgreSQL connection)
+        run: python -m pytest
+      - name: Select disposable PostGIS connection
+        env:
+          CI_DATABASE_PORT: ${{ job.services.postgis.ports['5432'] }}
+        run: echo "DATABASE_URL=postgresql+psycopg://foodbridge_ci:ci_only@127.0.0.1:${CI_DATABASE_PORT}/foodbridge_ci" >> "$GITHUB_ENV"
+      - name: Apply migrations to disposable PostGIS
+        run: python -m flask --app 'app:create_app()' db upgrade
+      - name: Seed disposable CI fixtures
+        # Existing DB scripts require Demo Restaurant and Demo NGO.
+        # Replace only interactive password input, never database behavior.
+        run: |
+          python - <<'PY'
+          import secrets
+          from unittest.mock import patch
+          from scripts.seed_data import seed_data
+
+          with patch('scripts.seed_data.getpass', side_effect=[
+              secrets.token_hex(24), secrets.token_hex(24)
+          ]):
+              seed_data()
+          PY
+      - name: PostGIS and allocation demand regression checks
+        # Each script rolls back its temporary verification changes.
+        # Other standalone scripts and ML suites are not run here.
+        # verify_matching.py is currently empty, so provides no coverage.
+        run: |
+          python -m scripts.verify_geospatial
+          python -m scripts.verify_allocation_demand
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Frontend
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          # Matches the inspected development runtime; no .nvmrc exists yet.
+          node-version: '24.16.0'
+          cache: npm
+          cache-dependency-path: Frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
