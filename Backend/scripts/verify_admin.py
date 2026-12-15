@@ -3,7 +3,7 @@
 from uuid import uuid4
 
 from flask_jwt_extended import create_access_token
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app import create_app
 from app.extensions import db
@@ -12,6 +12,7 @@ from app.models import (
     City,
     DonorProfile,
     NGOProfile,
+    Notification,
     User,
     VolunteerProfile,
 )
@@ -58,9 +59,7 @@ def check(name, condition):
 
 
 def find_user(email):
-    return db.session.scalar(
-        select(User).where(User.email == email)
-    )
+    return db.session.scalar(select(User).where(User.email == email))
 
 
 def get_headers(user):
@@ -83,21 +82,17 @@ def verification_url(user_id):
 def get_profile(user):
     model = PROFILE_MODELS[user.role]
 
-    return db.session.scalar(
-        select(model).where(model.user_id == user.id)
-    )
+    return db.session.scalar(select(model).where(model.user_id == user.id))
 
 
 def main():
 
     with app.app_context():
-
         client = app.test_client()
         users = {}
         address_ids = set()
 
         try:
-
             # 1. Account setup
 
             print("\n1. ACCOUNT SETUP")
@@ -130,7 +125,6 @@ def main():
             }
 
             for role, profile_data in registrations.items():
-
                 response = client.post(
                     f"{BASE_URL}/auth/register",
                     json={
@@ -148,9 +142,7 @@ def main():
                 )
 
                 if response.status_code != 201:
-                    raise RuntimeError(
-                        f"{role} registration failed."
-                    )
+                    raise RuntimeError(f"{role} registration failed.")
 
                 users[role] = find_user(EMAILS[role])
 
@@ -177,7 +169,6 @@ def main():
             }
 
             for role, key in role_keys.items():
-
                 check(
                     f"Pending {role} included",
                     any(
@@ -195,10 +186,7 @@ def main():
                     for key in role_keys.values()
                 )
                 and counts.get("total")
-                == sum(
-                    len(data.get(key, []))
-                    for key in role_keys.values()
-                ),
+                == sum(len(data.get(key, [])) for key in role_keys.values()),
             )
 
             check(
@@ -211,7 +199,6 @@ def main():
             print("\n3. INCOMPLETE PROFILE VALIDATION")
 
             for role, user in users.items():
-
                 response = client.patch(
                     verification_url(user.id),
                     headers=admin_headers,
@@ -227,15 +214,12 @@ def main():
 
             print("\n4. PROFILE CONFIGURATION")
 
-            city = db.session.scalar(
-                select(City).where(City.name == "Hyderabad")
-            )
+            city = db.session.scalar(select(City).where(City.name == "Hyderabad"))
 
             if city is None:
                 raise RuntimeError("Hyderabad city not found.")
 
             for role in ("DONOR", "NGO"):
-
                 user = users[role]
 
                 response = client.post(
@@ -282,7 +266,6 @@ def main():
             print("\n5. ADMINISTRATOR APPROVAL")
 
             for role, user in users.items():
-
                 response = client.patch(
                     verification_url(user.id),
                     headers=admin_headers,
@@ -303,7 +286,6 @@ def main():
             data = get_data(response)
 
             for role, key in role_keys.items():
-
                 check(
                     f"Verified {role} removed from pending list",
                     response.status_code == 200
@@ -324,7 +306,6 @@ def main():
             }
 
             for role, user in users.items():
-
                 response = client.get(
                     profile_urls[role],
                     headers=get_headers(user),
@@ -387,7 +368,6 @@ def main():
             print("\n8. VERIFICATION REVOCATION")
 
             for role, user in users.items():
-
                 response = client.patch(
                     verification_url(user.id),
                     headers=admin_headers,
@@ -413,7 +393,6 @@ def main():
             data = get_data(response)
 
             for role, key in role_keys.items():
-
                 check(
                     f"Revoked {role} returns to pending list",
                     response.status_code == 200
@@ -444,7 +423,6 @@ def main():
             ]
 
             for name, payload in invalid_payloads:
-
                 response = client.patch(
                     verification_url(donor.id),
                     headers=admin_headers,
@@ -511,7 +489,6 @@ def main():
             print("\n10. ROLE-BASED ACCESS CONTROL")
 
             for role, user in users.items():
-
                 headers = get_headers(user)
 
                 response = client.get(
@@ -553,7 +530,6 @@ def main():
             )
 
         finally:
-
             # 11. Cleanup
 
             print("\n11. CLEANUP")
@@ -561,15 +537,12 @@ def main():
             db.session.rollback()
 
             for role, email in EMAILS.items():
-
                 user = find_user(email)
 
                 if user is not None:
-
                     profile = get_profile(user)
 
                     if profile is not None:
-
                         address_id = getattr(
                             profile,
                             "address_id",
@@ -582,11 +555,13 @@ def main():
                         db.session.delete(profile)
                         db.session.flush()
 
+                    db.session.execute(
+                        delete(Notification).where(Notification.user_id == user.id)
+                    )
                     db.session.delete(user)
                     db.session.flush()
 
             for address_id in address_ids:
-
                 address = db.session.get(Address, address_id)
 
                 if address is not None:
@@ -596,10 +571,7 @@ def main():
 
             check(
                 "Temporary users removed",
-                all(
-                    find_user(email) is None
-                    for email in EMAILS.values()
-                ),
+                all(find_user(email) is None for email in EMAILS.values()),
             )
 
             check(

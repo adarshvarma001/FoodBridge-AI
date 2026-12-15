@@ -1,5 +1,6 @@
 """Centralized configuration for FoodBridge AI."""
 
+import math
 import os
 from datetime import timedelta
 from pathlib import Path
@@ -72,6 +73,15 @@ class BaseConfig:
             "APP_PORT": get_int("APP_PORT", 5000, 1, 65535),
             "DEBUG": False,
             "TESTING": False,
+            # Optional LLM connectivity; never contacted during startup.
+            "GROQ_API_KEY": os.getenv("GROQ_API_KEY", ""),
+            "GROQ_MODEL": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+            "GROQ_TIMEOUT_SECONDS": os.getenv("GROQ_TIMEOUT_SECONDS", "20"),
+            "GROQ_MAX_RETRIES": os.getenv("GROQ_MAX_RETRIES", "1"),
+            "GROQ_MAX_COMPLETION_TOKENS": os.getenv(
+                "GROQ_MAX_COMPLETION_TOKENS", "1024"
+            ),
+            "GROQ_TEMPERATURE": os.getenv("GROQ_TEMPERATURE", "0.1"),
             # Security
             "SECRET_KEY": os.getenv("SECRET_KEY"),
             "JWT_SECRET_KEY": os.getenv("JWT_SECRET_KEY"),
@@ -195,6 +205,7 @@ def load_config(
 def validate_config(config: dict) -> None:
     """Validate security and environment settings."""
 
+    validate_groq_config(config)
     environment = config["APP_ENV"]
 
     if environment not in CONFIG_MAP:
@@ -239,3 +250,36 @@ def validate_config(config: dict) -> None:
 
         if config["RATELIMIT_STORAGE_URI"] == "memory://":
             raise ValueError("Production requires shared rate-limit storage.")
+
+
+def validate_groq_config(config: dict) -> None:
+    """Normalize optional Groq settings without revealing supplied values."""
+    for name, default, minimum, maximum, integer in (
+        ("GROQ_TIMEOUT_SECONDS", 20, 0.1, 120, False),
+        ("GROQ_MAX_RETRIES", 1, 0, 1, True),
+        ("GROQ_MAX_COMPLETION_TOKENS", 1024, 1, 65536, True),
+        ("GROQ_TEMPERATURE", 0.1, 0, 2, False),
+    ):
+        value = config.get(name, default)
+        try:
+            number = float(value)
+            if isinstance(value, bool) or not math.isfinite(number):
+                raise ValueError
+            if not minimum <= number <= maximum or (
+                integer and not number.is_integer()
+            ):
+                raise ValueError
+        except (ValueError, TypeError, OverflowError):
+            raise ValueError(f"Invalid {name} configuration.") from None
+        config[name] = int(number) if integer else number
+    model = config.get("GROQ_MODEL", "openai/gpt-oss-20b")
+    if (
+        not isinstance(model, str)
+        or not model.strip()
+        or any(c.isspace() for c in model)
+    ):
+        raise ValueError("Invalid GROQ_MODEL configuration.")
+    config["GROQ_MODEL"] = model
+    key = config.get("GROQ_API_KEY")
+    if key is not None and not isinstance(key, str):
+        raise ValueError("Invalid GROQ_API_KEY configuration.")

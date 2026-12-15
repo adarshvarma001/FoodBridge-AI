@@ -1,5 +1,7 @@
 # FoodBridge AI — Low-level design
 
+This is the Stage 1 planning snapshot. The [current high-level design](HLD.md) and [API reference](../../Backend/API_REFERENCE.md) describe the implemented system.
+
 ## Implemented components
 `create_app(config_overrides=None, *, environment=None)` loads and validates settings, configures logging, middleware, extensions and handlers, then registers Blueprints. `register_blueprints(app)` mounts health at /api/{API_VERSION}/health. `init_extensions(app)` conditionally initializes db and migrate, always initializes jwt, ma, cors and limiter.
 

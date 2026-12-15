@@ -65,6 +65,7 @@ ALLOWED_TRANSITIONS = {
     DonationStatus.DELIVERED: frozenset(
         {
             DonationStatus.COMPLETED,
+            DonationStatus.FAILED,
         }
     ),
     DonationStatus.COMPLETED: frozenset(),

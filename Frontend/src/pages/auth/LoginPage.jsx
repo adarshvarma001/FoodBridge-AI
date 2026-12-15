@@ -1,42 +1,41 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useRef, useState } from 'react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LogIn, Mail, Lock, Eye, EyeOff, ShieldCheck, Heart } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import AuthError from '../../components/common/AuthError';
 import Button from '../../components/ui/Button';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, restoring, sessionError, user } = useAuth();
+  const submitting = useRef(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    if (submitting.current || restoring) return;
+    submitting.current = true;
+    setError(null);
     setLoading(true);
-    const result = await login(email, password);
-    setLoading(false);
-    if (result.success) {
-      navigate(`/${result.user.role.toLowerCase()}/dashboard`);
-    } else {
-      setError(result.message);
+    try {
+      const identity = await login(email.trim(), password);
+      navigate(`/${identity.role.toLowerCase()}/dashboard`, { replace: true });
+    } catch (failure) {
+      setError(failure);
+    } finally {
+      setPassword('');
+      setLoading(false);
+      submitting.current = false;
     }
   };
 
-  const handleDemoLogin = (role) => {
-    const users = {
-      DONOR: { email: 'adarsh@donor.com', password: 'password' },
-      NGO: { email: 'sarah@hopefeeding.org', password: 'password' },
-      VOLUNTEER: { email: 'marcus@volunteer.net', password: 'password' },
-      ADMIN: { email: 'admin@foodbridge.ai', password: 'password' },
-    };
-    setEmail(users[role].email);
-    setPassword(users[role].password);
-  };
+  if (user) return <Navigate to={`/${user.role.toLowerCase()}/dashboard`} replace />;
 
   return (
     <div className="dark relative flex min-h-[100dvh] overflow-x-hidden bg-slate-950 text-white lg:h-[100dvh] lg:overflow-hidden">
@@ -98,15 +97,19 @@ const LoginPage = () => {
               <p className="text-slate-400">Enter your access credentials below</p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} aria-busy={loading || restoring} className="space-y-4">
               <div className="space-y-2">
-                <label className="ml-1 text-sm font-bold text-slate-200">Email Address</label>
+                <label htmlFor="login-email" className="ml-1 text-sm font-bold text-slate-200">Email Address</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-emerald-500 transition-colors" />
                   </div>
                   <input
                     type="email"
+                    id="login-email"
+                    name="email"
+                    autoComplete="username"
+                    maxLength={255}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="block w-full rounded-xl border-0 bg-slate-800/70 py-3 pl-11 pr-4 text-white placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
@@ -117,13 +120,17 @@ const LoginPage = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="ml-1 text-sm font-bold text-slate-200">Password</label>
+                <label htmlFor="login-password" className="ml-1 text-sm font-bold text-slate-200">Password</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-emerald-500 transition-colors" />
                   </div>
                   <input
                     type={showPassword ? 'text' : 'password'}
+                    id="login-password"
+                    name="password"
+                    autoComplete="current-password"
+                    maxLength={128}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="block w-full rounded-xl border-0 bg-slate-800/70 py-3 pl-11 pr-12 text-white placeholder-slate-400 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-500/40"
@@ -132,6 +139,8 @@ const LoginPage = () => {
                   />
                   <button
                     type="button"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-controls="login-password"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-emerald-500 transition-colors"
                   >
@@ -140,24 +149,16 @@ const LoginPage = () => {
                 </div>
               </div>
 
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs font-bold text-rose-400"
-                >
-                  {error}
-                </motion.div>
+              {location.state?.registered && (
+                <p role="status" className="text-sm text-emerald-400">
+                  Account created. Sign in to continue. Your profile starts unverified.
+                </p>
               )}
+              <AuthError error={error || sessionError} labels={{ email: 'Email', password: 'Password' }}
+                className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs font-bold text-rose-400" />
 
-              <div className="flex items-center justify-end">
-                <Link to="/forgot-password" className="text-xs font-bold text-emerald-400 hover:text-emerald-300">
-                  Forgot Password?
-                </Link>
-              </div>
-
-              <Button type="submit" size="lg" className="w-full" disabled={loading}>
-                {loading ? 'Authenticating...' : 'Sign In Now'}
+              <Button type="submit" size="lg" className="w-full" disabled={loading || restoring}>
+                {loading ? 'Authenticating...' : restoring ? 'Restoring session...' : 'Sign In Now'}
               </Button>
             </form>
 
@@ -168,24 +169,6 @@ const LoginPage = () => {
               </p>
             </div>
 
-            <div className="mt-6">
-              <div className="mb-3 flex items-center gap-3">
-                <div className="h-px flex-1 bg-slate-800" />
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Demo Access</span>
-                <div className="h-px flex-1 bg-slate-800" />
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                {['DONOR', 'NGO', 'VOLUNTEER', 'ADMIN'].map(role => (
-                  <button
-                    key={role}
-                    onClick={() => handleDemoLogin(role)}
-                    className="rounded-lg bg-slate-800/80 px-4 py-2 text-[10px] font-bold uppercase tracking-tighter text-slate-300 transition-all hover:bg-emerald-500/10 hover:text-emerald-400"
-                  >
-                    {role}
-                  </button>
-                ))}
-              </div>
-            </div>
           </div>
         </motion.div>
       </div>

@@ -39,3 +39,6 @@ joblib==1.6.0
 
 # ML execution control
 threadpoolctl==3.8.0
+
+# Optional agent connectivity (official provider SDK)
+groq==1.7.0

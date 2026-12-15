@@ -9,7 +9,16 @@
 - Prefer existing dependencies and avoid speculative refactoring or abstractions.
 - Add documentation and tests only when they provide necessary new coverage or guidance.
 - Preserve backward compatibility where practical.
-- Do not commit or push without explicit approval for that checkpoint.
+
+## Local development and Git policy
+- All development is local by default.
+- Do not automatically stage, commit, push, create branches, or open pull requests.
+- Git status, diff, log, and other read-only inspection commands are allowed.
+- After each task, run relevant local verification and report the result.
+- GitHub updates require explicit user authorization for a checkpoint following final verification.
+- The preferred major checkpoint is after the complete project passes final end-to-end testing.
+- Task completion, passing checks, and handoff requests never authorize a push.
+- Authorization for an earlier checkpoint does not authorize later Git mutations or GitHub updates.
 
 ## Environment
 - Project root: `D:\FY Project`.

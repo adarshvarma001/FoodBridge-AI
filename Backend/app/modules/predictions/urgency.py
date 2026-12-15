@@ -22,8 +22,8 @@ from app.models import (
 )
 from app.modules.donations.lifecycle import (
     is_donation_expired,
-    transition_donation,
 )
+from app.modules.notifications.donation_events import transition_with_notification
 
 URGENCY_PRIORITY = {
     "LOW": 1,
@@ -201,19 +201,19 @@ def predict_donation_urgency(
 
         if apply_lifecycle:
             if is_donation_expired(donation):
-                transition_donation(
+                transition_with_notification(
                     donation,
                     DonationStatus.EXPIRED,
                 )
 
             elif summary["eligibility_status"] == "REJECTED":
-                transition_donation(
+                transition_with_notification(
                     donation,
                     DonationStatus.REJECTED,
                 )
 
             elif summary["eligibility_status"] == "ELIGIBLE":
-                transition_donation(
+                transition_with_notification(
                     donation,
                     DonationStatus.PRIORITIZED,
                 )

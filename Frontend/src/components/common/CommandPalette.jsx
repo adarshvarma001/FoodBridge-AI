@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Package, Bot, LayoutDashboard, X } from 'lucide-react';
+import { Search, Package, Bot, Bell, LayoutDashboard, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useAuth } from '../../context/AuthContext';
+import { adminLinks } from '../../routes/adminNavigation';
 
 const CommandPalette = () => {
   const { isCommandPaletteOpen, setIsCommandPaletteOpen } = useApp();
@@ -21,14 +22,28 @@ const CommandPalette = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [setIsCommandPaletteOpen]);
 
-  if (!isCommandPaletteOpen) return null;
+  if (!isCommandPaletteOpen || !user) return null;
 
-  const role = user?.role?.toLowerCase() || 'donor';
+  const role = user.role.toLowerCase();
 
   const actions = [
-    { name: 'Dashboard', path: `/${role}/dashboard`, icon: LayoutDashboard },
-    { name: 'Agent Center', path: '/agents', icon: Bot },
-    { name: 'Create Donation', path: '/donor/donations', icon: Package },
+    ...(role === 'admin' ? adminLinks.map(({ name, href, icon }) => ({ name, path: href, icon })) :
+      [{ name: 'Dashboard', path: `/${role}/dashboard`, icon: LayoutDashboard }]),
+    { name: 'Account Settings', path: '/account', icon: LayoutDashboard },
+    { name: 'Notifications', path: '/notifications', icon: Bell },
+    ...(['donor', 'admin'].includes(role) ? [{ name: 'Agent Center', path: '/agents', icon: Bot }] : []),
+    ...(role === 'donor' ? [{ name: 'Create Donation', path: '/donor/donations/new', icon: Package }] : []),
+    ...(role === 'ngo' ? [
+      { name: 'Incoming Allocations', path: '/ngo/allocations', icon: Package },
+      { name: 'Demand Forecast', path: '/ngo/demand', icon: LayoutDashboard },
+      { name: 'Capacity', path: '/ngo/capacity', icon: LayoutDashboard },
+      { name: 'Inventory', path: '/ngo/inventory', icon: Package },
+      { name: 'Incoming Deliveries', path: '/ngo/deliveries', icon: Package },
+    ] : []),
+    ...(role === 'volunteer' ? [
+      { name: 'My Tasks', path: '/volunteer/tasks', icon: Package },
+      { name: 'Task Locations', path: '/volunteer/route', icon: LayoutDashboard },
+    ] : []),
   ];
 
   const filtered = actions.filter(a => a.name.toLowerCase().includes(query.toLowerCase()));
@@ -59,17 +74,18 @@ const CommandPalette = () => {
 
           <div className="p-2 max-h-96 overflow-y-auto">
             {filtered.map(action => (
-              <div
+              <button
+                type="button"
                 key={action.name}
                 onClick={() => {
                   navigate(action.path);
                   setIsCommandPaletteOpen(false);
                 }}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-gray-100 dark:hover:bg-charcoal-medium cursor-pointer transition-colors"
+                className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left hover:bg-gray-100 dark:hover:bg-charcoal-medium transition-colors"
               >
                 <action.icon className="w-5 h-5 text-brand-dark" />
                 <span className="text-sm font-medium">{action.name}</span>
-              </div>
+              </button>
             ))}
             {filtered.length === 0 && (
               <div className="p-4 text-center text-sm text-gray-500">No results found.</div>

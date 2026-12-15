@@ -1,19 +1,17 @@
 # FoodBridge AI — Backend
 
-Agentic AI-based surplus food redistribution and humanitarian logistics platform. Stage 1 implements the Flask foundation, not the business workflows.
+The Flask API supports authentication, role-scoped operations, model inference, matching, allocation, delivery, notifications and reporting. The [root setup guide](../README.md) covers Compose, environment variables, migrations and seeding.
 
 ## Local setup (Windows PowerShell)
 ```powershell
-cd "D:\FY Project\Backend"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-dev-lock.txt
+py -3.11 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements-dev-lock.txt -r requirements-dev.txt
 ```
-Create `.env` from `.env.example` only if absent. Generate two independent secrets using `python -c "import secrets; print(secrets.token_hex(32))"` twice and place them in SECRET_KEY and JWT_SECRET_KEY. Never commit `.env`. Leave DATABASE_URL empty until Stage 2.
+On a new installation, copy `.env.example` to `.env`. Use separate Flask and JWT secrets and set the database URL for the local PostGIS service. Keep real values in the ignored environment file.
 
 ```powershell
-python run.py
-python -m pytest
-python -m flask --app "app:create_app()" routes
+& .\.venv\Scripts\python.exe -m flask --app 'app:create_app()' db upgrade
+& .\.venv\Scripts\python.exe -m scripts.seed_data
+& .\.venv\Scripts\python.exe run.py
 ```
-Local API: http://127.0.0.1:5000/api/v1/health. Readiness returns 503 until a database is configured and reachable. Python 3.11.9 was used for verification. See docs/ for configuration, API contracts, testing and architecture. The React JavaScript frontend and ML artifacts remain separate.
+Readiness at `http://127.0.0.1:5000/api/v1/health/ready` returns 503 if the database is unavailable. See the [API reference](API_REFERENCE.md) and [release verification](../Documentation/RELEASE_VERIFICATION.md) for current contracts and test results.

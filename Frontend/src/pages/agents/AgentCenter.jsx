@@ -1,132 +1,146 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Bot, Activity, Clock, AlertTriangle, CheckCircle2, ArrowRight } from 'lucide-react';
+import React, { useCallback, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Bot } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { Field, Pagination, ResourceState, useResource } from '../../components/common/ApiState';
 import Card from '../../components/ui/Card';
+import Button from '../../components/ui/Button';
 import Badge from '../../components/ui/Badge';
-import { agentService } from '../../services/mockServices';
+import { getExecution, getExecutions, getPlatformExecutions, listDonations } from '../../services/donorService';
+import { formatIST, readable } from '../../utils/donationFields';
 
-const AgentCenter = () => {
-  const [agents, setAgents] = useState([]);
-  const [selectedAgent, setSelectedAgent] = useState(null);
-  const [activityLog, setActivityLog] = useState([
-    { time: '21:34:12', agent: 'Demand Agent', action: 'Updated NGO demand forecast.', color: 'bg-blue-500' },
-    { time: '21:34:08', agent: 'Matching Agent', action: 'Matched donation FD1024 with Hope NGO.', color: 'bg-green-500' },
-    { time: '21:33:51', agent: 'Urgency Agent', action: 'Donation FD1024 classified as HIGH urgency.', color: 'bg-red-500' },
-    { time: '21:33:45', agent: 'Logistics Agent', action: 'Optimized route for volunteer Marcus Brody.', color: 'bg-purple-500' },
-    { time: '21:33:30', agent: 'Notification Agent', action: 'Sent 5 push notifications to donors.', color: 'bg-amber-500' },
-  ]);
-  const [loading, setLoading] = useState(true);
+const agentNames = ['allocation', 'demand', 'logistics', 'matching', 'monitoring', 'orchestrator', 'urgency'];
+const statuses = ['RUNNING', 'COMPLETED', 'BLOCKED', 'FAILED'];
+const actions = ['workflow', 'inspect_logistics', 'discover_volunteers', 'assign_volunteer', 'inspect_workflow',
+  'inspect_supply', 'evaluate_demand', 'inspect_donation', 'predict_urgency', 'read_urgency', 'rank_candidates',
+  'allocate_donation', 'read_allocations'];
+const countFields = ['requests', 'tool_executions', 'candidate_count', 'allocation_count', 'allocated_meals',
+  'remaining_meals', 'original_meals', 'eligible_volunteer_count', 'item_count', 'usable_remaining_item_count'];
 
-  useEffect(() => {
-    const fetchAgents = async () => {
-      const data = await agentService.getAgents();
-      setAgents(data);
-      setLoading(false);
-    };
-    fetchAgents();
-  }, []);
+export function ExecutionDetail({ id, platform = false }) {
+  const load = useCallback(() => getExecution(id), [id]);
+  const resource = useResource(load);
+  return <ResourceState resource={resource}>{record => <div className="space-y-2 rounded-xl bg-slate-100 p-4 text-sm dark:bg-slate-800">
+    <p>{record.decision_summary}</p>
+    <p className="break-all">Workflow {record.workflow_id}</p>
+    <p>{record.action === 'workflow' ? 'Workflow execution' : 'Tool call'}</p>
+    {platform && record.donation_id && <Link className="text-emerald-700 underline dark:text-emerald-400"
+      to={'/admin/donations/' + record.donation_id}>View associated donation</Link>}
+    <div className="grid gap-2 sm:grid-cols-2">
+      <p>Recorded start · {formatIST(record.created_at)}</p>
+      <p>Completion · {record.status === 'RUNNING' ? 'Pending' : formatIST(record.updated_at)}</p>
+      <p>Duration · {record.status === 'RUNNING' ? 'Pending' : record.execution_time_ms == null ? 'Unavailable' : record.execution_time_ms + ' ms'}</p>
+      {record.outcome?.reason && <p>Outcome · {readable(record.outcome.reason)}</p>}
+      {record.outcome?.donation_status && <p>Donation status · {readable(record.outcome.donation_status)}</p>}
+      {record.outcome?.eligibility_status && <p>Eligibility · {readable(record.outcome.eligibility_status)}</p>}
+      {record.outcome?.urgency_level && <p>Urgency · {readable(record.outcome.urgency_level)}</p>}
+      {record.outcome?.outcome && <p>Result · {readable(record.outcome.outcome)}</p>}
+      {record.error_category && <p>Failure category · {readable(record.error_category)}</p>}
+      {countFields.filter(field => record.outcome?.[field] != null).map(field =>
+        <p key={field}>{readable(field)} · {record.outcome[field]}</p>)}
+      {['prompt_tokens', 'completion_tokens', 'total_tokens'].filter(field => record.token_usage?.[field] != null)
+        .map(field => <p key={field}>{readable(field)} · {record.token_usage[field]}</p>)}
+    </div>
+  </div>}</ResourceState>;
+}
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-dark" />
-      </div>
-    );
+export function ExecutionHistory({ id, role, platform = false }) {
+  const [filters, setFilters] = useState({ page: 1, status: '', agent_name: '', action: '' });
+  const [selected, setSelected] = useState(null);
+  const load = useCallback(() => {
+    const params = { per_page: 10, ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== '')) };
+    return platform ? getPlatformExecutions(params) : getExecutions(id, params);
+  }, [id, platform, filters]);
+  const resource = useResource(load);
+  function pick(name, value) {
+    setSelected(null);
+    setFilters(current => ({ ...current, page: 1, [name]: value }));
   }
-
-  return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold mb-2">FoodBridge Intelligence</h1>
-        <p className="text-gray-500">Autonomous coordination across the food redistribution network.</p>
-      </div>
-
-      <div className="grid lg:grid-cols-3 gap-8">
-        {/* Agent Grid */}
-        <div className="lg:col-span-2 space-y-4">
-          <div className="grid md:grid-cols-2 gap-4">
-            {agents.map(agent => (
-              <motion.div
-                key={agent.id}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => setSelectedAgent(selectedAgent?.id === agent.id ? null : agent)}
-                className={`cursor-pointer p-6 rounded-2xl border transition-all ${selectedAgent?.id === agent.id
-                    ? 'bg-brand-dark text-white border-brand-dark'
-                    : 'bg-white dark:bg-charcoal-darker border-gray-200 dark:border-charcoal-medium hover:shadow-lg'
-                  }`}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold">{agent.name}</h3>
-                  <div className={`w-3 h-3 rounded-full ${agent.status === 'Active' ? 'bg-green-500 animate-pulse' : 'bg-gray-400'}`} />
-                </div>
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <div className="opacity-70">Tasks Today</div>
-                    <div className="font-bold text-lg">{agent.tasksToday}</div>
-                  </div>
-                  <div>
-                    <div className="opacity-70">Success Rate</div>
-                    <div className="font-bold text-lg">{agent.successRate}</div>
-                  </div>
-                </div>
-                <div className="mt-4 pt-4 border-t border-gray-200 dark:border-charcoal-medium text-xs opacity-70">
-                  {agent.lastAction}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* Side Panel: Agent Detail + Activity */}
-        <div className="space-y-4">
-          {/* Agent Detail */}
-          {selectedAgent && (
-            <Card className="p-6 bg-brand-dark/5 dark:bg-charcoal-dark border-brand-dark/20">
-              <h3 className="font-bold mb-4">{selectedAgent.name}</h3>
-              <div className="space-y-3 text-sm">
-                <div>
-                  <div className="text-gray-500">Objective</div>
-                  <div>{selectedAgent.purpose}</div>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Status</span>
-                  <Badge variant={selectedAgent.status === 'Active' ? 'success' : 'default'}>{selectedAgent.status}</Badge>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-500">Confidence</span>
-                  <span className="font-bold">{selectedAgent.confidenceRating}</span>
-                </div>
-              </div>
-            </Card>
-          )}
-
-          {/* Activity Feed */}
-          <Card className="p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold">Live Activity</h3>
-              <Badge variant="success">● Live</Badge>
-            </div>
-            <div className="space-y-4 max-h-96 overflow-y-auto">
-              {activityLog.map((log, i) => (
-                <div key={i} className="flex gap-3 text-sm">
-                  <div className="flex flex-col items-center">
-                    <div className={`w-2 h-2 rounded-full ${log.color} mt-1.5`} />
-                    {i < activityLog.length - 1 && <div className="w-0.5 h-full bg-gray-200 dark:bg-charcoal-medium mt-1" />}
-                  </div>
-                  <div>
-                    <div className="text-xs text-gray-400">{log.time}</div>
-                    <div className="font-medium">{log.agent}</div>
-                    <div className="text-gray-500">{log.action}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-        </div>
+  return <Card className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h2 className="text-lg font-bold">{platform ? 'Platform execution history' : 'Donation execution history'}</h2>
+      <div className="flex flex-wrap gap-3">
+        {role === 'DONOR' && <Link to={'/donor/donations/' + id} className="text-sm text-emerald-600 underline">Donation details</Link>}
+        {!platform && <Link to="/agents" className="text-sm text-emerald-600 underline">Choose another donation</Link>}
+        <Button size="sm" variant="secondary" disabled={resource.loading} onClick={resource.refresh}>Refresh history</Button>
       </div>
     </div>
-  );
-};
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <Field label="Agent" name="agent_name" value={filters.agent_name} onChange={event => pick('agent_name', event.target.value)}
+        options={[['', 'All agents'], ...agentNames.map(name => [name, readable(name)])]} />
+      <Field label="Status" name="status" value={filters.status} onChange={event => pick('status', event.target.value)}
+        options={[['', 'All statuses'], ...statuses.map(status => [status, readable(status)])]} />
+      {platform && <Field label="Action" name="action" value={filters.action} onChange={event => pick('action', event.target.value)}
+        options={[['', 'All actions'], ...actions.map(name => [name, readable(name)])]} />}
+    </div>
+    <ResourceState resource={resource}>{data => <>
+      {!data.executions.length && <p className="text-sm text-slate-500">No execution records match these filters.</p>}
+      <ul className="divide-y divide-slate-200 dark:divide-slate-800">
+        {data.executions.map(record => <li key={record.id} className="space-y-3 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="font-semibold">{readable(record.agent_name)} · {readable(record.action)}</h3>
+              <p className="text-sm text-slate-500">{formatIST(record.created_at)}</p>
+              {platform && <p className="text-sm">{record.action === 'workflow' ? 'Workflow execution' : 'Tool call'}
+                {record.execution_time_ms != null && ' · ' + record.execution_time_ms + ' ms'}
+                {record.error_category && ' · ' + readable(record.error_category)}</p>}
+            </div>
+            <div className="flex items-center gap-3">
+              <Badge>{readable(record.status)}</Badge>
+              <Button size="sm" variant="secondary" aria-expanded={selected === record.id}
+                onClick={() => setSelected(selected === record.id ? null : record.id)}>
+                {selected === record.id ? 'Hide record' : 'View record'}
+              </Button>
+            </div>
+          </div>
+          {selected === record.id && <ExecutionDetail id={record.id} platform={platform} />}
+        </li>)}
+      </ul>
+      <Pagination meta={data.pagination} onPage={page => { setSelected(null); setFilters({ ...filters, page }); }} />
+    </>}</ResourceState>
+  </Card>;
+}
 
-export default AgentCenter;
+function DonationPicker({ role }) {
+  const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  const load = useCallback(() => role === 'DONOR' ? listDonations({ page, per_page: 10 }) : Promise.resolve(null), [page, role]);
+  const resource = useResource(load);
+  if (role === 'ADMIN') return <Card className="space-y-3">
+    <h2 className="text-lg font-bold">Look up a donation</h2>
+    <p className="text-sm text-slate-500">Enter a donation ID to view its recorded executions.</p>
+    <form className="max-w-md space-y-3" onSubmit={event => {
+      event.preventDefault();
+      const id = new FormData(event.currentTarget).get('donation_id').trim();
+      navigate('/agents/' + encodeURIComponent(id));
+    }}>
+      <Field label="Donation ID" name="donation_id" required pattern="[0-9A-Fa-f-]{36}" />
+      <Button type="submit">Show execution history</Button>
+    </form>
+  </Card>;
+
+  return <Card className="space-y-4"><h2 className="text-lg font-bold">Choose a donation</h2>
+    <ResourceState resource={resource}>{data => <>
+      {!data.donations.length && <p className="text-sm text-slate-500">No donations yet.</p>}
+      <ul className="space-y-2">
+        {data.donations.map(donation => <li key={donation.id}>
+          <Link to={'/agents/' + donation.id} className="text-emerald-600 underline">
+            {formatIST(donation.created_at)} · {donation.total_meals} meals · {readable(donation.status)}
+          </Link>
+        </li>)}
+      </ul>
+      <Pagination meta={data.pagination} onPage={setPage} />
+    </>}</ResourceState>
+  </Card>;
+}
+
+export default function AgentCenter() {
+  const { id } = useParams();
+  const { user } = useAuth();
+  return <div className="max-w-5xl space-y-5">
+    <h1 className="flex items-center gap-3 text-3xl font-bold"><Bot /> Agent Center</h1>
+    {!['ADMIN', 'DONOR'].includes(user.role)
+      ? <Card>Execution records are available to the donation owner and administrators.</Card>
+      : id ? <ExecutionHistory key={id} id={id} role={user.role} /> : <DonationPicker role={user.role} />}
+  </div>;
+}

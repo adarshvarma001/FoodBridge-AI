@@ -26,13 +26,13 @@ React.js (JavaScript): Donor | NGO | Volunteer | Admin
                   PostgreSQL + PostGIS
 ```
 
-Only the Flask foundation and health APIs are implemented in the backend. The two ML models are independently developed; the existing frontend is a prototype. All other boxes are planned.
+All four React portals use these Flask services in the verified academic MVP. PostgreSQL/PostGIS carries the operational state across roles.
 
 ## Functional modules
 User management/authentication; RBAC; donor management; NGO management; volunteer management; donation urgency prediction; NGO demand prediction; intelligent NGO matching; food allocation; agent orchestration; volunteer assignment/routing; donation tracking; notifications; admin monitoring; analytics/reporting.
 
 ## Workflow
-Validate donation and eligibility before urgency prediction. Independently forecast next-day gross NGO demand. Match eligible donations using location, demand, capacity and operational constraints. Reserve allocations transactionally, obtain NGO acceptance, assign volunteer, track pickup and delivery, confirm receipt and update inventory. Agents coordinate services and record decisions. No LLM is required for deterministic allocation. Separate allocation and delivery state machines support split donations.
+Validate donation and eligibility before urgency prediction. Independently forecast next-day gross NGO demand. Match eligible donations using location, demand, capacity and operational constraints. Reserve allocations transactionally, obtain NGO acceptance, assign a volunteer, record pickup and delivery, and update inventory on confirmed receipt. A donor can ask the central Groq orchestrator to invoke authorized tools from six logical agent groups. Deterministic allocation is implemented in the Flask services. Separate allocation and delivery state machines support split donations.
 
 ## Roles
 Donor manages own donations; NGO manages own demand/inventory and accepts allocations; volunteer handles assigned delivery tasks; admin verifies organizations and monitors operations. All permissions require backend enforcement and ownership checks.

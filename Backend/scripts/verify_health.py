@@ -18,7 +18,10 @@ from app.extensions import db
 def main() -> None:
     """Execute health API verification checks."""
 
-    development_app = create_app(environment="development")
+    development_app = create_app(
+        environment="development",
+        config_overrides={"SQLALCHEMY_DATABASE_URI": None},
+    )
 
     testing_app = create_app(environment="testing")
 

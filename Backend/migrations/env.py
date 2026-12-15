@@ -4,7 +4,7 @@ from logging.config import fileConfig
 from alembic import context
 from flask import current_app
 from geoalchemy2 import alembic_helpers
-
+from sqlalchemy import text
 
 config = context.config
 
@@ -20,11 +20,7 @@ def get_engine():
 
 def get_engine_url():
     """Return the database connection URL."""
-    return (
-        get_engine()
-        .url.render_as_string(hide_password=False)
-        .replace("%", "%%")
-    )
+    return get_engine().url.render_as_string(hide_password=False).replace("%", "%%")
 
 
 config.set_main_option("sqlalchemy.url", get_engine_url())
@@ -59,9 +55,7 @@ def run_migrations_offline():
 def run_migrations_online():
     """Run migrations using a live database connection."""
 
-    conf_args = dict(
-        current_app.extensions["migrate"].configure_args
-    )
+    conf_args = dict(current_app.extensions["migrate"].configure_args)
 
     conf_args.update(
         {
@@ -74,10 +68,34 @@ def run_migrations_online():
     connectable = get_engine()
 
     with connectable.connect() as connection:
+        with connection.begin():
+            extension_tables = set(
+                connection.execute(
+                    text("""
+                    SELECT relation.relname
+                    FROM pg_class AS relation
+                    JOIN pg_depend AS dependency
+                        ON dependency.classid = 'pg_class'::regclass
+                        AND dependency.objid = relation.oid
+                        AND dependency.refclassid = 'pg_extension'::regclass
+                        AND dependency.deptype = 'e'
+                    WHERE relation.relkind IN ('r', 'p')
+                        AND pg_table_is_visible(relation.oid)
+                """)
+                ).scalars()
+            )
+
+        def include_name(name, type_, parent_names):
+            return (
+                type_ != "table"
+                or parent_names.get("schema_name") is not None
+                or name not in extension_tables
+            )
 
         context.configure(
             connection=connection,
             target_metadata=get_metadata(),
+            include_name=include_name,
             **conf_args,
         )
 

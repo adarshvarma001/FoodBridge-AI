@@ -1,87 +1,79 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { MOCK_USERS } from '../data/mock';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import {
+  apiClient, endSession, getSessionVersion, loadRefreshToken, refreshAccessToken,
+  sessionChanged, startSession, subscribeToSessionEnd,
+} from '../services/apiClient';
+import { getCurrentUser, signIn } from '../services/authService';
 
 const AuthContext = createContext();
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('auth_user');
-    return saved ? JSON.parse(saved) : null;
-  });
-  const [loading, setLoading] = useState(false);
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [restoring, setRestoring] = useState(true);
+  const [sessionError, setSessionError] = useState(null);
 
-  const login = async (email, password) => {
-    setLoading(true);
-    // Mimic API delay
-    await new Promise(resolve => setTimeout(resolve, 600));
-
-    // Simple email-based lookup inside mock users
-    const matchedUser = MOCK_USERS.find(u => u.email.toLowerCase() === email.toLowerCase());
-
-    if (matchedUser) {
-      setUser(matchedUser);
-      localStorage.setItem('auth_user', JSON.stringify(matchedUser));
-      setLoading(false);
-      return { success: true, user: matchedUser };
-    } else {
-      setLoading(false);
-      return { success: false, message: "Invalid email or password combination." };
+  useEffect(() => {
+    try {
+      localStorage.removeItem('auth_user');
+    } catch {
+      // Storage may be blocked by browser settings.
     }
-  };
 
-  const register = async (userData) => {
-    setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 800));
+    let active = true;
+    const unsubscribe = subscribeToSessionEnd(error => {
+      setUser(null);
+      setSessionError(error?.status === 401 ? sessionChanged() : error);
+    });
 
-    const newUser = {
-      id: `usr_${userData.role.toLowerCase()}_${Date.now()}`,
-      joinedDate: new Date().toISOString().split('T')[0],
-      profileImage: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
-      ...userData
+    async function restore() {
+      const version = getSessionVersion();
+      try {
+        if (!loadRefreshToken()) return;
+        await refreshAccessToken();
+        if (!active || version !== getSessionVersion()) return;
+        const identity = await getCurrentUser();
+        if (active && version === getSessionVersion()) setUser(identity);
+      } catch (error) {
+        if (active && version === getSessionVersion()) endSession(error);
+      } finally {
+        if (active) setRestoring(false);
+      }
+    }
+
+    void restore();
+    return () => {
+      active = false;
+      unsubscribe();
     };
+  }, []);
 
-    setUser(newUser);
-    localStorage.setItem('auth_user', JSON.stringify(newUser));
-    setLoading(false);
-    return { success: true, user: newUser };
-  };
+  async function login(email, password) {
+    const version = getSessionVersion();
+    setSessionError(null);
+    const tokens = await signIn(email, password);
+    if (version !== getSessionVersion()) throw sessionChanged();
+    startSession(tokens);
+    setUser(tokens.user);
+    return tokens.user;
+  }
 
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('auth_user');
-  };
-
-  const updateProfile = async (profileData) => {
-    setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    const updatedUser = { ...user, ...profileData };
-    setUser(updatedUser);
-    localStorage.setItem('auth_user', JSON.stringify(updatedUser));
-    setLoading(false);
-    return { success: true, user: updatedUser };
-  };
+  async function updateAccount(changes) {
+    const version = getSessionVersion();
+    const account = await apiClient.patch('/users/me', changes);
+    if (version !== getSessionVersion()) throw sessionChanged();
+    setUser(account);
+    return account;
+  }
 
   return (
-    <AuthContext.Provider value={{
-      user,
-      loading,
-      login,
-      register,
-      logout,
-      updateProfile,
-      isAuthenticated: !!user,
-      role: user?.role || null
-    }}>
+    <AuthContext.Provider value={{ user, restoring, sessionError, login, updateAccount, logout: () => endSession() }}>
       {children}
     </AuthContext.Provider>
   );
-};
+}
 
-export const useAuth = () => {
+export function useAuth() {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
-};
+}

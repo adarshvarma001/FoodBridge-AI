@@ -15,12 +15,17 @@ from app.modules.locations.services import create_point
 
 def get_volunteer_profile(
     user: User,
+    *,
+    for_update: bool = False,
 ) -> VolunteerProfile:
     """Retrieve the authenticated volunteer's profile."""
 
-    profile = db.session.scalar(
-        select(VolunteerProfile).where(VolunteerProfile.user_id == user.id)
-    )
+    statement = select(VolunteerProfile).where(VolunteerProfile.user_id == user.id)
+    if for_update:
+        statement = statement.with_for_update().execution_options(
+            populate_existing=True
+        )
+    profile = db.session.scalar(statement)
 
     if profile is None:
         raise NotFoundError("Volunteer profile not found.")
@@ -86,7 +91,14 @@ def update_volunteer_profile(
 ) -> dict:
     """Update volunteer vehicle information."""
 
-    profile = get_volunteer_profile(user)
+    from app.modules.delivery.services import active_delivery_exists
+
+    profile = get_volunteer_profile(user, for_update=True)
+    if any(
+        getattr(profile, field) != value for field, value in data.items()
+    ) and db.session.scalar(select(active_delivery_exists(profile.id))):
+        db.session.rollback()
+        raise ConflictError("Vehicle changes are blocked while a delivery is active.")
 
     changed = False
 
@@ -116,7 +128,7 @@ def update_availability(
 ) -> dict:
     """Update volunteer delivery availability."""
 
-    profile = get_volunteer_profile(user)
+    profile = get_volunteer_profile(user, for_update=True)
 
     is_available = data["is_available"]
 
@@ -148,7 +160,7 @@ def update_location(
 ) -> dict:
     """Update volunteer geographical location."""
 
-    profile = get_volunteer_profile(user)
+    profile = get_volunteer_profile(user, for_update=True)
 
     profile.current_location = create_point(
         latitude=data["latitude"],

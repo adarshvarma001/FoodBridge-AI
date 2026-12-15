@@ -1,9 +1,12 @@
 """API routes for NGO profile management."""
 
+from uuid import UUID
+
 from flask import Blueprint, g, request
 
 from app.core.responses import success_response
 from app.models import UserRole
+from app.modules.allocation.demand import resolve_effective_demand
 from app.modules.auth.decorators import roles_required
 from app.modules.ngos.schemas import UpdateNGOSchema
 from app.modules.ngos.services import (
@@ -22,6 +25,8 @@ def my_profile():
     """Retrieve the authenticated NGO's profile."""
 
     profile = get_my_ngo_profile(g.current_user)
+    if request.args.get("include_demand") == "true":
+        profile["effective_demand"] = resolve_effective_demand(UUID(profile["id"]))
 
     return success_response(
         message="NGO profile retrieved successfully.",

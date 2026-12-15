@@ -17,33 +17,15 @@ passed = 0
 failed = 0
 
 EXPECTED_TRANSITIONS = {
-    "CREATED": {
-        "PRIORITIZED", "CANCELLED", "EXPIRED", "REJECTED"
-    },
-    "PRIORITIZED": {
-        "MATCHED", "CANCELLED", "EXPIRED", "REJECTED"
-    },
-    "MATCHED": {
-        "ALLOCATED", "CANCELLED", "EXPIRED"
-    },
-    "ALLOCATED": {
-        "ACCEPTED", "EXPIRED", "FAILED"
-    },
-    "ACCEPTED": {
-        "VOLUNTEER_ASSIGNED", "EXPIRED", "FAILED"
-    },
-    "VOLUNTEER_ASSIGNED": {
-        "PICKED_UP", "EXPIRED", "FAILED"
-    },
-    "PICKED_UP": {
-        "IN_TRANSIT", "FAILED"
-    },
-    "IN_TRANSIT": {
-        "DELIVERED", "FAILED"
-    },
-    "DELIVERED": {
-        "COMPLETED"
-    },
+    "CREATED": {"PRIORITIZED", "CANCELLED", "EXPIRED", "REJECTED"},
+    "PRIORITIZED": {"MATCHED", "CANCELLED", "EXPIRED", "REJECTED"},
+    "MATCHED": {"ALLOCATED", "CANCELLED", "EXPIRED"},
+    "ALLOCATED": {"ACCEPTED", "EXPIRED", "FAILED"},
+    "ACCEPTED": {"VOLUNTEER_ASSIGNED", "EXPIRED", "FAILED"},
+    "VOLUNTEER_ASSIGNED": {"PICKED_UP", "EXPIRED", "FAILED"},
+    "PICKED_UP": {"IN_TRANSIT", "FAILED"},
+    "IN_TRANSIT": {"DELIVERED", "FAILED"},
+    "DELIVERED": {"COMPLETED", "FAILED"},
     "COMPLETED": set(),
     "CANCELLED": set(),
     "EXPIRED": set(),
@@ -94,15 +76,11 @@ def build_donation(
     now = datetime.now(UTC)
 
     deadline = (
-        now - timedelta(hours=1)
-        if expired_deadline
-        else now + timedelta(hours=2)
+        now - timedelta(hours=1) if expired_deadline else now + timedelta(hours=2)
     )
 
     usable_until = (
-        now - timedelta(minutes=30)
-        if expired_food
-        else now + timedelta(hours=5)
+        now - timedelta(minutes=30) if expired_food else now + timedelta(hours=5)
     )
 
     donation = Donation(
@@ -144,10 +122,7 @@ def main():
 
     print("\n1. STATUS DEFINITIONS")
 
-    actual_statuses = {
-        status.value
-        for status in DonationStatus
-    }
+    actual_statuses = {status.value for status in DonationStatus}
 
     check(
         "All 14 statuses defined",
@@ -164,10 +139,7 @@ def main():
     print("\n2. ALLOWED TRANSITIONS")
 
     for status, expected in EXPECTED_TRANSITIONS.items():
-
-        actual = set(
-            get_allowed_transitions(status)
-        )
+        actual = set(get_allowed_transitions(status))
 
         check(
             f"{status} transition rules correct",
@@ -182,16 +154,12 @@ def main():
         EXPECTED_TRANSITIONS,
         repeat=2,
     ):
-
-        expected = (
-            target in EXPECTED_TRANSITIONS[current]
-        )
+        expected = target in EXPECTED_TRANSITIONS[current]
 
         actual = can_transition(current, target)
 
         check(
-            f"{current} -> {target}: "
-            f"{'ALLOWED' if expected else 'BLOCKED'}",
+            f"{current} -> {target}: {'ALLOWED' if expected else 'BLOCKED'}",
             actual == expected,
         )
 
@@ -200,15 +168,12 @@ def main():
     print("\n4. TERMINAL STATE PROTECTION")
 
     for status in EXPECTED_TRANSITIONS:
-
         check(
             f"{status} terminal classification correct",
-            is_terminal_status(status)
-            == (status in EXPECTED_TERMINAL),
+            is_terminal_status(status) == (status in EXPECTED_TERMINAL),
         )
 
     for status in sorted(EXPECTED_TERMINAL):
-
         donation = build_donation(status)
 
         check(
@@ -223,7 +188,6 @@ def main():
     donation = build_donation()
 
     for target in NORMAL_WORKFLOW[1:]:
-
         previous = donation.status
 
         changed = transition_donation(
@@ -233,8 +197,7 @@ def main():
 
         check(
             f"{previous} -> {target} successful",
-            changed is True
-            and donation.status == target,
+            changed is True and donation.status == target,
         )
 
     check(
@@ -259,7 +222,6 @@ def main():
     ]
 
     for current, target in invalid_transitions:
-
         donation = build_donation(current)
 
         check(
@@ -272,7 +234,6 @@ def main():
     print("\n7. REPEATED TRANSITIONS")
 
     for status in EXPECTED_TRANSITIONS:
-
         donation = build_donation(status)
 
         changed = transition_donation(
@@ -282,8 +243,7 @@ def main():
 
         check(
             f"Repeated {status} transition is a no-op",
-            changed is False
-            and donation.status == status,
+            changed is False and donation.status == status,
         )
 
     # 8. Expiry detection
@@ -291,7 +251,6 @@ def main():
     print("\n8. EXPIRY DETECTION")
 
     for status in PRE_PICKUP:
-
         donation = build_donation(status)
 
         check(
@@ -324,7 +283,6 @@ def main():
     print("\n9. POST-PICKUP AND TERMINAL EXPIRY")
 
     for status in EXPECTED_TRANSITIONS:
-
         if status in PRE_PICKUP:
             continue
 
@@ -344,7 +302,6 @@ def main():
     print("\n10. EXPIRY TRANSITIONS")
 
     for status in PRE_PICKUP:
-
         donation = build_donation(
             status,
             expired_deadline=True,
@@ -357,8 +314,7 @@ def main():
 
         check(
             f"Expired {status} transitions to EXPIRED",
-            changed is True
-            and donation.status == "EXPIRED",
+            changed is True and donation.status == "EXPIRED",
         )
 
         donation = build_donation(status)
@@ -376,7 +332,6 @@ def main():
     print("\n11. EXPIRED WORKFLOW PROTECTION")
 
     for index, status in enumerate(PRE_PICKUP):
-
         donation = build_donation(
             status,
             expired_deadline=True,
@@ -401,7 +356,6 @@ def main():
         "PRIORITIZED",
         "MATCHED",
     ):
-
         donation = build_donation(status)
 
         check(
@@ -417,7 +371,6 @@ def main():
         "CREATED",
         "PRIORITIZED",
     ):
-
         donation = build_donation(status)
 
         check(
@@ -436,7 +389,6 @@ def main():
         "PICKED_UP",
         "IN_TRANSIT",
     ):
-
         donation = build_donation(status)
 
         check(

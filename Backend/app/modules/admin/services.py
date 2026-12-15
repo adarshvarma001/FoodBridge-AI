@@ -78,7 +78,7 @@ def get_pending_profiles() -> dict:
     return result
 
 
-def get_target_profile(user_id: UUID):
+def get_target_profile(user_id: UUID, *, for_update=False):
     """Retrieve a user and their role-specific profile."""
 
     user = db.session.get(User, user_id)
@@ -91,7 +91,12 @@ def get_target_profile(user_id: UUID):
     if model is None:
         raise ConflictError("This user role does not support profile verification.")
 
-    profile = db.session.scalar(select(model).where(model.user_id == user.id))
+    statement = select(model).where(model.user_id == user.id)
+    if for_update:
+        statement = statement.with_for_update().execution_options(
+            populate_existing=True
+        )
+    profile = db.session.scalar(statement)
 
     if profile is None:
         raise NotFoundError("User profile not found.")
@@ -145,19 +150,21 @@ def verify_profile(
 ) -> dict:
     """Approve or revoke a user's profile verification."""
 
-    user, profile = get_target_profile(user_id)
-
-    if is_verified:
-        validate_verification(user, profile)
-
-    profile.is_verified = is_verified
-
-    # Unverified volunteers cannot receive assignments.
-
-    if user.role == UserRole.VOLUNTEER.value and not is_verified:
-        profile.is_available = False
+    from app.modules.notifications.services import create_notification
 
     try:
+        user, profile = get_target_profile(user_id, for_update=True)
+        if is_verified:
+            validate_verification(user, profile)
+        changed = profile.is_verified != is_verified
+        profile.is_verified = is_verified
+        if user.role == UserRole.VOLUNTEER.value and not is_verified:
+            profile.is_available = False
+        if changed:
+            create_notification(
+                user.id,
+                "PROFILE_VERIFIED" if is_verified else "PROFILE_VERIFICATION_REVOKED",
+            )
         db.session.commit()
 
     except Exception:

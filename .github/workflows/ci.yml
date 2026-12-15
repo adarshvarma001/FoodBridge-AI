@@ -21,6 +21,8 @@ jobs:
         working-directory: Backend
     env:
       PYTHON_DOTENV_DISABLED: '1'
+      GROQ_API_KEY: ''
+      FOODBRIDGE_DISPOSABLE_DB: '1'
       APP_ENV: development
       APP_DEBUG: 'false'
       LOG_LEVEL: WARNING
@@ -80,13 +82,17 @@ jobs:
           ]):
               seed_data()
           PY
-      - name: PostGIS and allocation demand regression checks
-        # Each script rolls back its temporary verification changes.
-        # Other standalone scripts and ML suites are not run here.
-        # verify_matching.py is currently empty, so provides no coverage.
+      - name: PostGIS and backend workflow verification
+        # Agent checks mock Groq. Concurrency fixtures use this disposable database.
         run: |
           python -m scripts.verify_geospatial
           python -m scripts.verify_allocation_demand
+          python -m scripts.verify_matching
+          python -m scripts.verify_allocation --concurrency
+          python -m scripts.verify_agents --concurrency
+          python -m scripts.verify_delivery
+          python -m scripts.verify_notifications
+          python -m scripts.verify_admin_platform
 
   frontend:
     runs-on: ubuntu-latest
@@ -105,4 +111,5 @@ jobs:
           cache: npm
           cache-dependency-path: Frontend/package-lock.json
       - run: npm ci
+      - run: node --test
       - run: npm run build

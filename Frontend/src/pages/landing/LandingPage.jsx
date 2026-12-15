@@ -13,47 +13,47 @@ const LandingPage = () => {
   const isHeroVisible = useInView(heroRef, { once: true, amount: 0.2 });
 
   const steps = [
-    { id: '01', title: 'Upload Surplus', desc: 'Donors register excess edible food in under 1 minute.', icon: Package },
-    { id: '02', title: 'AI Freshness Scan', desc: 'Predictive ML calculates remaining usable hours.', icon: Brain },
-    { id: '03', title: 'NGO Collection', desc: 'Verified NGO partners claim & receive bulk meals.', icon: Network },
-    { id: '04', title: 'Volunteer Dispatch', desc: 'Assigned riders transport meals directly to shelters.', icon: Truck },
-    { id: '05', title: 'People in Need', desc: 'Hot meals served to hungry individuals, families & beggars.', icon: Heart },
+    { id: '01', title: 'List Surplus', desc: 'Donors record quantities, preparation times and a pickup deadline.', icon: Package },
+    { id: '02', title: 'Assess Urgency', desc: 'Food eligibility checks and an urgency model help prioritize pickup.', icon: Brain },
+    { id: '03', title: 'NGO Acceptance', desc: 'Verified NGOs review and accept allocations that fit their needs.', icon: Network },
+    { id: '04', title: 'Volunteer Dispatch', desc: 'Volunteers pick up and deliver assigned food.', icon: Truck },
+    { id: '05', title: 'Confirm Receipt', desc: 'NGOs confirm the delivery and add the received food to inventory.', icon: Heart },
   ];
 
   const features = [
     {
       title: 'Food Urgency Prediction',
-      desc: 'Predicts exact usable shelf-life and pickup windows based on food age and ambient conditions.',
-      badge: '98.4% Accuracy',
+      desc: 'Estimates redistribution priority from reported food, storage and timing details.',
+      badge: 'Eligibility checks',
       icon: Zap,
     },
     {
       title: 'Regional Demand Forecasting',
-      desc: 'Forecasts daily headcount and food category needs across 180+ verified local non-profits.',
-      badge: 'Real-Time Sync',
+      desc: 'Uses NGO profiles and prior demand to estimate next-day gross meal demand.',
+      badge: 'Next-day forecast',
       icon: BarChart3,
     },
     {
       title: 'Smart Matching Engine',
-      desc: 'Matches surplus food with nearest recipient facilities using distance and capacity optimization.',
-      badge: '< 2 Sec Match',
+      desc: 'Ranks eligible NGOs by effective demand, geographical distance and food compatibility.',
+      badge: 'Capacity-aware',
       icon: Network,
     },
     {
       title: 'Agentic Logistics Control',
-      desc: 'Autonomous agents assign drivers, optimize transit waypoints, and issue live status updates.',
-      badge: '6 Active Agents',
+      desc: 'One orchestrator calls authorized backend tools during a donor-initiated workflow.',
+      badge: '12 authorized tools',
       icon: Brain,
     },
   ];
 
   const agents = [
-    { id: 'donation', name: 'Donation Agent', role: 'Evaluates food safety & urgency', status: 'Active', tasks: '1,240', rate: '99.1%', icon: Package },
-    { id: 'demand', name: 'Demand Agent', role: 'Forecasts NGO capacity needs', status: 'Active', tasks: '890', rate: '97.5%', icon: BarChart3 },
-    { id: 'matching', name: 'Matching Agent', role: 'Optimizes donor-NGO pairing', status: 'Active', tasks: '1,140', rate: '98.9%', icon: Network },
-    { id: 'logistics', name: 'Logistics Agent', role: 'Calculates shortest delivery route', status: 'Active', tasks: '760', rate: '96.8%', icon: Truck },
-    { id: 'notification', name: 'Dispatch Agent', role: 'Coordinates notifications & alerts', status: 'Active', tasks: '3,200', rate: '99.8%', icon: Sparkles },
-    { id: 'analytics', name: 'Audit Agent', role: 'Generates impact verification', status: 'Idle', tasks: '240', rate: '100%', icon: ShieldCheck },
+    { id: 'urgency', name: 'Urgency Agent', role: 'Runs or reads urgency predictions', icon: Zap },
+    { id: 'demand', name: 'Demand Agent', role: 'Evaluates effective receiving demand', icon: BarChart3 },
+    { id: 'matching', name: 'Matching Agent', role: 'Ranks eligible NGOs', icon: Network },
+    { id: 'allocation', name: 'Allocation Agent', role: 'Reserves and inspects allocated food', icon: Package },
+    { id: 'logistics', name: 'Logistics Agent', role: 'Finds and assigns eligible volunteers', icon: Truck },
+    { id: 'monitoring', name: 'Monitoring Agent', role: 'Checks workflow and delivery state', icon: ShieldCheck },
   ];
 
   return (
@@ -90,7 +90,7 @@ const LandingPage = () => {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-200 max-w-xl mx-auto font-normal leading-relaxed">
-              Connecting food donors with NGOs and volunteers to feed people in need, shelters, and hungry individuals in real time.
+              Connecting food donors with NGOs and volunteers to redistribute surplus food to people who need it.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
@@ -144,16 +144,16 @@ const LandingPage = () => {
               Verified Impact
             </span>
             <h2 className="text-3xl sm:text-5xl font-light text-slate-900 mt-4 tracking-tight">
-              Feeding Communities, <span className="font-extrabold text-emerald-600">Ending Hunger</span>
+              Track Food <span className="font-extrabold text-emerald-600">From Donation to Receipt</span>
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { label: 'Food Rescued', value: '12,480 KG', sub: 'Prevented from waste', icon: Package },
-              { label: 'Meals Served', value: '24,960+', sub: 'To shelters & beggars', icon: Heart },
-              { label: 'NGO Partners', value: '184 Shelters', sub: 'Verified non-profits', icon: Building },
-              { label: 'Active Volunteers', value: '310 Riders', sub: 'On-demand delivery', icon: Truck },
+              { label: 'Food recorded', value: 'Donation', sub: 'Meals, weight and pickup window', icon: Package },
+              { label: 'Portions reserved', value: 'Allocation', sub: 'Verified NGO recipients', icon: Building },
+              { label: 'Progress recorded', value: 'Delivery', sub: 'Pickup and delivery events', icon: Truck },
+              { label: 'Stock received', value: 'Receipt', sub: 'Confirmed by the receiving NGO', icon: Heart },
             ].map((stat, i) => (
               <motion.div
                 key={stat.label}
@@ -199,7 +199,7 @@ const LandingPage = () => {
             <h2 className="text-3xl sm:text-5xl font-light text-slate-900 mt-4 tracking-tight">
               How Food Flows <span className="font-extrabold text-emerald-600">To People in Need</span>
             </h2>
-            <p className="text-slate-600 text-base mt-3">From business surplus to nourishing meals for shelters, soup kitchens, and beggars.</p>
+            <p className="text-slate-600 text-base mt-3">From surplus food to confirmed deliveries for shelters, soup kitchens, and other NGOs.</p>
           </motion.div>
 
           <div className="grid md:grid-cols-5 gap-6">
@@ -244,10 +244,10 @@ const LandingPage = () => {
               Smart Orchestration
             </span>
             <h2 className="text-3xl sm:text-5xl font-light text-white mt-4 tracking-tight">
-              Autonomous <span className="font-extrabold text-emerald-400">Agent Infrastructure</span>
+              Tool-Based <span className="font-extrabold text-emerald-400">Agent Orchestration</span>
             </h2>
             <p className="text-slate-400 text-base mt-3">
-              AI agents continually monitoring food freshness, matching recipient demands, and managing volunteer delivery routes.
+              Six logical agents group the tools used by one central orchestrator. NGOs and volunteers confirm operational handoffs.
             </p>
           </motion.div>
 
@@ -299,13 +299,6 @@ const LandingPage = () => {
                       <div className="text-xs text-slate-400 font-medium">{agent.role}</div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800">
-                    {agent.status}
-                  </span>
-                </div>
-                <div className="flex justify-between items-center text-xs text-slate-400 pt-4 border-t border-slate-800">
-                  <span>Tasks: <strong className="text-white font-extrabold">{agent.tasks}</strong></span>
-                  <span>Accuracy: <strong className="text-emerald-400 font-extrabold">{agent.rate}</strong></span>
                 </div>
               </motion.div>
             ))}
@@ -349,12 +342,11 @@ const LandingPage = () => {
                 <span className="text-xs font-black text-emerald-700 uppercase tracking-wider">For Food Businesses</span>
                 <h3 className="text-2xl font-black text-slate-900 mt-1 mb-3">Surplus Donor</h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-8 font-medium">
-                  Hotels, restaurants, caterers, and bakeries. Instantly log surplus meals for automated shelter pickup.
+                  Hotels, restaurants, caterers, and bakeries can list surplus food and track its redistribution.
                 </p>
                 <ul className="space-y-3 text-xs font-bold text-slate-700 mb-9">
-                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Automated freshness evaluation</li>
-                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Digital tax & donation receipts</li>
-                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Zero listing fees</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Urgency and eligibility checks</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Donation and receipt history</li>
                 </ul>
               </div>
               <Link to="/register/donor">
@@ -390,8 +382,8 @@ const LandingPage = () => {
                   Shelters, food banks, and soup kitchens. Receive matched food deliveries to feed hungry individuals.
                 </p>
                 <ul className="space-y-3 text-xs font-bold text-slate-700 mb-9">
-                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> AI demand forecasting & scheduling</li>
-                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Instant notification when food matches</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Next-day demand forecasting</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> In-app allocation notifications</li>
                   <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> End-to-end logistics coordination</li>
                 </ul>
               </div>
@@ -426,7 +418,7 @@ const LandingPage = () => {
                 </p>
                 <ul className="space-y-3 text-xs font-bold text-slate-700 mb-9">
                   <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Flexible pickup schedules</li>
-                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> In-app GPS routing & instructions</li>
+                  <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Pickup and destination maps</li>
                   <li className="flex items-center gap-2.5"><CheckCircle2 className="w-4 h-4 text-emerald-600" /> Verified impact tracking</li>
                 </ul>
               </div>

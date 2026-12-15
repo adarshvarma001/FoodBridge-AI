@@ -13,7 +13,7 @@ from sqlalchemy import (
     String,
     Uuid,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, query_expression
 
 from app.core.models import BaseModelMixin
 from app.extensions import db
@@ -23,6 +23,7 @@ class VolunteerProfile(BaseModelMixin, db.Model):
     """Volunteer availability and delivery capabilities."""
 
     __tablename__ = "volunteer_profiles"
+    has_active_delivery: Mapped[bool] = query_expression()
 
     __table_args__ = (
         CheckConstraint(

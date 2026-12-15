@@ -43,13 +43,9 @@ def section(title):
 
 
 def auth_headers(user):
-    token = create_access_token(
-        identity=str(user.id)
-    )
+    token = create_access_token(identity=str(user.id))
 
-    return {
-        "Authorization": f"Bearer {token}"
-    }
+    return {"Authorization": f"Bearer {token}"}
 
 
 def get_user(role):
@@ -61,9 +57,7 @@ def get_user(role):
     )
 
     if user is None:
-        raise RuntimeError(
-            f"Active {role} user required."
-        )
+        raise RuntimeError(f"Active {role} user required.")
 
     return user
 
@@ -85,18 +79,14 @@ def create_donation(
         donor_id=donor.id,
         pickup_address_id=donor.address_id,
         status=status,
-        pickup_deadline=now + timedelta(
-            hours=pickup_hours
-        ),
+        pickup_deadline=now + timedelta(hours=pickup_hours),
         notes="Temporary urgency API verification",
     )
 
     for index in range(item_count):
         prepared_at = now - timedelta(hours=2)
 
-        usable_until = now + timedelta(
-            hours=remaining_hours
-        )
+        usable_until = now + timedelta(hours=remaining_hours)
 
         if expired_item and index == item_count - 1:
             usable_until = now - timedelta(minutes=15)
@@ -132,12 +122,9 @@ def prediction_count(donation_id):
         select(func.count(UrgencyPrediction.id))
         .join(
             DonationItem,
-            UrgencyPrediction.donation_item_id
-            == DonationItem.id,
+            UrgencyPrediction.donation_item_id == DonationItem.id,
         )
-        .where(
-            DonationItem.donation_id == donation_id
-        )
+        .where(DonationItem.donation_id == donation_id)
     )
 
 
@@ -201,9 +188,7 @@ def verify_authentication(
             client,
             method,
             donation_id,
-            {
-                "Authorization": "Bearer invalid-token"
-            },
+            {"Authorization": "Bearer invalid-token"},
             suffix,
         )
 
@@ -223,8 +208,7 @@ def verify_authentication(
 
             check(
                 response.status_code == 403,
-                f"{role} blocked from {method} "
-                f"{suffix or '/'}",
+                f"{role} blocked from {method} {suffix or '/'}",
             )
 
     check(
@@ -257,8 +241,7 @@ def verify_ownership(
 
         check(
             response.status_code == 404,
-            f"Other donor denied: {method} "
-            f"{suffix or '/'}",
+            f"Other donor denied: {method} {suffix or '/'}",
         )
 
     check(
@@ -372,8 +355,7 @@ def verify_generation(
     )
 
     check(
-        result["summary"]["eligibility_status"]
-        == "ELIGIBLE",
+        result["summary"]["eligibility_status"] == "ELIGIBLE",
         "Donation eligible",
     )
 
@@ -432,14 +414,8 @@ def verify_generation(
     )
 
     check(
-        {
-            item["id"]
-            for item in latest["items"]
-        }
-        == {
-            item["id"]
-            for item in result["items"]
-        },
+        {item["id"] for item in latest["items"]}
+        == {item["id"] for item in result["items"]},
         "Latest prediction identifiers match",
     )
 
@@ -500,13 +476,11 @@ def verify_history(
         "Correct historical record count",
     )
 
-    timestamps = [
-        item["predicted_at"]
-        for item in data["predictions"]
-    ]
+    timestamps = [item["predicted_at"] for item in data["predictions"]]
 
     check(
-        timestamps == sorted(
+        timestamps
+        == sorted(
             timestamps,
             reverse=True,
         ),
@@ -550,14 +524,8 @@ def verify_history(
     )
 
     check(
-        {
-            item["id"]
-            for item in page_one["predictions"]
-        }.isdisjoint(
-            {
-                item["id"]
-                for item in page_two["predictions"]
-            }
+        {item["id"] for item in page_one["predictions"]}.isdisjoint(
+            {item["id"] for item in page_two["predictions"]}
         ),
         "Pagination does not duplicate records",
     )
@@ -658,8 +626,7 @@ def verify_lifecycle(
         result = response.get_json()["data"]
 
         check(
-            result["summary"]["eligibility_status"]
-            == eligibility,
+            result["summary"]["eligibility_status"] == eligibility,
             f"{label}: correct eligibility",
         )
 
@@ -782,7 +749,8 @@ def verify_profile(
         db.session.get(
             DonorProfile,
             donor_id,
-        ).is_verified == original_verified,
+        ).is_verified
+        == original_verified,
         "Original donor verification restored",
     )
 
@@ -837,9 +805,7 @@ def verify_staleness(
         donation_id,
     )
 
-    donation.pickup_deadline = (
-        datetime.now(UTC) - timedelta(minutes=1)
-    )
+    donation.pickup_deadline = datetime.now(UTC) - timedelta(minutes=1)
 
     db.session.commit()
 
@@ -869,11 +835,8 @@ def verify_atomicity(
     )
 
     with patch(
-        "app.modules.predictions.urgency."
-        "get_urgency_predictor",
-        side_effect=RuntimeError(
-            "Simulated unavailable model"
-        ),
+        "app.modules.predictions.urgency.get_urgency_predictor",
+        side_effect=RuntimeError("Simulated unavailable model"),
     ):
         response = request_api(
             client,
@@ -899,18 +862,15 @@ def verify_atomicity(
 
     from app.modules.predictions import urgency
 
-    original_transition = urgency.transition_donation
+    original_transition = urgency.transition_with_notification
 
     def failing_transition(donation, target):
         original_transition(donation, target)
 
-        raise RuntimeError(
-            "Simulated failure after status change"
-        )
+        raise RuntimeError("Simulated failure after status change")
 
     with patch(
-        "app.modules.predictions.urgency."
-        "transition_donation",
+        "app.modules.predictions.urgency.transition_with_notification",
         side_effect=failing_transition,
     ):
         response = request_api(
@@ -981,8 +941,7 @@ def verify_missing(
 
         check(
             response.status_code == 404,
-            f"Missing donation: {method} "
-            f"{suffix or '/'}",
+            f"Missing donation: {method} {suffix or '/'}",
         )
 
 
@@ -1004,25 +963,18 @@ def cleanup():
 
     check(
         db.session.scalar(
-            select(func.count(Donation.id)).where(
-                Donation.id.in_(temporary_ids)
-            )
-        ) == 0,
+            select(func.count(Donation.id)).where(Donation.id.in_(temporary_ids))
+        )
+        == 0,
         "Temporary donations removed",
     )
 
     check(
-        all(
-            prediction_count(donation_id) == 0
-            for donation_id in temporary_ids
-        ),
+        all(prediction_count(donation_id) == 0 for donation_id in temporary_ids),
         "Temporary prediction records removed",
     )
 
-    print(
-        f"Temporary donations cleaned: "
-        f"{len(temporary_ids)}"
-    )
+    print(f"Temporary donations cleaned: {len(temporary_ids)}")
 
     db.session.remove()
 
@@ -1052,9 +1004,7 @@ def main():
         )
 
         if donor is None:
-            raise RuntimeError(
-                "Verified active donor required."
-            )
+            raise RuntimeError("Verified active donor required.")
 
         owner = db.session.get(
             User,
@@ -1076,8 +1026,7 @@ def main():
 
         if other_donor is None:
             raise RuntimeError(
-                "Second active donor required "
-                "for ownership verification."
+                "Second active donor required for ownership verification."
             )
 
         headers = {
@@ -1085,9 +1034,7 @@ def main():
             "OTHER_DONOR": auth_headers(other_donor),
             "ADMIN": auth_headers(get_user("ADMIN")),
             "NGO": auth_headers(get_user("NGO")),
-            "VOLUNTEER": auth_headers(
-                get_user("VOLUNTEER")
-            ),
+            "VOLUNTEER": auth_headers(get_user("VOLUNTEER")),
         }
 
         # Keep the donor attributes available when

@@ -1,171 +1,114 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import {
-  Package, TrendingUp, AlertTriangle, Truck,
-  MapPin, ArrowRight, BarChart3, ClipboardList,
-  Clock, ArrowUpRight, ArrowDownRight, Loader
-} from 'lucide-react';
-import Button from '../../components/ui/Button';
+import { Building2, ClipboardList, Package, Truck } from 'lucide-react';
 import Card from '../../components/ui/Card';
-import Badge from '../../components/ui/Badge';
-import { donationService, ngoService } from '../../services/mockServices';
+import { ResourceState, useResource } from '../../components/common/ApiState';
+import { forecastHistory, inventorySummary, listAllocations, listDeliveries, ngoCapacity, ngoProfile } from '../../services/operationsService';
+import { formatIST, readable } from '../../utils/donationFields';
 
-const NgoDashboard = () => {
-  const [donations, setDonations] = useState([]);
-  const [ngos, setNgos] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('dashboard');
+const loadQueues = () => Promise.all([
+  listAllocations({ per_page: 1 }),
+  listAllocations({ status: 'PENDING', per_page: 1 }),
+  listDeliveries({ active: true, per_page: 3 }),
+  listDeliveries({ status: 'CONFIRMED', per_page: 1 }),
+]);
+const loadForecast = () => forecastHistory({ per_page: 1 });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      const [donationsData, ngosData] = await Promise.all([
-        ngoService.getAvailableDonationsForNgo('usr_ngo_1'),
-        ngoService.getNgos()
-      ]);
-      setDonations(donationsData);
-      setNgos(ngosData);
-      setLoading(false);
-    };
-    fetchData();
-  }, []);
-
-  const stats = [
-    { label: 'Active Requests', value: donations.filter(d => d.status === 'Matched').length, icon: Package, color: 'text-blue-500' },
-    { label: 'Available Donations', value: donations.filter(d => d.status === 'Pending').length, icon: ClipboardList, color: 'text-green-500' },
-    { label: 'Predicted Demand', value: 'HIGH', icon: AlertTriangle, color: 'text-amber-500' },
-    { label: 'Food Received', value: '120 kg', icon: TrendingUp, color: 'text-brand-dark' },
-  ];
-
-  const getUrgencyBadge = (urgency) => {
-    switch (urgency) {
-      case 'HIGH': return <Badge variant="danger">{urgency}</Badge>;
-      case 'MEDIUM': return <Badge variant="warning">{urgency}</Badge>;
-      case 'LOW': return <Badge variant="success">{urgency}</Badge>;
-      default: return <Badge>{urgency}</Badge>;
-    }
+export function CapacityStats({ data }) {
+  const labels = {
+    gross_demand_meals: 'Gross demand', available_inventory_meals: 'Available inventory',
+    incoming_reserved_meals: 'Incoming reservations', unmet_demand_after_reservations: 'Unmet demand',
+    remaining_capacity_meals: 'Remaining capacity', effective_demand_meals: 'Effective demand',
   };
+  return <div className="space-y-3">
+    <p className="text-sm text-slate-500">Operational date {data.operational_date} (IST) · {readable(data.demand_source)}</p>
+    <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.entries(labels).map(([field, label]) => <div key={field} className="rounded-xl bg-slate-100 p-3 dark:bg-slate-800">
+        <dt className="text-sm">{label}</dt><dd className="font-bold">{data[field]} meals</dd>
+      </div>)}
+    </dl>
+  </div>;
+}
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-96">
-        <Loader className="w-8 h-8 animate-spin text-brand-dark" />
+export function NgoCapacity() {
+  const profile = useResource(ngoProfile);
+  return <div className="max-w-5xl space-y-4">
+    <h1 className="text-3xl font-bold">Receiving capacity</h1>
+    <Card className="space-y-3">
+      <ResourceState resource={profile}>{data => <>
+        <p><strong>{data.daily_capacity_meals}</strong> meals per day · <strong>{data.current_beneficiaries}</strong> current beneficiaries</p>
+        <p>{data.is_verified ? 'Verified profile' : 'Unverified profile'}</p>
+        <p>Accepted categories · {data.accepted_food_categories?.length ? data.accepted_food_categories.map(readable).join(', ') : 'None configured'}</p>
+        <Link to="/account" className="text-emerald-600 underline">Edit NGO profile and capacity</Link>
+      </>}</ResourceState>
+    </Card>
+    <EffectiveDemand />
+  </div>;
+}
+
+function EffectiveDemand() {
+  const demand = useResource(ngoCapacity);
+  return <Card className="space-y-3">
+    <h2 className="text-lg font-bold">Demand after inventory and reservations</h2>
+    <ResourceState resource={demand}>{data => <CapacityStats data={data.effective_demand} />}</ResourceState>
+  </Card>;
+}
+
+function Metric({ title, value, href, icon: Icon }) {
+  return <Card className="space-y-2">
+    <Icon size={22} className="text-emerald-600" />
+    <Link to={href} className="block text-sm hover:underline">{title}</Link>
+    <p className="text-2xl font-bold">{value}</p>
+  </Card>;
+}
+
+export default function NgoDashboard() {
+  const profile = useResource(ngoProfile);
+  const canReceive = Boolean(profile.data?.is_verified && profile.data?.is_active);
+  const loadStock = useCallback(() => canReceive ? inventorySummary() : null, [canReceive]);
+  const loadReceiving = useCallback(() => canReceive ? loadQueues() : null, [canReceive]);
+  const loadReceivingForecast = useCallback(() => canReceive ? loadForecast() : null, [canReceive]);
+  const stock = useResource(loadStock);
+  const queues = useResource(loadReceiving);
+  const forecast = useResource(loadReceivingForecast);
+  return <div className="max-w-6xl space-y-5">
+    <h1 className="text-3xl font-bold">NGO Dashboard</h1>
+    <Card className="space-y-3"><h2 className="flex items-center gap-2 text-lg font-bold"><Building2 size={20} /> Receiving profile</h2>
+      <ResourceState resource={profile}>{data => <>
+        <p>{data.organization_name} · {data.is_verified ? 'Verified' : 'Unverified'}</p>
+        <p>{data.daily_capacity_meals} meals daily capacity · {data.current_beneficiaries} current beneficiaries</p>
+        {canReceive && <Link to="/ngo/capacity" className="text-emerald-600 underline">Capacity and effective demand</Link>}
+      </>}</ResourceState>
+    </Card>
+    {profile.data && !canReceive && <Card>
+      <p className="text-sm">An active, verified NGO profile is required to view incoming allocations, inventory, and forecasts.</p>
+    </Card>}
+    {canReceive && <ResourceState resource={queues}>{([allocations, pending, deliveries, receipts]) => <>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Metric title="Allocation records" value={allocations.pagination.total} href="/ngo/allocations" icon={ClipboardList} />
+        <Metric title="Pending allocation decisions" value={pending.pagination.total} href="/ngo/allocations?status=PENDING" icon={ClipboardList} />
+        <Metric title="Active incoming deliveries" value={deliveries.pagination.total} href="/ngo/deliveries" icon={Truck} />
+        <Metric title="Confirmed receipts" value={receipts.pagination.total} href="/ngo/deliveries?status=CONFIRMED" icon={Package} />
       </div>
-    );
-  }
-
-  return (
-    <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Good morning.</h1>
-          <p className="text-gray-500">Here's what your community needs today.</p>
-        </div>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {stats.map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.1 }}
-          >
-            <Card className="p-4">
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 rounded-lg bg-gray-100 dark:bg-charcoal-medium flex items-center justify-center ${stat.color}`}>
-                  <stat.icon className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold">{stat.value}</div>
-                  <div className="text-xs text-gray-500">{stat.label}</div>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Tabs */}
-      <div className="flex gap-4 border-b border-gray-200 dark:border-charcoal-medium">
-        {['dashboard', 'discover', 'demand'].map(tab => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`pb-4 px-2 font-medium text-sm border-b-2 transition-colors ${activeTab === tab
-                ? 'border-brand-dark text-brand-dark dark:text-brand-fresh'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-          >
-            {tab.charAt(0).toUpperCase() + tab.slice(1)}
-          </button>
-        ))}
-      </div>
-
-      {/* Tab Content */}
-      {activeTab === 'dashboard' && (
-        <Card>
-          <h2 className="text-xl font-bold mb-6">Available Donations</h2>
-          <div className="space-y-4">
-            {donations.map(donation => (
-              <div key={donation.id} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-charcoal-dark rounded-xl">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-brand-fresh/20 rounded-xl flex items-center justify-center">
-                    <Package className="w-6 h-6 text-brand-dark" />
-                  </div>
-                  <div>
-                    <div className="font-semibold">{donation.foodName}</div>
-                    <div className="text-sm text-gray-500">{donation.quantity} • {donation.mealCount} meals</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  {getUrgencyBadge(donation.urgency)}
-                  <div className="text-right">
-                    <div className="text-sm font-medium flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {donation.distance || '2.1 km'}
-                    </div>
-                    <div className="text-xs text-gray-500 flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> Expires in 3h 20m
-                    </div>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button variant="secondary" size="sm">View</Button>
-                    <Button size="sm">Request</Button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      )}
-
-      {activeTab === 'demand' && (
-        <Card className="p-6">
-          <h2 className="text-xl font-bold mb-6">Today's Demand</h2>
-          <div className="space-y-4">
-            {[
-              { name: 'Rice', demand: 'HIGH', amount: '250 kg' },
-              { name: 'Vegetables', demand: 'MEDIUM', amount: '120 kg' },
-              { name: 'Fruits', demand: 'HIGH', amount: '80 kg' },
-              { name: 'Packaged Food', demand: 'LOW', amount: '50 kg' },
-            ].map(item => (
-              <div key={item.name} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-charcoal-dark rounded-xl">
-                <span className="font-medium">{item.name}</span>
-                <div className="flex items-center gap-4">
-                  <span className="text-sm text-gray-500">{item.amount}</span>
-                  <Badge variant={item.demand === 'HIGH' ? 'danger' : item.demand === 'MEDIUM' ? 'warning' : 'success'}>
-                    {item.demand}
-                  </Badge>
-                </div>
-              </div>
-            ))}
-          </div>
-        </Card>
-      )}
-    </div>
-  );
-};
-
-export default NgoDashboard;
+      <Card className="space-y-3"><h2 className="text-lg font-bold">Recent active deliveries</h2>
+        {deliveries.deliveries.length ? <ul className="space-y-2">{deliveries.deliveries.map(task =>
+          <li key={task.id}><Link className="text-emerald-600 underline" to={'/ngo/deliveries/' + task.id}>
+            {readable(task.status)} · {formatIST(task.assigned_at)}
+          </Link></li>)}</ul> : <p>No deliveries in progress.</p>}
+      </Card>
+    </>}</ResourceState>}
+    {canReceive && <div className="grid gap-4 md:grid-cols-2">
+      <Card className="space-y-3"><h2 className="text-lg font-bold">Available inventory</h2>
+        <ResourceState resource={stock}>{data => <p>{data.available_meals} meals · {data.quantity_kg} kg · {data.available_batches} batches</p>}</ResourceState>
+        <Link to="/ngo/inventory" className="text-emerald-600 underline">Manage inventory</Link>
+      </Card>
+      <Card className="space-y-3"><h2 className="text-lg font-bold">Latest recorded forecast</h2>
+        <ResourceState resource={forecast}>{data => {
+          const last = data.predictions[0];
+          return last ? <p>{last.predicted_meal_demand} meals for {last.forecast_date} · {formatIST(last.predicted_at)}</p> : <p>No forecast recorded.</p>;
+        }}</ResourceState>
+        <Link to="/ngo/demand" className="text-emerald-600 underline">Demand history and forecasting</Link>
+      </Card>
+    </div>}
+  </div>;
+}

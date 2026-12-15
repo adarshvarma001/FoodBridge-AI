@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from flask_jwt_extended import create_access_token
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 
 from app import create_app
 from app.extensions import db
@@ -15,6 +15,7 @@ from app.models import (
     Donation,
     DonationItem,
     DonorProfile,
+    Notification,
     User,
 )
 
@@ -48,9 +49,7 @@ def check(name, condition):
 
 
 def find_user(email):
-    return db.session.scalar(
-        select(User).where(User.email == email)
-    )
+    return db.session.scalar(select(User).where(User.email == email))
 
 
 def get_headers(user):
@@ -68,9 +67,7 @@ def get_data(response):
 
 def donation_count(donor_id):
     return db.session.scalar(
-        select(func.count(Donation.id)).where(
-            Donation.donor_id == donor_id
-        )
+        select(func.count(Donation.id)).where(Donation.donor_id == donor_id)
     )
 
 
@@ -78,9 +75,7 @@ def build_payload():
     now = datetime.now(UTC)
 
     return {
-        "pickup_deadline": (
-            now + timedelta(hours=2)
-        ).isoformat(),
+        "pickup_deadline": (now + timedelta(hours=2)).isoformat(),
         "notes": "Verification donation",
         "items": [
             {
@@ -88,12 +83,8 @@ def build_payload():
                 "food_category": "vegetarian",
                 "quantity_kg": 15.0,
                 "meal_count": 50,
-                "prepared_at": (
-                    now - timedelta(hours=1)
-                ).isoformat(),
-                "usable_until": (
-                    now + timedelta(hours=5)
-                ).isoformat(),
+                "prepared_at": (now - timedelta(hours=1)).isoformat(),
+                "usable_until": (now + timedelta(hours=5)).isoformat(),
                 "storage_condition": "insulated",
                 "packaging_type": "covered_container",
             },
@@ -102,12 +93,8 @@ def build_payload():
                 "food_category": "bakery",
                 "quantity_kg": 5.0,
                 "meal_count": 25,
-                "prepared_at": (
-                    now - timedelta(hours=2)
-                ).isoformat(),
-                "usable_until": (
-                    now + timedelta(hours=8)
-                ).isoformat(),
+                "prepared_at": (now - timedelta(hours=2)).isoformat(),
+                "usable_until": (now + timedelta(hours=8)).isoformat(),
                 "storage_condition": "ambient",
                 "packaging_type": "sealed",
             },
@@ -118,14 +105,12 @@ def build_payload():
 def main():
 
     with app.app_context():
-
         client = app.test_client()
 
         donor_id = None
         address_id = None
 
         try:
-
             # 1. Account setup
 
             print("\n1. ACCOUNT SETUP")
@@ -153,9 +138,7 @@ def main():
             user = find_user(EMAIL)
 
             donor = db.session.scalar(
-                select(DonorProfile).where(
-                    DonorProfile.user_id == user.id
-                )
+                select(DonorProfile).where(DonorProfile.user_id == user.id)
             )
 
             donor_id = donor.id
@@ -196,11 +179,7 @@ def main():
                 response.status_code == 409,
             )
 
-            city = db.session.scalar(
-                select(City).where(
-                    City.name == "Hyderabad"
-                )
-            )
+            city = db.session.scalar(select(City).where(City.name == "Hyderabad"))
 
             if city is None:
                 raise RuntimeError("Hyderabad city not found.")
@@ -309,10 +288,7 @@ def main():
 
             check(
                 "Food item IDs generated",
-                all(
-                    item.get("id")
-                    for item in data.get("items", [])
-                ),
+                all(item.get("id") for item in data.get("items", [])),
             )
 
             check(
@@ -328,9 +304,7 @@ def main():
             print("\n4. DATABASE PERSISTENCE")
 
             stored = db.session.scalar(
-                select(Donation).where(
-                    Donation.donor_id == donor_id
-                )
+                select(Donation).where(Donation.donor_id == donor_id)
             )
 
             check(
@@ -340,23 +314,18 @@ def main():
 
             check(
                 "Donation items persisted",
-                stored is not None
-                and len(stored.items) == 2,
+                stored is not None and len(stored.items) == 2,
             )
 
             check(
                 "Database donation status correct",
-                stored is not None
-                and stored.status == "CREATED",
+                stored is not None and stored.status == "CREATED",
             )
 
             check(
                 "Database total meals correct",
                 stored is not None
-                and sum(
-                    item.meal_count
-                    for item in stored.items
-                ) == 75,
+                and sum(item.meal_count for item in stored.items) == 75,
             )
 
             # 5. Single item donation
@@ -418,10 +387,7 @@ def main():
             reject("Empty item list rejected", invalid)
 
             invalid = build_payload()
-            invalid["items"] = [
-                deepcopy(invalid["items"][0])
-                for _ in range(51)
-            ]
+            invalid["items"] = [deepcopy(invalid["items"][0]) for _ in range(51)]
             reject("Excessive item count rejected", invalid)
 
             item_cases = [
@@ -478,7 +444,6 @@ def main():
             ]
 
             for name, field, value in item_cases:
-
                 invalid = build_payload()
                 invalid["items"][0][field] = value
 
@@ -503,54 +468,39 @@ def main():
             now = datetime.now(UTC)
 
             invalid = build_payload()
-            invalid["pickup_deadline"] = (
-                now - timedelta(hours=1)
-            ).isoformat()
+            invalid["pickup_deadline"] = (now - timedelta(hours=1)).isoformat()
 
             reject("Past pickup deadline rejected", invalid)
 
             invalid = build_payload()
-            invalid["items"][0]["prepared_at"] = (
-                now + timedelta(hours=1)
-            ).isoformat()
+            invalid["items"][0]["prepared_at"] = (now + timedelta(hours=1)).isoformat()
 
             reject("Future preparation rejected", invalid)
 
             invalid = build_payload()
-            invalid["items"][0]["prepared_at"] = (
-                now - timedelta(hours=4)
-            ).isoformat()
-            invalid["items"][0]["usable_until"] = (
-                now - timedelta(hours=1)
-            ).isoformat()
+            invalid["items"][0]["prepared_at"] = (now - timedelta(hours=4)).isoformat()
+            invalid["items"][0]["usable_until"] = (now - timedelta(hours=1)).isoformat()
 
             reject("Expired food rejected", invalid)
 
             invalid = build_payload()
-            invalid["items"][0]["usable_until"] = (
-                now - timedelta(hours=3)
-            ).isoformat()
+            invalid["items"][0]["usable_until"] = (now - timedelta(hours=3)).isoformat()
 
             reject("Expiry before preparation rejected", invalid)
 
             invalid = build_payload()
-            invalid["items"][0]["usable_until"] = (
-                now + timedelta(hours=1)
-            ).isoformat()
+            invalid["items"][0]["usable_until"] = (now + timedelta(hours=1)).isoformat()
 
             reject("Expiry before pickup rejected", invalid)
 
             invalid = build_payload()
-            invalid["items"][0]["usable_until"] = (
-                invalid["pickup_deadline"]
-            )
+            invalid["items"][0]["usable_until"] = invalid["pickup_deadline"]
 
             reject("Expiry equal to pickup rejected", invalid)
 
             invalid = build_payload()
             invalid["pickup_deadline"] = (
-                now.replace(tzinfo=None)
-                + timedelta(hours=2)
+                now.replace(tzinfo=None) + timedelta(hours=2)
             ).isoformat()
 
             reject("Timezone-free timestamp rejected", invalid)
@@ -568,7 +518,6 @@ def main():
             ]
 
             for field, value in protected_fields:
-
                 invalid = build_payload()
                 invalid[field] = value
 
@@ -593,13 +542,10 @@ def main():
             }
 
             for role, email in demo_accounts.items():
-
                 account = find_user(email)
 
                 if account is None:
-                    raise RuntimeError(
-                        f"Demo {role} account not found."
-                    )
+                    raise RuntimeError(f"Demo {role} account not found.")
 
                 response = client.post(
                     DONATION_URL,
@@ -654,7 +600,6 @@ def main():
             )
 
         finally:
-
             # 11. Cleanup
 
             print("\n11. CLEANUP")
@@ -664,24 +609,18 @@ def main():
             user = find_user(EMAIL)
 
             if user is not None:
-
                 donor = db.session.scalar(
-                    select(DonorProfile).where(
-                        DonorProfile.user_id == user.id
-                    )
+                    select(DonorProfile).where(DonorProfile.user_id == user.id)
                 )
 
                 if donor is not None:
-
                     donor_id = donor.id
 
                     if donor.address_id is not None:
                         address_id = donor.address_id
 
                     donations = db.session.scalars(
-                        select(Donation).where(
-                            Donation.donor_id == donor_id
-                        )
+                        select(Donation).where(Donation.donor_id == donor_id)
                     ).all()
 
                     for donation in donations:
@@ -692,11 +631,13 @@ def main():
                     db.session.delete(donor)
                     db.session.flush()
 
+                db.session.execute(
+                    delete(Notification).where(Notification.user_id == user.id)
+                )
                 db.session.delete(user)
                 db.session.flush()
 
             if address_id is not None:
-
                 address = db.session.get(
                     Address,
                     address_id,
@@ -709,8 +650,7 @@ def main():
 
             check(
                 "Temporary donations removed",
-                donor_id is None
-                or donation_count(donor_id) == 0,
+                donor_id is None or donation_count(donor_id) == 0,
             )
 
             check(
@@ -720,8 +660,7 @@ def main():
 
             check(
                 "Temporary address removed",
-                address_id is None
-                or db.session.get(Address, address_id) is None,
+                address_id is None or db.session.get(Address, address_id) is None,
             )
 
     print("\n" + "=" * 50)

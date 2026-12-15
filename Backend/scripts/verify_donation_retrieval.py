@@ -3,7 +3,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app.extensions import db
 from app.models import (
@@ -11,6 +11,7 @@ from app.models import (
     City,
     Donation,
     DonorProfile,
+    Notification,
 )
 from scripts.verify_donation_creation import (
     app,
@@ -64,9 +65,7 @@ def create_donor(client, name, admin_headers):
     user = find_user(email)
     headers = get_headers(user)
 
-    city = db.session.scalar(
-        select(City).where(City.name == "Hyderabad")
-    )
+    city = db.session.scalar(select(City).where(City.name == "Hyderabad"))
 
     response = client.post(
         f"{BASE_URL}/locations/addresses",
@@ -84,9 +83,7 @@ def create_donor(client, name, admin_headers):
         raise RuntimeError(response.get_json())
 
     donor = db.session.scalar(
-        select(DonorProfile).where(
-            DonorProfile.user_id == user.id
-        )
+        select(DonorProfile).where(DonorProfile.user_id == user.id)
     )
 
     temporary_addresses.append(donor.address_id)
@@ -123,11 +120,9 @@ def create_test_donation(client, headers, notes):
 def main():
 
     with app.app_context():
-
         client = app.test_client()
 
         try:
-
             # 1. Account setup
 
             print("\n1. ACCOUNT SETUP")
@@ -216,23 +211,15 @@ def main():
             now = datetime.now(UTC)
 
             records = db.session.scalars(
-                select(Donation).where(
-                    Donation.donor_id == donor_a.id
-                )
+                select(Donation).where(Donation.donor_id == donor_a.id)
             ).all()
 
-            record_map = {
-                str(record.id): record
-                for record in records
-            }
+            record_map = {str(record.id): record for record in records}
 
             for index, donation in enumerate(donations_a):
-
                 record = record_map[donation["id"]]
 
-                record.created_at = (
-                    now - timedelta(minutes=10 - index)
-                )
+                record.created_at = now - timedelta(minutes=10 - index)
 
                 if index < 3:
                     record.status = "CREATED"
@@ -283,34 +270,22 @@ def main():
 
             check(
                 "Only owned donations returned",
-                all(
-                    record["donor_id"] == str(donor_a.id)
-                    for record in records
-                ),
+                all(record["donor_id"] == str(donor_a.id) for record in records),
             )
 
             check(
                 "Food items included in listing",
-                all(
-                    len(record["items"]) == 2
-                    for record in records
-                ),
+                all(len(record["items"]) == 2 for record in records),
             )
 
             check(
                 "Pickup addresses included",
-                all(
-                    record["pickup_address"] is not None
-                    for record in records
-                ),
+                all(record["pickup_address"] is not None for record in records),
             )
 
             check(
                 "Calculated meal totals included",
-                all(
-                    record["total_meals"] == 75
-                    for record in records
-                ),
+                all(record["total_meals"] == 75 for record in records),
             )
 
             # 5. Individual donation retrieval
@@ -371,7 +346,6 @@ def main():
                 ("COMPLETED", 1),
                 ("EXPIRED", 0),
             ]:
-
                 response = client.get(
                     DONATION_URL,
                     headers=headers_a,
@@ -385,16 +359,12 @@ def main():
                     f"{status} filter returns correct count",
                     response.status_code == 200
                     and len(records) == expected_count
-                    and data.get("pagination", {}).get("total")
-                    == expected_count,
+                    and data.get("pagination", {}).get("total") == expected_count,
                 )
 
                 check(
                     f"{status} filter returns correct statuses",
-                    all(
-                        record["status"] == status
-                        for record in records
-                    ),
+                    all(record["status"] == status for record in records),
                 )
 
             # 7. Sorting
@@ -402,7 +372,6 @@ def main():
             print("\n7. SORTING")
 
             for order in ("asc", "desc"):
-
                 response = client.get(
                     DONATION_URL,
                     headers=headers_a,
@@ -411,23 +380,16 @@ def main():
 
                 data = get_data(response)
 
-                actual_ids = [
-                    record["id"]
-                    for record in data.get("donations", [])
-                ]
+                actual_ids = [record["id"] for record in data.get("donations", [])]
 
-                expected_ids = [
-                    record["id"]
-                    for record in donations_a
-                ]
+                expected_ids = [record["id"] for record in donations_a]
 
                 if order == "desc":
                     expected_ids.reverse()
 
                 check(
                     f"{order} sorting correct",
-                    response.status_code == 200
-                    and actual_ids == expected_ids,
+                    response.status_code == 200 and actual_ids == expected_ids,
                 )
 
             # 8. Pagination
@@ -442,7 +404,6 @@ def main():
                 (3, 1),
                 (4, 0),
             ]:
-
                 response = client.get(
                     DONATION_URL,
                     headers=headers_a,
@@ -458,8 +419,7 @@ def main():
 
                 check(
                     f"Page {page} returns correct records",
-                    response.status_code == 200
-                    and len(records) == expected_count,
+                    response.status_code == 200 and len(records) == expected_count,
                 )
 
                 check(
@@ -470,9 +430,7 @@ def main():
                     and pagination.get("per_page") == 2,
                 )
 
-                page_ids.extend(
-                    record["id"] for record in records
-                )
+                page_ids.extend(record["id"] for record in records)
 
             check(
                 "No duplicate records across pages",
@@ -481,11 +439,7 @@ def main():
 
             check(
                 "All donations retrieved across pages",
-                set(page_ids)
-                == {
-                    record["id"]
-                    for record in donations_a
-                },
+                set(page_ids) == {record["id"] for record in donations_a},
             )
 
             response = client.get(
@@ -520,8 +474,7 @@ def main():
 
             check(
                 "Donor B sees only two donations",
-                response.status_code == 200
-                and len(data.get("donations", [])) == 2,
+                response.status_code == 200 and len(data.get("donations", [])) == 2,
             )
 
             check(
@@ -590,7 +543,6 @@ def main():
             ]
 
             for name, query in invalid_queries:
-
                 response = client.get(
                     DONATION_URL,
                     headers=headers_a,
@@ -613,7 +565,6 @@ def main():
             }
 
             for role, email in demo_accounts.items():
-
                 account = find_user(email)
                 headers = get_headers(account)
 
@@ -644,9 +595,7 @@ def main():
                 response.status_code == 401,
             )
 
-            response = client.get(
-                f"{DONATION_URL}/{donation_id}"
-            )
+            response = client.get(f"{DONATION_URL}/{donation_id}")
 
             check(
                 "Unauthenticated details rejected",
@@ -690,7 +639,6 @@ def main():
             )
 
         finally:
-
             # 13. Cleanup
 
             print("\n13. CLEANUP")
@@ -698,29 +646,21 @@ def main():
             db.session.rollback()
 
             for email in temporary_emails:
-
                 user = find_user(email)
 
                 if user is None:
                     continue
 
                 donor = db.session.scalar(
-                    select(DonorProfile).where(
-                        DonorProfile.user_id == user.id
-                    )
+                    select(DonorProfile).where(DonorProfile.user_id == user.id)
                 )
 
                 if donor is not None:
-
                     if donor.address_id is not None:
-                        temporary_addresses.append(
-                            donor.address_id
-                        )
+                        temporary_addresses.append(donor.address_id)
 
                     donations = db.session.scalars(
-                        select(Donation).where(
-                            Donation.donor_id == donor.id
-                        )
+                        select(Donation).where(Donation.donor_id == donor.id)
                     ).all()
 
                     for donation in donations:
@@ -731,11 +671,13 @@ def main():
                     db.session.delete(donor)
                     db.session.flush()
 
+                db.session.execute(
+                    delete(Notification).where(Notification.user_id == user.id)
+                )
                 db.session.delete(user)
                 db.session.flush()
 
             for address_id in set(temporary_addresses):
-
                 address = db.session.get(Address, address_id)
 
                 if address is not None:
@@ -745,10 +687,7 @@ def main():
 
             check(
                 "Temporary donor accounts removed",
-                all(
-                    find_user(email) is None
-                    for email in temporary_emails
-                ),
+                all(find_user(email) is None for email in temporary_emails),
             )
 
             check(

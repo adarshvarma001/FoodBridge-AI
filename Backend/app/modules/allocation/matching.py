@@ -675,3 +675,125 @@ def discover_scored_candidates(
         context,
         radius_km=radius_km,
     )
+
+
+def rank_scored_candidates(context: dict) -> dict:
+    """Rank potential allocations without changing the scored context."""
+
+    candidates = sorted(
+        context["candidates"],
+        key=lambda candidate: (
+            -candidate["matching_score"],
+            candidate["distance_km"],
+            candidate["ngo_id"],
+        ),
+    )
+
+    ranked_candidates = [
+        {**candidate, "rank": rank}
+        for rank, candidate in enumerate(candidates, start=1)
+    ]
+
+    return {
+        **context,
+        "eligible_candidate_count": len(candidates),
+        "ranked_candidate_count": len(ranked_candidates),
+        "candidates": ranked_candidates,
+    }
+
+
+def discover_ranked_candidates(
+    donation_id: UUID,
+    *,
+    radius_km: float = DEFAULT_SEARCH_RADIUS_KM,
+    candidate_limit: int = DEFAULT_CANDIDATE_LIMIT,
+) -> dict:
+    """Discover and rank NGOs while retaining the internal donation object."""
+
+    context = discover_scored_candidates(
+        donation_id,
+        radius_km=radius_km,
+        candidate_limit=candidate_limit,
+    )
+
+    return rank_scored_candidates(context)
+
+
+def build_matching_response(context: dict) -> dict:
+    """Serialize a ranked context without exposing the donation ORM object."""
+
+    donation = context["donation"]
+    prediction = context["urgency_prediction"]
+    summary = prediction["summary"]
+    candidates = [dict(candidate) for candidate in context["candidates"]]
+
+    best_candidate = None
+
+    if candidates:
+        best = candidates[0]
+        best_candidate = {
+            "ngo_id": best["ngo_id"],
+            "organization_name": best["organization_name"],
+            "rank": best["rank"],
+            "distance_km": best["distance_km"],
+            "matching_score": best["matching_score"],
+            "allocatable_meals": best["allocatable_meals"],
+        }
+
+    total_quantity = sum(
+        (item.quantity_kg for item in donation.items),
+        Decimal("0.00"),
+    )
+
+    return {
+        "donation": {
+            "id": str(donation.id),
+            "status": donation.status,
+            "pickup_deadline": donation.pickup_deadline.isoformat(),
+            "total_items": len(donation.items),
+            "total_meals": sum(item.meal_count for item in donation.items),
+            "total_quantity_kg": float(total_quantity),
+        },
+        "urgency": {
+            "eligibility_status": summary["eligibility_status"],
+            "urgency_level": summary["urgency_level"],
+            "model_version": prediction["model_version"],
+            "predicted_at": prediction["predicted_at"],
+        },
+        "matching_algorithm": context["matching_algorithm"],
+        "matching_weights": dict(context["matching_weights"]),
+        "search_radius_km": context["search_radius_km"],
+        "candidate_limit": context["candidate_limit"],
+        "demand_evaluated_at": context["demand_evaluated_at"],
+        "discovered_candidate_count": context["discovered_candidate_count"],
+        "compatible_candidate_count": context["compatible_candidate_count"],
+        "incompatible_candidate_count": context["incompatible_candidate_count"],
+        "demand_excluded_candidate_count": context["demand_excluded_candidate_count"],
+        "eligible_candidate_count": context["eligible_candidate_count"],
+        "ranked_candidate_count": context["ranked_candidate_count"],
+        "candidates": candidates,
+        "best_candidate": best_candidate,
+        "incompatible_candidates": [
+            dict(candidate) for candidate in context["incompatible_candidates"]
+        ],
+        "demand_excluded_candidates": [
+            dict(candidate) for candidate in context["demand_excluded_candidates"]
+        ],
+    }
+
+
+def match_donation(
+    donation_id: UUID,
+    *,
+    radius_km: float = DEFAULT_SEARCH_RADIUS_KM,
+    candidate_limit: int = DEFAULT_CANDIDATE_LIMIT,
+) -> dict:
+    """Return ranked potential allocations without reserving or persisting them."""
+
+    context = discover_ranked_candidates(
+        donation_id,
+        radius_km=radius_km,
+        candidate_limit=candidate_limit,
+    )
+
+    return build_matching_response(context)

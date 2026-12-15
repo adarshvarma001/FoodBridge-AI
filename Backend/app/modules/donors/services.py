@@ -9,12 +9,15 @@ from app.modules.auth.services import serialize_user
 from app.modules.locations.services import serialize_address
 
 
-def get_donor_profile(user: User) -> DonorProfile:
+def get_donor_profile(user: User, *, for_update: bool = False) -> DonorProfile:
     """Retrieve the authenticated user's donor profile."""
 
-    profile = db.session.scalar(
-        select(DonorProfile).where(DonorProfile.user_id == user.id)
-    )
+    statement = select(DonorProfile).where(DonorProfile.user_id == user.id)
+    if for_update:
+        statement = statement.with_for_update().execution_options(
+            populate_existing=True
+        )
+    profile = db.session.scalar(statement)
 
     if profile is None:
         raise NotFoundError("Donor profile not found.")

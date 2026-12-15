@@ -26,10 +26,17 @@ OPERATIONAL_FIELDS = (
 )
 
 
-def get_ngo_profile(user: User) -> NGOProfile:
+def get_ngo_profile(user: User, *, for_update: bool = False) -> NGOProfile:
     """Retrieve the authenticated user's NGO profile."""
 
-    profile = db.session.scalar(select(NGOProfile).where(NGOProfile.user_id == user.id))
+    statement = (
+        select(NGOProfile)
+        .where(NGOProfile.user_id == user.id)
+        .execution_options(populate_existing=True)
+    )
+    if for_update:
+        statement = statement.with_for_update()
+    profile = db.session.scalar(statement)
 
     if profile is None:
         raise NotFoundError("NGO profile not found.")
@@ -84,7 +91,17 @@ def update_ngo_profile(
 ) -> dict:
     """Update the authenticated NGO's profile."""
 
-    profile = get_ngo_profile(user)
+    profile = get_ngo_profile(user, for_update=True)
+    if "daily_capacity_meals" in data:
+        from app.modules.allocation.services import ensure_reservation_capacity
+
+        try:
+            ensure_reservation_capacity(
+                profile, new_capacity=data["daily_capacity_meals"]
+            )
+        except Exception:
+            db.session.rollback()
+            raise
 
     # Check registration number uniqueness.
 

@@ -75,3 +75,8 @@ coverage.xml
 
 # Local API verification log
 /Backend/demand_api_verification.txt
+
+# Private local handover and database exports
+/STAGE10_HANDOVER.md
+*.dump
+*.sql.gz

@@ -9,7 +9,7 @@ The FoodBridge AI frontend follows a modular, role-based architecture with clear
 2. **Composition Over Inheritance**: UI built from reusable, composable components
 3. **Context-Driven State**: Global state managed via React Context API
 4. **Route-Guarded Navigation**: Protected routes enforce role-based access
-5. **Mock-First Development**: Services simulate API interactions for demo purposes
+5. **Flask-backed operations**. All four role portals and the shared notification inbox use the API.
 
 ## Layered Architecture
 
@@ -19,13 +19,15 @@ The FoodBridge AI frontend follows a modular, role-based architecture with clear
 - **Components**: Reusable UI primitives (`src/components/ui/`) and shared components (`src/components/common/`)
 
 ### State Management Layer
-- **AuthContext**: Manages user authentication state, login/logout/register functions
-- **AppContext**: Manages application-wide state (theme, notifications, command palette)
-- **Local Storage**: Persistence layer for user data and theme preferences
+- **AuthContext**: Manages authenticated identity, session restoration, sign-in and logout
+- **AppContext** manages theme and command palette state.
+- **NotificationContext** handles personal unread counts and read actions for the authenticated dashboard.
+- **Browser storage** keeps the theme in localStorage and the refresh token in tab-scoped sessionStorage.
 
 ### Service Layer
-- **Mock Services**: Simulate API endpoints in `src/services/mockServices.js`
-- **Data Layer**: Mock data stores in `src/data/mock/index.js`
+- **Donor Service**: Uses the shared Axios client for donations, urgency, processing, allocations, and delivery reads
+- **Operations Service**: Uses the shared Axios client for NGO demand, inventory, allocations, volunteer availability, dispatch, and deliveries
+- **Admin and notification services** use the same Axios client and backend authorization.
 
 ### Routing Layer
 - **AppRoutes.jsx**: Central route definition with protection logic
@@ -81,23 +83,22 @@ Application
 
 ### AuthContext
 Manages:
-- Current user object (from localStorage or null)
-- Authentication loading states
-- Login, register, logout, updateProfile methods
-- Derived values: `isAuthenticated`, `user.role`
+- Server-returned identity and restoration state
+- Login and local logout
+- Public registration through the auth service
 
 ### AppContext
 Manages:
 - Theme preference (light/dark/system)
-- Notification list with read/unread states
 - Command palette open/closed state
 - Theme persistence to localStorage
 - System preference detection via `window.matchMedia`
 
 ### Local Storage Patterns
-- User data: `'auth_user'` key
+- Legacy mock identity is removed at startup.
 - Theme preference: `'theme'` key
-- Mock service data: Namespaced keys (`fb_donations`, `fb_ngos`, `fb_volunteers`)
+- Operational records load from Flask. Browser storage preserves the theme and session data.
+- A tab-scoped pending workflow marker lets a donation page check Flask's persisted state after an interrupted processing request.
 
 ## Routing Architecture
 
@@ -126,26 +127,32 @@ Public Routes:
 Protected Role Routes:
 Donor:
 - "/donor/dashboard" -> DonorDashboard
-- "/donor/donations" -> CreateDonation
-- "/donor/urgency" -> DonorDashboard (alias)
+- "/donor/donations" -> DonationHistory
+- "/donor/donations/new" -> CreateDonation
+- "/donor/donations/:id" -> DonationDetail
+- "/donor/donations/:id/edit" -> CreateDonation
 - "/donor/analytics" -> DonorDashboard (alias)
 
 NGO:
 - "/ngo/dashboard" -> NgoDashboard
-- "/ngo/discover" -> NgoDashboard (alias)
-- "/ngo/demand" -> NgoDashboard (alias)
-- "/ngo/capacity" -> NgoDashboard (alias)
+- "/ngo/allocations" -> NgoAllocations
+- "/ngo/demand" -> NgoDemand
+- "/ngo/capacity" -> NgoCapacity
+- "/ngo/inventory" -> NgoInventory
+- "/ngo/deliveries" -> DeliveryPortal
 
 Volunteer:
 - "/volunteer/dashboard" -> VolunteerDashboard
-- "/volunteer/tasks" -> VolunteerDashboard (alias)
-- "/volunteer/route" -> VolunteerDashboard (alias)
+- "/volunteer/tasks" and "/volunteer/route" -> DeliveryPortal
 
-Agent Center (All Roles):
-- "/agents" -> AgentCenter
+Shared authenticated pages:
+- "/account" -> AccountSettings
+- "/notifications" and "/notifications/:id" -> NotificationInbox
+- "/agents" and "/agents/:id" -> AgentCenter (donor/admin execution history)
 
 Admin:
 - "/admin/dashboard" -> AdminDashboard
+- Remaining admin routes are listed in routes.md.
 
 Fallback:
 - "*" -> NotFound
@@ -184,23 +191,23 @@ Fallback:
 1. User interacts with UI component
 2. Component state updated via React hooks (useState, useReducer)
 3. Side effects triggered via useEffect (data fetching, subscriptions)
-4. Service methods called to simulate API interactions
-5. Mock services update localStorage and return simulated responses
+4. Service methods send requests to Flask through the shared Axios client.
+5. The shared API client sends authorized operations to Flask and normalizes validation errors
 6. Component state updated with new data
 7. UI re-renders with updated information
 
 ### Service Interaction Pattern
-- All service methods return Promises with simulated network delays
+- Services use the shared Axios client for Flask requests.
 - Consistent error handling patterns (try/catch in components)
 - Loading states managed locally in components
 - Success states trigger navigation or UI updates
-- Data mutations persist to localStorage for demo persistence
+- Operational mutations persist in PostgreSQL. The delivery UI refreshes the stored task and events after each mutation attempt.
 
-### Real-time Simulation
-- Notifications added via AppContext for simulated real-time updates
+### Data Refresh
+- The notification bell polls the personal unread count once per minute while the dashboard tab is visible. Read actions refresh the count and current results.
 - Dashboard components refresh data on mount/useEffect
-- Agent status updates simulated through mock data
-- No actual WebSocket or real-time backend integration
+- Agent Center shows recorded actions, statuses, durations, and available token usage from the scoped execution endpoints.
+- Donation processing has a 100-second request timeout and checks persisted donation, allocation, and execution state after an ambiguous result.
 
 ## Performance Considerations
 
@@ -211,14 +218,14 @@ Fallback:
 
 ### Asset Optimization
 - Images optimized and served via Vite
-- Video asset (hero-video.mp4) large but essential for hero section
+- The hero uses a decorative local MP4 with an existing dark fallback. See the [media provenance and release checks](../../Documentation/RELEASE_VERIFICATION.md#release-media-remediation).
 - Icons sourced from Lucide React (tree-shakable)
 - Fonts loaded via Google Fonts with preconnect hints
 
 ### Rendering Optimization
 - React 18 concurrent rendering features not explicitly utilized
 - Memoization not extensively applied (components relatively small)
-- Virtual scrolling not implemented (data sets small in demo)
+- Directory, execution history, and notification lists use server pagination.
 - Efficient re-renders through proper state localization
 
 ### Bundle Analysis
@@ -229,21 +236,20 @@ Fallback:
 ## Security Considerations
 
 ### Authentication Security
-- Client-side only authentication (no actual JWT or OAuth)
-- Passwords handled in plaintext in mock services
-- No actual API endpoint protection
-- Role-based access control enforced client-side only
+- The shared Axios client uses `VITE_API_BASE_URL`, defaults to `http://127.0.0.1:5000/api/v1`, and times out after 10 seconds.
+- Access tokens live in memory. A refresh JWT in tab-scoped sessionStorage enables reload restoration and is readable by JavaScript running on the frontend origin. XSS can expose it.
+- Local logout clears browser session state. Issued JWTs remain valid until expiry under the current backend contract.
+- Submitted passwords are sent to Flask for authentication or registration and are kept out of application storage.
+- Frontend role guards supplement Flask authorization on each protected API request.
 
 ### Data Security
-- Mock data stored in localStorage
+- Flask scopes each notification query and read action to the signed-in recipient. In-flight notification responses are bound to their originating session.
 - No sensitive data encryption
-- No actual PII handling in demo
 - XSS prevention through React's automatic escaping
 
 ### Dependency Security
 - npm audit not performed in this environment
 - Dependencies appear to be recent versions
-- No known critical vulnerabilities reported in used packages
 
 ## Accessibility Implementation
 
@@ -260,7 +266,7 @@ Fallback:
 - Focus management in modals and dialogs
 
 ### Visual Accessibility
-- Color contrast ratios meeting WCAG AA standards
+- Contrast-friendly palettes are used. Formal accessibility conformance remains unverified.
 - Focus rings visible on interactive elements
 - Scalable units (rem, em) used throughout
 - Responsive design for various viewport sizes

@@ -28,6 +28,7 @@ from app.modules.donations.lifecycle import (
 from app.modules.donations.schemas import CreateDonationSchema
 from app.modules.donors.services import get_donor_profile
 from app.modules.locations.services import serialize_address
+from app.modules.notifications.donation_events import transition_with_notification
 
 
 def serialize_donation_item(item: DonationItem) -> dict:
@@ -89,7 +90,10 @@ def create_donation(
 ) -> dict:
     """Create a donation with multiple food items."""
 
-    donor = get_donor_profile(user)
+    donor = get_donor_profile(user, for_update=True)
+    account = db.session.get(User, user.id, populate_existing=True)
+    if account is None or not account.is_active:
+        raise ForbiddenError("An active donor account is required.")
 
     if not donor.is_verified:
         raise ForbiddenError(
@@ -403,7 +407,7 @@ def expire_pending_donations() -> dict:
             ):
                 continue
 
-            transition_donation(
+            transition_with_notification(
                 donation,
                 DonationStatus.EXPIRED,
             )

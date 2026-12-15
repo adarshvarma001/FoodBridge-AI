@@ -3,7 +3,7 @@
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app.extensions import db
 from app.models import (
@@ -12,6 +12,7 @@ from app.models import (
     DonationItem,
     DonationStatus,
     DonorProfile,
+    Notification,
 )
 from scripts.verify_donation_creation import (
     app,
@@ -64,7 +65,6 @@ def set_status(donation_id, status):
 def main():
 
     with app.app_context():
-
         client = app.test_client()
 
         temporary_emails.clear()
@@ -73,7 +73,6 @@ def main():
         donation_ids = []
 
         try:
-
             # 1. Account setup
 
             print("\n1. ACCOUNT SETUP")
@@ -110,10 +109,7 @@ def main():
             url = f"{DONATION_URL}/{donation_id}"
             cancel_url = f"{url}/cancel"
 
-            original_item_ids = {
-                item["id"]
-                for item in donation["items"]
-            }
+            original_item_ids = {item["id"] for item in donation["items"]}
 
             check(
                 "Temporary donation created",
@@ -127,9 +123,7 @@ def main():
             response = client.patch(
                 url,
                 headers=headers_a,
-                json={
-                    "notes": "Updated pickup instructions"
-                },
+                json={"notes": "Updated pickup instructions"},
             )
 
             data = get_data(response)
@@ -141,8 +135,7 @@ def main():
 
             check(
                 "Updated notes returned",
-                data.get("notes")
-                == "Updated pickup instructions",
+                data.get("notes") == "Updated pickup instructions",
             )
 
             check(
@@ -157,11 +150,7 @@ def main():
 
             check(
                 "Existing food items preserved",
-                {
-                    item["id"]
-                    for item in data.get("items", [])
-                }
-                == original_item_ids,
+                {item["id"] for item in data.get("items", [])} == original_item_ids,
             )
 
             check(
@@ -174,17 +163,12 @@ def main():
                 data.get("total_meals") == 75,
             )
 
-            new_deadline = (
-                datetime.now(UTC)
-                + timedelta(hours=3)
-            )
+            new_deadline = datetime.now(UTC) + timedelta(hours=3)
 
             response = client.patch(
                 url,
                 headers=headers_a,
-                json={
-                    "pickup_deadline": new_deadline.isoformat()
-                },
+                json={"pickup_deadline": new_deadline.isoformat()},
             )
 
             data = get_data(response)
@@ -197,9 +181,7 @@ def main():
             check(
                 "Updated pickup deadline correct",
                 response.status_code == 200
-                and datetime.fromisoformat(
-                    data["pickup_deadline"]
-                ) == new_deadline,
+                and datetime.fromisoformat(data["pickup_deadline"]) == new_deadline,
             )
 
             response = client.patch(
@@ -210,8 +192,7 @@ def main():
 
             check(
                 "Optional notes can be cleared",
-                response.status_code == 200
-                and get_data(response).get("notes") is None,
+                response.status_code == 200 and get_data(response).get("notes") is None,
             )
 
             # 3. Food item replacement
@@ -254,15 +235,13 @@ def main():
             check(
                 "Replacement item receives new ID",
                 len(data.get("items", [])) == 1
-                and data["items"][0]["id"]
-                not in original_item_ids,
+                and data["items"][0]["id"] not in original_item_ids,
             )
 
             check(
                 "Old food items removed from database",
                 all(
-                    db.session.get(DonationItem, UUID(str(item_id)))
-                    is None
+                    db.session.get(DonationItem, UUID(str(item_id))) is None
                     for item_id in original_item_ids
                 ),
             )
@@ -337,26 +316,18 @@ def main():
                 ),
                 (
                     "Past pickup deadline",
-                    {
-                        "pickup_deadline": (
-                            now - timedelta(hours=1)
-                        ).isoformat()
-                    },
+                    {"pickup_deadline": (now - timedelta(hours=1)).isoformat()},
                 ),
                 (
                     "Pickup deadline after food expiry",
-                    {
-                        "pickup_deadline": (
-                            now + timedelta(days=1)
-                        ).isoformat()
-                    },
+                    {"pickup_deadline": (now + timedelta(days=1)).isoformat()},
                 ),
                 (
                     "Timezone-free deadline",
                     {
-                        "pickup_deadline": (
-                            now + timedelta(hours=1)
-                        ).replace(tzinfo=None).isoformat()
+                        "pickup_deadline": (now + timedelta(hours=1))
+                        .replace(tzinfo=None)
+                        .isoformat()
                     },
                 ),
             ]
@@ -372,7 +343,6 @@ def main():
             )
 
             for name, payload in invalid_cases:
-
                 response = client.patch(
                     url,
                     headers=headers_a,
@@ -391,8 +361,7 @@ def main():
 
             check(
                 "Rejected updates leave donation unchanged",
-                response.status_code == 200
-                and get_data(response) == baseline,
+                response.status_code == 200 and get_data(response) == baseline,
             )
 
             # 6. Ownership isolation
@@ -448,7 +417,6 @@ def main():
             print("\n7. UPDATE STATUS RESTRICTIONS")
 
             for status in DonationStatus:
-
                 if status == DonationStatus.CREATED:
                     continue
 
@@ -478,10 +446,7 @@ def main():
 
             original_deadline = record.pickup_deadline
 
-            record.pickup_deadline = (
-                datetime.now(UTC)
-                - timedelta(minutes=1)
-            )
+            record.pickup_deadline = datetime.now(UTC) - timedelta(minutes=1)
 
             db.session.commit()
 
@@ -535,8 +500,7 @@ def main():
             check(
                 "Unverified donor can cancel own donation",
                 response.status_code == 200
-                and get_data(response).get("status")
-                == "CANCELLED",
+                and get_data(response).get("status") == "CANCELLED",
             )
 
             response = client.patch(
@@ -562,7 +526,6 @@ def main():
             }
 
             for status in DonationStatus:
-
                 set_status(
                     donation_id,
                     status.value,
@@ -574,16 +537,13 @@ def main():
                 )
 
                 if status.value in allowed_statuses:
-
                     check(
                         f"{status.value} cancellation allowed",
                         response.status_code == 200
-                        and get_data(response).get("status")
-                        == "CANCELLED",
+                        and get_data(response).get("status") == "CANCELLED",
                     )
 
                 else:
-
                     check(
                         f"{status.value} cancellation rejected",
                         response.status_code == 409,
@@ -630,8 +590,7 @@ def main():
             check(
                 "Cancelled donation remains accessible",
                 response.status_code == 200
-                and get_data(response).get("status")
-                == "CANCELLED",
+                and get_data(response).get("status") == "CANCELLED",
             )
 
             response = client.get(
@@ -645,9 +604,7 @@ def main():
                 response.status_code == 200
                 and any(
                     item["id"] == donation_id
-                    for item in get_data(response).get(
-                        "donations", []
-                    )
+                    for item in get_data(response).get("donations", [])
                 ),
             )
 
@@ -699,7 +656,6 @@ def main():
             }
 
             for role, email in accounts.items():
-
                 account = find_user(email)
                 headers = get_headers(account)
 
@@ -742,7 +698,6 @@ def main():
             )
 
         finally:
-
             # 14. Cleanup
 
             print("\n14. CLEANUP")
@@ -750,29 +705,21 @@ def main():
             db.session.rollback()
 
             for email in temporary_emails:
-
                 user = find_user(email)
 
                 if user is None:
                     continue
 
                 donor = db.session.scalar(
-                    select(DonorProfile).where(
-                        DonorProfile.user_id == user.id
-                    )
+                    select(DonorProfile).where(DonorProfile.user_id == user.id)
                 )
 
                 if donor is not None:
-
                     if donor.address_id is not None:
-                        temporary_addresses.append(
-                            donor.address_id
-                        )
+                        temporary_addresses.append(donor.address_id)
 
                     donations = db.session.scalars(
-                        select(Donation).where(
-                            Donation.donor_id == donor.id
-                        )
+                        select(Donation).where(Donation.donor_id == donor.id)
                     ).all()
 
                     for donation in donations:
@@ -783,11 +730,13 @@ def main():
                     db.session.delete(donor)
                     db.session.flush()
 
+                db.session.execute(
+                    delete(Notification).where(Notification.user_id == user.id)
+                )
                 db.session.delete(user)
                 db.session.flush()
 
             for address_id in set(temporary_addresses):
-
                 address = db.session.get(
                     Address,
                     address_id,
@@ -800,25 +749,18 @@ def main():
 
             check(
                 "Temporary donations removed",
-                all(
-                    get_record(donation_id) is None
-                    for donation_id in donation_ids
-                ),
+                all(get_record(donation_id) is None for donation_id in donation_ids),
             )
 
             check(
                 "Temporary donor accounts removed",
-                all(
-                    find_user(email) is None
-                    for email in temporary_emails
-                ),
+                all(find_user(email) is None for email in temporary_emails),
             )
 
             check(
                 "Temporary addresses removed",
                 all(
-                    db.session.get(Address, address_id)
-                    is None
+                    db.session.get(Address, address_id) is None
                     for address_id in temporary_addresses
                 ),
             )

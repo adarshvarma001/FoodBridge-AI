@@ -192,6 +192,12 @@ def create_inventory(
 
         validated = CreateInventorySchema().load(payload)
 
+        from app.modules.allocation.services import ensure_reservation_capacity
+
+        ensure_reservation_capacity(
+            ngo, new_inventory_meals=validated["available_meals"]
+        )
+
         inventory = NGOInventory(
             ngo_id=ngo.id,
             **validated,
@@ -400,6 +406,12 @@ def update_inventory(
 
         if expires_at <= datetime.now(UTC):
             raise ConflictError("Inventory expiry has been reached.")
+
+        from app.modules.allocation.services import ensure_reservation_capacity
+
+        ensure_reservation_capacity(
+            ngo, new_inventory_meals=meals, existing_inventory=inventory
+        )
 
         for field, value in validated.items():
             setattr(
